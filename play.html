@@ -1,0 +1,4168 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>document.documentElement.classList.add("js");</script>
+<title>「征金」白銀｜互動 — 論功行賞（A24配對結算恢復與歸零再戰按鈕版）</title>
+<!-- 網站分頁圖示 -->
+<link href="favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--jw-main:#C8444C;--jw-bg:#191514;--jw-ink:#F2EEE6;--jw-nav-ink:#fff;--jw-accent:#E4A2A6;--jw-card:#292524;--jw-muted:#A9B3AF;--jw-pop:#E4A2A6}
+body{margin:0;background:var(--jw-bg);color:var(--jw-ink);font-family:"Noto Sans TC","Microsoft JhengHei","微軟正黑體",sans-serif}
+.jw-nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 20px;background:var(--jw-main)}
+.jw-site{color:var(--jw-nav-ink);font-weight:700;font-size:20px;text-decoration:none}
+.jw-links{display:flex;flex-wrap:wrap;gap:6px}
+.jw-link{padding:8px 14px;border-radius:999px;color:var(--jw-nav-ink);text-decoration:none;font-size:18px}
+.jw-link.on{background:var(--jw-nav-ink);color:var(--jw-main);font-weight:700}
+.jw-tbd{display:inline-block;padding:2px 10px;border:2px dashed var(--jw-muted);border-radius:8px;color:var(--jw-muted)}
+.jw-foot{margin-top:48px;padding:20px;text-align:center;font-size:17px;border-top:3px solid var(--jw-main)}
+
+/* H-K-1：全站統一導覽列與 favicon */
+.jw-nav{width:100%;box-sizing:border-box}
+.jw-site{display:flex;align-items:center;gap:10px}
+.jw-site-icon{width:48px;height:48px;object-fit:contain;flex-shrink:0;border:2px solid #333;border-radius:12px;box-sizing:border-box}
+.jw-link{transition:background .18s ease}
+.jw-link:hover{background:rgba(255,255,255,.14)}
+.jw-link.on:hover{background:var(--jw-nav-ink)}
+.jw-link:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+@media(max-width:560px){
+  .jw-nav{padding:10px 14px}
+  .jw-site{font-size:19px}
+  .jw-links{width:100%;gap:4px}
+  .jw-link{padding:8px 10px;font-size:16px}
+}
+
+/* H-K-1：全站自訂捲軸；直接繪製於 html 捲軸軌道，不使用浮動遮罩 */
+html::-webkit-scrollbar{width:10px}
+html::-webkit-scrollbar-track{
+  background:linear-gradient(to bottom,var(--jw-main) 0,var(--jw-main) 58.5px,var(--jw-bg) 58.5px,var(--jw-bg) 100%);
+}
+@media(max-width:560px) and (hover:none) and (pointer:coarse){
+  html::-webkit-scrollbar-track{
+    background:linear-gradient(to bottom,var(--jw-main) 0,var(--jw-main) 106px,var(--jw-bg) 106px,var(--jw-bg) 100%);
+  }
+}
+html::-webkit-scrollbar-corner{background:var(--jw-main)}
+html::-webkit-scrollbar-thumb{background:var(--jw-main);border-radius:999px;border:2px solid var(--jw-bg)}
+html::-webkit-scrollbar-thumb:hover{background:#E35C64}
+html::-webkit-scrollbar-button:single-button:vertical:decrement{
+  display:block;height:14px;background-color:var(--jw-main);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2 L1 10 H11 Z' fill='%23C8444C'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:10px 10px;
+}
+html::-webkit-scrollbar-button:single-button:vertical:increment{
+  display:block;height:14px;background-color:var(--jw-bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 2 H11 L6 10 Z' fill='%23C8444C'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:10px 10px;
+}
+
+/* H-K-1：獨立回頂端按鈕與深色博物館牌示提示框 */
+.back-to-top{position:fixed;right:22px;bottom:22px;z-index:60;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:var(--jw-main);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s,transform .35s ease,background .18s ease}
+.back-to-top.is-visible{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto;transition:opacity .35s ease,visibility 0s,transform .35s ease,background .18s ease}
+.back-to-top:hover{transform:translateY(-3px);background:#96343B}
+.back-to-top:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+.back-to-top::after{content:attr(aria-label);position:absolute;right:calc(100% + 12px);top:50%;z-index:1;padding:7px 11px;border:1px solid var(--jw-main);border-radius:6px;background:var(--jw-card);color:var(--jw-ink);font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.32);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-50%);transition:opacity .18s ease,visibility 0s linear .18s}
+@media(hover:hover) and (pointer:fine){.back-to-top:hover::after{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}}
+.back-to-top:focus-visible::after{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
+@media(max-width:640px){.back-to-top{right:15px;bottom:15px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back-to-top,.back-to-top.is-visible,.back-to-top::after{transition:none!important}}
+
+
+
+
+/* A24：最終榜單的歸零操作，清楚呈現但不搶過正式成績。 */
+.a24-leaderboard-actions{display:flex;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid rgba(242,238,230,.16)}
+.a24-reset-button{border:1px solid rgba(228,162,166,.55);color:var(--jw-ink);background:rgba(200,68,76,.14)}
+.a24-reset-button:hover{background:rgba(200,68,76,.25)}
+@media(max-width:640px){.a24-leaderboard-actions{justify-content:stretch}.a24-leaderboard-actions button{width:100%}}
+
+/* A25：征金風格的正式成績歸零確認視窗 */
+body.jw-dialog-open{overflow:hidden}
+.jw-confirm-backdrop{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(8,12,18,.78);backdrop-filter:blur(7px)}
+.jw-confirm-backdrop.is-open{display:flex}
+.jw-confirm-dialog{width:min(100%,490px);padding:clamp(22px,4vw,34px);border:1px solid rgba(207,166,117,.55);border-radius:18px;background:linear-gradient(145deg,rgba(43,38,35,.99),rgba(23,27,32,.99));box-shadow:0 24px 80px rgba(0,0,0,.55);color:var(--jw-ink);animation:jwConfirmIn .2s ease-out}
+@keyframes jwConfirmIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.jw-confirm-kicker{margin:0 0 9px;color:#d5a66e;font-size:12px;letter-spacing:.2em;font-weight:800}
+.jw-confirm-title{margin:0 0 15px;font-size:clamp(22px,4vw,28px);line-height:1.35;color:#f2dfc4}
+.jw-confirm-copy{margin:0;color:rgba(245,238,226,.88);font-size:15px;line-height:1.85}
+.jw-confirm-warning{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1px solid rgba(203,125,105,.35);border-radius:10px;background:rgba(160,72,57,.13);color:#e8c3ad;font-size:13px;line-height:1.65}
+.jw-confirm-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:26px}
+.jw-confirm-actions button{min-width:112px}
+.jw-confirm-cancel{border:1px solid rgba(222,198,165,.38);background:rgba(255,255,255,.06);color:#f0e5d5}
+.jw-confirm-danger{border:1px solid rgba(204,112,96,.65);background:linear-gradient(135deg,#9d493f,#71352f);color:#fff5ec}
+.jw-confirm-cancel:hover{background:rgba(255,255,255,.12)}
+.jw-confirm-danger:hover{filter:brightness(1.12)}
+@media(max-width:480px){.jw-confirm-actions{flex-direction:column-reverse}.jw-confirm-actions button{width:100%}}
+
+</style>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* 古籍書頁細緻紙紋與邊框系統 */
+.page-shell {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+  z-index: 1;
+}
+
+/* 細線圓圈與斜線裝飾（首屏角落與區塊旁） */
+.deco-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.deco-circle-hero {
+  position: absolute;
+  top: 76px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(228, 162, 166, 0.22);
+}
+
+.deco-circle-side {
+  position: absolute;
+  bottom: 140px;
+  left: -120px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(228, 162, 166, 0.16);
+}
+
+.deco-slash-top {
+  position: absolute;
+  top: 110px;
+  left: 4%;
+  width: 180px;
+  height: 180px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(228, 162, 166, 0.18) 0px,
+    rgba(228, 162, 166, 0.18) 1.5px,
+    transparent 1.5px,
+    transparent 16px
+  );
+}
+
+.deco-slash-bottom {
+  position: absolute;
+  bottom: 210px;
+  right: 3%;
+  width: 200px;
+  height: 140px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(228, 162, 166, 0.14) 0px,
+    rgba(228, 162, 166, 0.14) 1.5px,
+    transparent 1.5px,
+    transparent 18px
+  );
+}
+
+/* 首屏：大標題置中、下方一句介紹、上下留白很多 */
+.hero-section {
+  position: relative;
+  text-align: center;
+  padding: 84px 20px 76px;
+  margin: 36px 0 48px;
+  border-top: 1px solid rgba(228, 162, 166, 0.35);
+  border-bottom: 1px solid rgba(228, 162, 166, 0.35);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(200, 68, 76, 0.14), transparent 65%),
+    rgba(41, 37, 36, 0.45);
+}
+
+.hero-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.seal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--jw-pop);
+  color: var(--jw-bg);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  border-radius: 4px;
+}
+
+.hero-title {
+  margin: 0 auto 20px;
+  font-size: clamp(42px, 6vw, 64px);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--jw-ink);
+}
+
+.hero-subtitle {
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--jw-accent);
+  font-weight: 500;
+}
+
+/* 書頁版框雙線區塊 */
+.book-frame {
+  position: relative;
+  background: var(--jw-card);
+  border: 1px solid rgba(242, 238, 230, 0.28);
+  outline: 2px solid rgba(228, 162, 166, 0.28);
+  outline-offset: 6px;
+  border-radius: 6px;
+  padding: 28px;
+  margin-bottom: 44px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* 卡片左邊點綴色粗色條 */
+.accent-card {
+  position: relative;
+  background: rgba(25, 21, 20, 0.72);
+  border: 1px solid rgba(242, 238, 230, 0.18);
+  border-left: 7px solid var(--jw-pop);
+  border-radius: 6px;
+  padding: 22px;
+}
+
+/* 標題旁印章色塊 + 小標題下方點綴色粗底線 */
+.section-heading-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.sub-heading {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--jw-ink);
+  border-bottom: 4px solid var(--jw-pop);
+}
+
+/* 上方互動切換大按鈕列 */
+.switcher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 44px;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 128px;
+  width: 100%;
+  padding: 20px 22px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--jw-ink);
+  background: var(--jw-card);
+  border: 2px solid rgba(242, 238, 230, 0.24);
+  border-left: 7px solid rgba(228, 162, 166, 0.55);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-btn:hover {
+  background: rgba(200, 68, 76, 0.22);
+  border-color: var(--jw-pop);
+  transform: translateY(-2px);
+}
+
+.mode-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.mode-btn:focus-visible {
+  outline: 3px solid var(--jw-pop);
+  outline-offset: 3px;
+}
+
+.mode-btn.active {
+  background: var(--jw-main);
+  color: var(--jw-nav-ink);
+  border-color: var(--jw-pop);
+  border-left: 7px solid var(--jw-nav-ink);
+  box-shadow: 0 10px 24px rgba(200, 68, 76, 0.36);
+}
+
+.mode-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+.mode-btn-name {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.mode-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  background: var(--jw-pop);
+  color: var(--jw-bg);
+}
+
+.mode-btn.active .mode-tag {
+  background: var(--jw-nav-ink);
+  color: var(--jw-main);
+}
+
+.mode-btn-desc {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--jw-ink);
+}
+
+.mode-btn:not(.active) .mode-btn-desc {
+  color: var(--jw-muted);
+}
+
+/* 通用按鈕樣式 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--jw-nav-ink);
+  background: var(--jw-main);
+  border: 2px solid var(--jw-main);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: rgba(200, 68, 76, 0.84);
+  border-color: var(--jw-pop);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--jw-ink);
+  background: rgba(25, 21, 20, 0.85);
+  border: 2px solid var(--jw-pop);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--jw-pop);
+  color: var(--jw-bg);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* 開始畫面與結果畫面 */
+.stage-screen {
+  display: none;
+}
+
+.stage-screen.active {
+  display: block;
+}
+
+.start-card {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.start-title {
+  margin: 14px 0 14px;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--jw-ink);
+}
+
+.start-rule {
+  margin: 0 auto 14px;
+  max-width: 680px;
+  font-size: 20px;
+  color: var(--jw-ink);
+}
+
+.start-count {
+  margin: 0 auto 28px;
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 6px;
+  background: rgba(228, 162, 166, 0.16);
+  color: var(--jw-accent);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 頂部進度條與狀態列 */
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: rgba(25, 21, 20, 0.85);
+  border: 1px solid rgba(228, 162, 166, 0.35);
+  border-left: 7px solid var(--jw-pop);
+  border-radius: 8px;
+}
+
+.hud-progress-wrap {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.hud-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(242, 238, 230, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--jw-main);
+  border-radius: 999px;
+  transition: width 0.28s ease;
+}
+
+.hud-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--jw-card);
+  border: 1px solid rgba(242, 238, 230, 0.22);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stat-pill strong {
+  color: var(--jw-accent);
+  margin-left: 4px;
+}
+
+.streak-banner {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--jw-pop);
+  color: var(--jw-bg);
+  font-size: 18px;
+  font-weight: 900;
+  animation: popBounce 0.35s ease;
+}
+
+/* 圖片淺色底框規範（object-fit: contain，不裁切、不超出） */
+.img-light-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #F7F4EE;
+  border: 2px solid rgba(228, 162, 166, 0.55);
+  border-radius: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.img-light-box.question-img-box {
+  height: 410px;
+  position: relative;
+  padding: 12px;
+}
+
+.img-light-box.question-img-box > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.mcq-fullscreen-trigger {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid rgba(25,21,20,.18);
+  border-radius: 7px;
+  background: rgba(255,255,255,.94);
+  color: #191514;
+  font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.mcq-fullscreen-trigger:hover { background: #fff; transform: translateY(-1px); }
+.mcq-fullscreen-trigger .expand-icon { font-size: 18px; line-height: 1; }
+
+.img-light-box.card-img-box {
+  height: 120px;
+}
+
+.img-light-box img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.img-fallback-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  text-align: center;
+  background: #F7F4EE;
+  color: #191514;
+  border-radius: 6px;
+}
+
+.img-fallback-name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.img-fallback-tip {
+  font-size: 17px;
+  line-height: 1.3;
+  color: #4A4341;
+}
+
+/* 電腦版雙欄配置（左題目/卡片、右作答/回饋 sticky；手機版垂直堆疊） */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sticky-col {
+  position: sticky;
+  top: 78px;
+}
+
+/* 選擇題大方格選項 */
+.mcq-prompt {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.mcq-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.mcq-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 16px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--jw-ink);
+  background: var(--jw-card);
+  border: 2px solid rgba(242, 238, 230, 0.25);
+  border-left: 6px solid var(--jw-pop);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.mcq-option-btn:hover:not(:disabled) {
+  background: rgba(228, 162, 166, 0.16);
+  border-color: var(--jw-pop);
+  transform: translateY(-2px);
+}
+
+.mcq-option-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.mcq-option-btn.selected {
+  background: rgba(200, 68, 76, 0.28);
+  border-color: var(--jw-pop);
+  box-shadow: 0 0 0 2px rgba(228, 162, 166, 0.45);
+}
+
+.mcq-option-btn.correct {
+  background: var(--jw-main);
+  color: var(--jw-nav-ink);
+  border-color: var(--jw-pop);
+  animation: popBounce 0.35s ease;
+}
+
+.mcq-option-btn.wrong {
+  background: rgba(200, 68, 76, 0.22);
+  border-color: var(--jw-accent);
+  animation: gentleShake 0.35s ease;
+}
+
+.opt-key {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(228, 162, 166, 0.2);
+  color: var(--jw-accent);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.mcq-option-btn.correct .opt-key {
+  background: var(--jw-nav-ink);
+  color: var(--jw-main);
+}
+
+.mark-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+/* 回饋面板 */
+.feedback-box {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: rgba(25, 21, 20, 0.9);
+  border: 2px solid rgba(228, 162, 166, 0.45);
+  border-left: 7px solid var(--jw-pop);
+}
+
+.feedback-status {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.feedback-status.is-ok {
+  color: var(--jw-accent);
+}
+
+.feedback-status.is-err {
+  color: var(--jw-pop);
+}
+
+.feedback-detail {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--jw-ink);
+}
+
+/* 配對題：左右兩欄同列等高大方格 */
+.match-columns-header {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--jw-accent);
+  text-align: center;
+}
+
+.match-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 168px;
+  padding: 14px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--jw-ink);
+  background: var(--jw-card);
+  border: 2px solid rgba(242, 238, 230, 0.25);
+  border-left: 6px solid var(--jw-pop);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.match-card:hover:not(:disabled) {
+  background: rgba(228, 162, 166, 0.15);
+  border-color: var(--jw-pop);
+  transform: translateY(-2px);
+}
+
+.match-card:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.match-card.selected {
+  background: rgba(200, 68, 76, 0.26);
+  border-color: var(--jw-pop);
+  box-shadow: 0 0 0 2px rgba(228, 162, 166, 0.5);
+}
+
+.match-card.matched {
+  background: var(--jw-main);
+  color: var(--jw-nav-ink);
+  border-color: var(--jw-pop);
+  cursor: default;
+  animation: popBounce 0.35s ease;
+}
+
+.match-card.wrong-flash {
+  border-color: var(--jw-accent);
+  animation: gentleShake 0.35s ease;
+}
+
+/* 排序題：答案列與打亂大方格池 */
+.sort-answer-zone {
+  min-height: 120px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: rgba(25, 21, 20, 0.85);
+  border: 2px dashed var(--jw-pop);
+  border-radius: 8px;
+}
+
+.sort-zone-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--jw-accent);
+}
+
+.sort-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.sort-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 14px;
+}
+
+.sort-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 166px;
+  padding: 12px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--jw-ink);
+  background: var(--jw-card);
+  border: 2px solid rgba(242, 238, 230, 0.25);
+  border-left: 6px solid var(--jw-pop);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.sort-tile:hover:not(:disabled) {
+  background: rgba(228, 162, 166, 0.16);
+  border-color: var(--jw-pop);
+  transform: translateY(-2px);
+}
+
+.sort-tile:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.sort-tile.in-answer {
+  background: rgba(200, 68, 76, 0.24);
+  border-color: var(--jw-pop);
+  animation: popBounce 0.28s ease;
+}
+
+.sort-tile.used-placeholder {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.sort-tile.correct-tile {
+  background: var(--jw-main);
+  color: var(--jw-nav-ink);
+  border-color: var(--jw-pop);
+  animation: popBounce 0.35s ease;
+}
+
+.sort-tile.wrong-tile {
+  border-color: var(--jw-accent);
+  animation: gentleShake 0.35s ease;
+}
+
+.slot-order-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--jw-pop);
+  color: var(--jw-bg);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* 結果畫面 */
+.result-score-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+  background: rgba(25, 21, 20, 0.85);
+  border: 2px solid var(--jw-pop);
+  border-left: 8px solid var(--jw-main);
+  border-radius: 8px;
+}
+
+.result-score-num {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--jw-accent);
+}
+
+.result-title-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: var(--jw-pop);
+  color: var(--jw-bg);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.wrong-item {
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: rgba(25, 21, 20, 0.75);
+  border: 1px solid rgba(228, 162, 166, 0.35);
+  border-left: 6px solid var(--jw-pop);
+}
+
+/* 資料來源區塊（位於共用頁尾上方） */
+.sources-section {
+  max-width: 1120px;
+  margin: 48px auto 0;
+  padding: 24px 28px;
+  background: var(--jw-card);
+  border: 1px solid rgba(242, 238, 230, 0.24);
+  outline: 2px solid rgba(228, 162, 166, 0.22);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+.sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sources-list li {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(25, 21, 20, 0.78);
+  border-left: 4px solid var(--jw-pop);
+  font-size: 18px;
+}
+
+/* 動畫（皆在 0.4s 內完成） */
+@keyframes popBounce {
+  0% { transform: scale(0.96); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 平板與手機 RWD */
+@media (max-width: 900px) {
+  .switcher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-col {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  html, body {
+    font-size: 17px;
+  }
+
+  .page-shell {
+    padding: 0 14px 48px;
+  }
+
+  .hero-section {
+    padding: 56px 14px 52px;
+    margin: 24px 0 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+
+  .book-frame {
+    padding: 18px 14px;
+    outline-offset: 3px;
+  }
+
+  .mcq-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-row,
+  .match-columns-header {
+    grid-template-columns: 1fr;
+  }
+
+  .match-card {
+    min-height: 140px;
+  }
+
+  .mode-btn,
+  .btn-primary,
+  .btn-secondary,
+  .mcq-option-btn,
+  .sort-tile,
+  .stat-pill {
+    min-height: 44px;
+    font-size: 17px;
+  }
+
+  .mode-btn-name {
+    font-size: 21px;
+  }
+
+  .sub-heading {
+    font-size: 22px;
+  }
+}
+</style>
+<style id="hk1-reveal-css-play">
+/* ===== 一般區塊進場：0.65 秒、向上 18px；離開後可重播 ===== */
+.jw-reveal,
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.jw-reveal.is-revealed,
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* B1.3：先由 head 中的 html.js 標記建立初始狀態，避免內容先顯示、再突然隱藏的閃爍。
+   無 JavaScript 時不會有 html.js，頁面內容維持正常可見。 */
+html.js .page-shell > .hero-section,
+html.js .page-shell > .switcher-grid,
+html.js .page-shell > .book-frame,
+html.js body > .sources-section,
+html.js body > .jw-foot {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+html.js .page-shell > .hero-section.is-revealed,
+html.js .page-shell > .switcher-grid.is-revealed,
+html.js .page-shell > .book-frame.is-revealed,
+html.js body > .sources-section.is-revealed,
+html.js body > .jw-foot.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* B1.3：保留 HK1 的動畫時間與位移；狀態由上方早期 CSS 控制。 */
+.jw-reveal {
+  transition: opacity .65s ease, transform .65s ease !important;
+}
+</style>
+<style id="b13-scroll-accessibility">
+/* B1.3：無障礙設定放在所有一般樣式之後，避免被後載入的 smooth 覆蓋。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* 避免內容尺寸變動時瀏覽器自動錨定造成視覺跳動；不影響使用者手動捲動。 */
+html { overflow-anchor: none !important; }
+
+/* 檢視器開啟時鎖定背景頁面，並隱藏自訂捲軸（包含右上角紅色捲軸箭頭）。 */
+html.mcq-viewer-open {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+  overscroll-behavior: none !important;
+}
+html.mcq-viewer-open::-webkit-scrollbar,
+html.mcq-viewer-open::-webkit-scrollbar-button,
+html.mcq-viewer-open::-webkit-scrollbar-track,
+html.mcq-viewer-open::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+body.mcq-viewer-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* 以下全螢幕檢視器樣式直接移植自首頁 index.html */
+    /* 全螢幕圖片檢視背景 */
+    .image-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 8, 7, .97);
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* 開啟圖片檢視時 */
+    .image-viewer.is-visible {
+      display: flex;
+    }
+
+    /* 全螢幕圖片容器 */
+    .image-viewer-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 全螢幕圖片 */
+    .image-viewer-content img {
+      display: block;
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transform-origin: center center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: grab;
+    }
+
+    .image-viewer-content img:active {
+      cursor: grabbing;
+    }
+
+    /* 圖片載入失敗提示 */
+    .image-error {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2001;
+
+      width: min(90%, 420px);
+      margin: 0;
+      padding: 20px 24px;
+
+      color: #F2EEE6;
+      background: #292524;
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-radius: 10px;
+
+      font-size: 18px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .image-error.is-visible {
+      display: block;
+    }
+
+    /* 右上角關閉按鈕 */
+    .image-viewer-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      line-height: 1;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      background: rgba(40, 35, 32, .8);
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .image-viewer-close:hover {
+      background: #B0442E;
+      border-color: #B0442E;
+    }
+
+    /* A9：只將叉號字形向下微調 1px，圓形按鈕本身位置不變。 */
+    .image-viewer-close-glyph {
+      position: relative;
+      top: 1px;
+      display: block;
+      line-height: 1;
+    }
+
+
+    /* 圖片檢視器底部工具列 */
+    .image-viewer-toolbar {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 2;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 9px 12px;
+      background: rgba(41, 37, 36, .92);
+      border: 1px solid rgba(216, 162, 151, .35);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 重設檢視按鈕 */
+    .image-viewer-reset {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 7px;
+
+      background: #B0442E;
+      color: #F2EEE6;
+
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .image-viewer-reset:hover {
+      background: #C45A43;
+    }
+
+    /* 重設圖示 */
+    .image-viewer-reset span {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* 縮放倍率控制區：單一可編輯下拉欄位（Combo Box） */
+    .image-viewer-zoom-control {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .image-viewer-zoom-label {
+      color: #F2EEE6;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .image-viewer-zoom-control {
+      position: relative;
+    }
+
+    .image-viewer-zoom-control input {
+      width: 92px;
+      min-width: 76px;
+      padding: 8px 9px;
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-radius: 7px;
+      background: #191514;
+      color: #F2EEE6;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .image-viewer-zoom-control input:hover,
+    .image-viewer-zoom-control input:focus {
+      border-color: #D8A297;
+      background: #302421;
+      outline: none;
+    }
+
+    /* 錯誤提示固定顯示於工具列上方，避免被視窗底部裁切。 */
+    .image-viewer-zoom-error {
+      position: fixed;
+      left: 50%;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 2002;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 32px));
+      margin: 0;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 190, 170, .65);
+      border-radius: 7px;
+      background: #6B342A;
+      color: #FFF4EE;
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: center;
+      white-space: normal;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .4);
+    }
+
+    .image-viewer-zoom-error[hidden] {
+      display: none !important;
+    }
+
+    /* 成功套用或重設倍率時，提供視覺提示及螢幕閱讀器播報。 */
+    .image-viewer-zoom-status {
+      position: fixed;
+      left: 50%;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 1;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 32px));
+      padding: 8px 12px;
+      border: 1px solid rgba(216, 162, 151, .55);
+      border-radius: 7px;
+      background: rgba(41, 37, 36, .96);
+      color: #F2EEE6;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .4);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity .28s ease;
+    }
+
+    .image-viewer-zoom-status.is-fading {
+      opacity: 0;
+    }
+
+    .image-viewer-zoom-status[hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .image-viewer-zoom-presets {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 9px);
+      z-index: 20;
+      display: none;
+      grid-template-columns: repeat(4, minmax(54px, 1fr));
+      gap: 6px;
+      width: max-content;
+      max-width: min(280px, calc(100vw - 32px));
+      padding: 8px;
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-radius: 9px;
+      background: #191514;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      transform: translateX(-50%);
+    }
+
+    .image-viewer-zoom-presets.is-visible {
+      display: grid;
+    }
+
+    .image-viewer-zoom-presets button {
+      padding: 7px 8px;
+      border: 1px solid rgba(216, 162, 151, .25);
+      border-radius: 6px;
+      background: #302421;
+      color: #F2EEE6;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .image-viewer-zoom-presets button[data-action="custom-zoom"] {
+      grid-column: 1 / -1;
+    }
+
+    .image-viewer-zoom-presets button:hover,
+    .image-viewer-zoom-presets button:focus-visible {
+      border-color: #D8A297;
+      background: #6B342A;
+      outline: none;
+    }
+
+    /* 退出圖片檢視提示 */
+    .image-viewer-exit-hint {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      z-index: 2;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 32px);
+      margin: 0;
+      padding: 7px 13px;
+      border: 1px solid rgba(216, 162, 151, .25);
+      border-radius: 7px;
+      background: rgba(25, 21, 20, .82);
+      color: #F2EEE6;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* 手機版工具列 */
+    @media (max-width: 560px) {
+      .image-viewer-toolbar {
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        gap: 8px;
+        padding: 7px 9px;
+      }
+
+      .image-viewer-reset {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .image-viewer-toolbar {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: calc(100vw - 24px);
+        transform: none;
+        justify-content: center;
+        flex-wrap: wrap;
+        row-gap: 7px;
+      }
+
+      .image-viewer-zoom-control {
+        gap: 5px;
+      }
+
+      .image-viewer-zoom-label {
+        font-size: 12px;
+      }
+
+      .image-viewer-zoom-control input {
+        width: 78px;
+        min-width: 68px;
+        padding: 8px 6px;
+        font-size: 12px;
+      }
+
+      .image-viewer-zoom-error,
+      .image-viewer-zoom-status {
+        bottom: calc(136px + env(safe-area-inset-bottom));
+        max-width: calc(100vw - 24px);
+      }
+
+      .image-viewer-exit-hint {
+        top: 82px;
+        left: 12px;
+        right: 12px;
+        transform: none;
+        max-width: none;
+        font-size: 12px;
+      }
+    }
+
+
+</style>
+<style id="a14-match-carry-forward">
+/* A12 carry-forward：奏報置於配對九宮格上方 */
+#panel-match .split-layout{display:flex;flex-direction:column;gap:18px}
+#panel-match .split-layout>.sticky-col{order:-1;position:static;width:100%}
+#panel-match .split-layout>.accent-card:not(.sticky-col){width:100%}
+#panel-match .match-live-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 16px;border:1px solid rgba(190,145,104,.42);border-radius:12px;background:rgba(190,145,104,.09);font-size:18px;color:var(--jw-muted)}
+#panel-match .match-live-total strong{font-size:24px;color:var(--jw-ink);font-variant-numeric:tabular-nums}
+#panel-match .match-finish-row{display:flex;justify-content:flex-end;margin:18px 0 0}
+#panel-match .match-finish-row .btn-primary{margin:0}
+@media(max-width:640px){#panel-match .match-finish-row{justify-content:stretch}#panel-match .match-finish-row .btn-primary{width:100%}}
+</style>
+<style id="a15-sort-layout">
+/* A15：左側四張橫排、共兩排；右側窄欄直向排序 */
+.sort-question-panel{margin-bottom:20px;padding:22px 24px}
+.sort-question-prompt{margin:0;color:var(--jw-ink);font-size:19px;line-height:1.9;overflow-wrap:anywhere}
+.sort-workspace{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(230px,1fr);gap:18px;align-items:start}
+.sort-pool-panel,.sort-answer-panel{min-width:0;padding:18px}
+.sort-helper{margin:-8px 0 14px;color:var(--jw-muted);font-size:16px}
+.sort-pool-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sort-pool-grid .sort-tile{min-width:0;min-height:142px;padding:9px}
+.sort-pool-grid .sort-tile .card-img-box{width:100%;height:100px;min-height:100px}
+.sort-answer-zone{margin-bottom:14px;padding:12px}
+.sort-slots{grid-template-columns:minmax(0,1fr);gap:8px}
+.sort-slots .sort-tile{display:grid;grid-template-columns:28px 66px minmax(0,1fr);align-items:center;justify-items:stretch;gap:8px;min-width:0;min-height:66px;padding:7px;text-align:left;font-size:14px}
+.sort-slots .sort-tile .card-img-box{width:66px;height:50px;min-height:50px}
+.sort-slots .sort-tile .slot-order-badge{grid-column:1;grid-row:1}
+.sort-slots .sort-tile .card-img-box{grid-column:2;grid-row:1}
+.sort-slots .sort-tile>span:last-child{grid-column:3;grid-row:1;overflow-wrap:anywhere}
+.sort-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.sort-actions button{width:100%;min-width:0}
+.sort-feedback-wrap{margin-top:14px}
+@media(max-width:900px){.sort-workspace{grid-template-columns:1fr}.sort-pool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sort-answer-panel{max-width:none}.sort-slots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sort-question-panel{padding:17px}.sort-pool-panel,.sort-answer-panel{padding:13px}.sort-pool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sort-pool-grid .sort-tile{min-height:122px;padding:8px;font-size:14px}.sort-pool-grid .sort-tile .card-img-box{height:82px;min-height:82px}.sort-slots .sort-tile{grid-template-columns:26px 58px minmax(0,1fr);min-height:60px;font-size:13px}.sort-slots .sort-tile .card-img-box{width:58px;height:44px;min-height:44px}.sort-actions{grid-template-columns:1fr 1fr}.sort-question-prompt{font-size:17px}}
+</style>
+<style id="a16-sort-layout">
+/* A16：左側八張拓片改為九宮格；右側加寬，讓已選圖片清楚可見 */
+.sort-workspace{grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:18px}
+.sort-pool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sort-pool-grid .sort-tile{min-width:0;min-height:150px;padding:9px}
+.sort-pool-grid .sort-tile .card-img-box{width:100%;height:108px;min-height:108px}
+.sort-answer-panel{min-width:0}
+.sort-answer-zone{padding:14px}
+.sort-slots{grid-template-columns:minmax(0,1fr);gap:10px}
+.sort-slots .sort-tile{grid-template-columns:34px 104px minmax(0,1fr);min-height:84px;gap:10px;padding:9px;font-size:15px}
+.sort-slots .sort-tile .card-img-box{width:104px;height:66px;min-height:66px}
+.sort-slots .sort-tile .slot-order-badge{grid-column:1;grid-row:1}
+.sort-slots .sort-tile .card-img-box{grid-column:2;grid-row:1}
+.sort-slots .sort-tile>span:last-child{grid-column:3;grid-row:1;overflow-wrap:anywhere}
+.sort-actions{grid-template-columns:1fr 1fr;gap:10px}
+.sort-actions button{width:100%;min-width:0}
+@media(max-width:900px){
+  .sort-workspace{grid-template-columns:1fr}
+  .sort-pool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sort-answer-panel{max-width:none}
+}
+@media(max-width:560px){
+  .sort-pool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .sort-pool-grid .sort-tile{min-height:122px;padding:8px;font-size:14px}
+  .sort-pool-grid .sort-tile .card-img-box{height:82px;min-height:82px}
+  .sort-slots .sort-tile{grid-template-columns:28px 78px minmax(0,1fr);min-height:68px;font-size:13px}
+  .sort-slots .sort-tile .card-img-box{width:78px;height:52px;min-height:52px}
+  .sort-actions{grid-template-columns:1fr 1fr}
+}
+</style>
+<style id="a18-match-dual-nine-grid">
+/* A18：配對題恢復左右各自獨立的 3×3 九宮格 */
+.match-board-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.match-side-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(118px,1fr);gap:10px;min-width:0}
+.match-card{box-sizing:border-box;min-width:0;min-height:118px;height:100%;padding:9px;gap:7px;font-size:15px;overflow-wrap:anywhere}
+.match-card-image .card-img-box{width:100%;height:82px;min-height:82px}
+.match-card-meaning{font-size:16px;line-height:1.35}
+.match-card.matched{outline:2px solid rgba(120,190,130,.55);outline-offset:-4px}
+@media(max-width:760px){.match-board-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.match-side-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;grid-auto-rows:minmax(96px,1fr)}.match-card{min-height:96px;padding:6px;font-size:12px}.match-card-image .card-img-box{height:62px;min-height:62px}.match-card-meaning{font-size:13px}}
+@media(max-width:420px){.match-board-grid{gap:6px}.match-side-grid{gap:5px;grid-auto-rows:minmax(88px,1fr)}.match-card{min-height:88px;padding:4px;font-size:11px}.match-card-image .card-img-box{height:54px;min-height:54px}.match-card-meaning{font-size:12px}}
+</style>
+<style id="a19-learning-system-css">
+/* A19：完整挑戰、錯題練習與論功行賞 */
+.switcher-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.a19-fill-status { margin:12px 0 8px; color:var(--jw-muted); font-weight:700; }
+.a19-result-tools { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:20px; }
+/* A21：結果工具列下方的完整重玩按鈕與榜單按鈕保持清楚垂直間距 */
+.stage-screen[id$="-result"] > .btn-primary { display:flex; width:fit-content; max-width:100%; margin-top:22px; }
+.a19-result-tools .a19-answer-details { flex:1 1 100%; }
+.a19-answer-details { margin:18px 0; padding:16px 18px; border:1px solid rgba(242,238,230,.24); border-radius:10px; background:rgba(255,255,255,.035); }
+.a19-answer-details summary { cursor:pointer; color:var(--jw-accent); font-weight:800; font-size:18px; }
+.a19-answer-details h3 { margin:16px 0 10px; color:var(--jw-ink); }
+.a19-answer-list { display:grid; gap:10px; }
+.a19-answer-card { padding:12px 14px; border-radius:8px; background:rgba(0,0,0,.14); }
+.a19-answer-card p { margin:6px 0 0; color:var(--jw-muted); }
+.a19-practice-summary,.a19-no-wrong,.a19-board-note { flex:1 1 100%; padding:13px 16px; border-left:4px solid var(--jw-pop); background:rgba(200,68,76,.10); border-radius:6px; }
+.a19-match-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 18px; }
+.a19-match-stat { padding:13px 8px; text-align:center; border:1px solid rgba(242,238,230,.2); border-radius:8px; background:rgba(255,255,255,.035); }
+.a19-match-stat strong { display:block; color:var(--jw-accent); font-size:25px; }
+.a19-match-stat span { display:block; color:var(--jw-muted); font-size:14px; }
+.a19-leaderboard-hero { padding:26px; margin:18px 0 22px; text-align:center; border:1px solid rgba(242,238,230,.22); border-radius:12px; background:linear-gradient(135deg,rgba(200,68,76,.20),rgba(228,162,166,.07)); }
+.a19-leaderboard-hero p { margin:5px 0; color:var(--jw-muted); }
+.a19-total-score { margin:8px 0; color:var(--jw-accent); font-size:clamp(34px,6vw,58px); font-weight:900; }
+.a19-leaderboard-rows { display:grid; gap:14px; }
+.a19-leaderboard-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; padding:16px 18px; border:1px solid rgba(242,238,230,.2); border-radius:9px; background:rgba(255,255,255,.035); }
+.a19-leaderboard-row h3 { margin:0; font-size:19px; color:var(--jw-ink); }
+.a19-leaderboard-row strong { color:var(--jw-accent); font-size:20px; }
+.a19-leaderboard-track { grid-column:1/-1; height:9px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.12); }
+.a19-leaderboard-track span { display:block; height:100%; border-radius:99px; background:var(--jw-pop); transition:width .25s ease; }
+@media(max-width:900px){ .switcher-grid{grid-template-columns:1fr;} }
+@media(max-width:640px){ .a19-match-stats{grid-template-columns:repeat(2,minmax(0,1fr));} .a19-leaderboard-row{padding:13px;} .a19-result-tools>*{width:100%;} }
+</style></head>
+<body>
+<nav aria-label="主要導覽" class="jw-nav">
+<a class="jw-site" href="index.html">
+<img alt="" class="jw-site-icon" src="favicon.png"/>
+<span>「征金」白銀</span>
+</a>
+<div class="jw-links">
+<a class="jw-link" href="index.html">首頁</a>
+<a class="jw-link" href="analysis.html">金文解析</a>
+<a aria-current="page" class="jw-link on" href="play.html">互動</a>
+</div>
+</nav>
+<div aria-hidden="true" class="deco-layer">
+<div class="deco-circle-hero"></div>
+<div class="deco-circle-side"></div>
+<div class="deco-slash-top"></div>
+<div class="deco-slash-bottom"></div>
+</div>
+<main class="page-shell">
+<header class="hero-section">
+<div class="hero-badge-row">
+<span class="seal-mark">金文互動</span>
+<span class="seal-mark">論功行賞</span>
+</div>
+<h1 class="hero-title">論功行賞</h1>
+<p class="hero-subtitle">從征伐銘文、虎符兵制到利簋拓片，三種互動關卡各自計分，邀你一同辨字析義、排定史序。</p>
+</header>
+<section aria-label="互動模式切換" class="switcher-grid">
+<button aria-pressed="true" class="mode-btn active" data-mode="mcq" id="tab-mcq" type="button">
+<span class="mode-btn-top">
+<span class="mode-btn-name">選擇題</span>
+<span class="mode-tag">第壹關</span>
+</span>
+<span class="mode-btn-desc">一次作答一題，先選答案再按「對答案」查看解析與下一題。</span>
+</button>
+<button aria-pressed="false" class="mode-btn" data-mode="match" id="tab-match" type="button">
+<span class="mode-btn-top">
+<span class="mode-btn-name">配對</span>
+<span class="mode-tag">第貳關</span>
+</span>
+<span class="mode-btn-desc">左右兩欄點選配對，點完一組自動判分，選錯再點一次即可取消。</span>
+</button>
+<button aria-pressed="false" class="mode-btn" data-mode="sort" id="tab-sort" type="button">
+<span class="mode-btn-top">
+<span class="mode-btn-name">排序</span>
+<span class="mode-tag">第參關</span>
+</span>
+<span class="mode-btn-desc">依序點選打亂區塊進入答案列，按「檢查」比對正確順序。</span>
+</button><button aria-pressed="false" class="mode-btn" data-mode="leaderboard" id="tab-leaderboard" type="button"><span class="mode-btn-top"><span class="mode-btn-name">論功行賞</span><span class="mode-tag">最終榜</span></span><span class="mode-btn-desc">查看三項遊戲最近一次完整挑戰成績與總分。</span></button>
+</section>
+<!-- 互動 1：選擇題 -->
+<section aria-label="選擇題互動" class="book-frame" id="panel-mcq">
+<div class="stage-screen active start-card" id="mcq-start">
+<div class="hero-badge-row">
+<span class="seal-mark">策問辨義</span>
+</div>
+<h2 class="start-title">征伐銘文會試</h2>
+<p class="start-rule">一次顯示一題，先點選答案（可改選），再按「對答案」查看對錯與一句說明。</p>
+<p class="start-count" id="mcq-count-text">共 9 題</p>
+<div>
+<button class="btn-primary" id="mcq-start-btn" type="button">開始作答</button>
+</div>
+</div>
+<div class="stage-screen" id="mcq-play">
+<div class="hud-bar">
+<div class="hud-progress-wrap">
+<div class="hud-progress-label">
+<span id="mcq-progress-text">第 1 題／共 9 題</span>
+<span id="mcq-pct-text">0%</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="mcq-progress-bar"></div>
+</div>
+</div>
+<div class="hud-stats">
+<div class="stat-pill">目前得分：<strong id="mcq-score-text">0</strong></div>
+<div id="mcq-streak-box"></div>
+</div>
+</div>
+<div class="split-layout">
+<div class="accent-card">
+<div class="section-heading-wrap">
+<span class="seal-mark">題目</span>
+<h2 class="sub-heading" id="mcq-q-label">第 1 題</h2>
+</div>
+<p class="mcq-prompt" id="mcq-prompt-text"></p>
+<div id="mcq-img-wrap"></div>
+</div>
+<div class="accent-card sticky-col">
+<div class="section-heading-wrap">
+<span class="seal-mark">作答</span>
+<h3 class="sub-heading">請點選選項</h3>
+</div>
+<div class="mcq-options-grid" id="mcq-options-grid"></div>
+<div style="display:flex; flex-wrap:wrap; gap:12px;">
+<button class="btn-primary" disabled="" id="mcq-check-btn" type="button">對答案</button>
+<button class="btn-secondary" id="mcq-next-btn" style="display:none;" type="button">下一題</button>
+</div>
+<div id="mcq-feedback-wrap"></div>
+</div>
+</div>
+</div>
+<div class="stage-screen" id="mcq-result">
+<div class="section-heading-wrap">
+<span class="seal-mark">榜單</span>
+<h2 class="sub-heading">選擇題結算</h2>
+</div>
+<div class="result-score-box">
+<div>
+<div style="font-size:18px; color:var(--jw-muted);">本回合總分</div>
+<div class="result-score-num" id="mcq-final-score">0 / 9 分</div>
+</div>
+<div class="result-title-badge" id="mcq-final-title">見習小吏</div>
+</div>
+<div id="mcq-wrong-wrap"></div><div class="a19-result-tools" id="mcq-result-tools"></div>
+<button class="btn-primary" id="mcq-retry-btn" type="button">再玩一次</button>
+</div>
+</section>
+<!-- 互動 2：配對 -->
+<section aria-label="配對互動" class="book-frame" id="panel-match" style="display:none;">
+<div class="stage-screen active start-card" id="match-start">
+<div class="hero-badge-row">
+<span class="seal-mark">字義合璧</span>
+</div>
+<h2 class="start-title">征伐字詞配對</h2>
+<p class="start-rule">左右兩欄卡片各點一張完成配對，點完一組自動判分，選錯再點一次即可取消。</p>
+<p class="start-count" id="match-count-text">共 9 組配對</p>
+<div>
+<button class="btn-primary" id="match-start-btn" type="button">開始配對</button>
+</div>
+</div>
+<div class="stage-screen" id="match-play">
+<div class="hud-bar">
+<div class="hud-progress-wrap">
+<div class="hud-progress-label">
+<span id="match-progress-text">已完成 0／共 9 組</span>
+<span id="match-pct-text">0%</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="match-progress-bar"></div>
+</div>
+</div>
+<div class="hud-stats">
+<div class="stat-pill">目前得分：<strong id="match-score-text">0</strong></div>
+<div id="match-streak-box"></div>
+</div>
+</div>
+<div class="split-layout">
+<div class="accent-card">
+<div class="section-heading-wrap">
+<span class="seal-mark">配對</span>
+<h2 class="sub-heading">下列是常見於征伐銘文中的字詞，將金文字詞與所代表的意思配對</h2>
+</div>
+<div aria-hidden="true" class="match-columns-header">
+<span>金文字詞拓片</span>
+<span>字詞釋義</span>
+</div>
+<div class="match-board-grid" id="match-rows">
+<div aria-label="金文字詞拓片" class="match-side-grid" id="match-left-grid"></div>
+<div aria-label="字詞釋義" class="match-side-grid" id="match-right-grid"></div>
+</div>
+</div>
+<div class="accent-card sticky-col">
+<div class="section-heading-wrap">
+<span class="seal-mark">奏報</span>
+<h3 class="sub-heading">即時分數與回饋</h3>
+</div>
+<p style="margin:0 0 12px; font-size:18px;">先點選一側卡片，再點選另一側卡片完成配對；若想取消目前選取，再點一次該卡片即可。</p>
+<div class="match-live-total" aria-live="polite">目前總分：<strong id="match-score-report">0 / 9</strong></div>
+<div id="match-feedback-wrap">
+<div class="feedback-box">
+<p class="feedback-status is-ok">尚未配對任何一組</p>
+<p class="feedback-detail">請點選左欄拓片與右欄釋義進行配對。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="match-finish-row" id="match-finish-wrap" style="display:none;">
+<button class="btn-primary" id="match-finish-btn" type="button">查看結算成績</button>
+</div>
+</div>
+<div class="stage-screen" id="match-result">
+<div class="section-heading-wrap">
+<span class="seal-mark">榜單</span>
+<h2 class="sub-heading">配對結算</h2>
+</div>
+<div class="result-score-box">
+<div>
+<div style="font-size:18px; color:var(--jw-muted);">本回合總分</div>
+<div class="result-score-num" id="match-final-score">0 / 9 分</div>
+</div>
+<div class="result-title-badge" id="match-final-title">見習小吏</div>
+</div>
+<div id="match-wrong-wrap"></div><div class="a19-result-tools" id="match-result-tools"></div>
+<button class="btn-primary" id="match-retry-btn" type="button">再玩一次</button>
+</div>
+</section>
+<!-- 互動 3：排序 -->
+<section aria-label="排序互動" class="book-frame" id="panel-sort" style="display:none;">
+<div class="stage-screen active start-card" id="sort-start">
+<div class="hero-badge-row">
+<span class="seal-mark">編次考序</span>
+</div>
+<h2 class="start-title">虎符與利簋排序</h2>
+<p class="start-rule">依序點選打亂的區塊進入答案列（再點一次可放回），共 11 個排序位置；全部填滿後才能按「檢查」。</p>
+<p class="start-count" id="sort-count-text">共 2 題</p>
+<div>
+<button class="btn-primary" id="sort-start-btn" type="button">開始排序</button>
+</div>
+</div>
+<div class="stage-screen" id="sort-play">
+<div class="hud-bar">
+<div class="hud-progress-wrap">
+<div class="hud-progress-label">
+<span id="sort-progress-text">第 1 題／共 2 題</span>
+<span id="sort-pct-text">0%</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="sort-progress-bar"></div>
+</div>
+</div>
+<div class="hud-stats">
+<div class="stat-pill">目前得分：<strong id="sort-score-text">0</strong></div>
+<div id="sort-streak-box"></div>
+</div>
+</div>
+<div class="sort-question-panel accent-card">
+<div class="section-heading-wrap">
+<span class="seal-mark">考題</span>
+<h2 class="sub-heading" id="sort-q-title">題目 1</h2>
+</div>
+<p class="sort-question-prompt" id="sort-q-desc"></p>
+</div>
+<div class="sort-workspace">
+<section aria-label="打亂的拓片選取區" class="accent-card sort-pool-panel">
+<div class="section-heading-wrap">
+<span class="seal-mark">拓片選取</span>
+<h3 class="sub-heading">打亂的區塊</h3>
+</div>
+<p class="sort-helper">點選左側拓片，依序放入右側答案格。</p>
+<div class="sort-pool-grid" id="sort-pool-grid"></div>
+</section>
+<section aria-label="排序答案區" class="accent-card sort-answer-panel">
+<div class="section-heading-wrap">
+<span class="seal-mark">案卷</span>
+<h3 class="sub-heading">依照順序填入</h3>
+</div>
+<div class="sort-answer-zone">
+<div class="sort-zone-title">答案列（再點一次可放回左側）</div>
+<div class="sort-slots" id="sort-answer-slots"></div>
+</div>
+<p id="sort-fill-status" class="a19-fill-status" aria-live="polite">目前已填入 0 格，請完成所有排序位置。</p>
+<div class="sort-actions">
+<button class="btn-primary" id="sort-check-btn" type="button">檢查</button>
+<button class="btn-secondary" id="sort-clear-btn" type="button">清空重排</button>
+<button class="btn-secondary" id="sort-next-btn" style="display:none;" type="button">下一題</button>
+</div>
+<div id="sort-feedback-wrap"></div>
+</section>
+</div>
+</div>
+<div class="stage-screen" id="sort-result">
+<div class="section-heading-wrap">
+<span class="seal-mark">榜單</span>
+<h2 class="sub-heading">排序結算</h2>
+</div>
+<div class="result-score-box">
+<div>
+<div style="font-size:18px; color:var(--jw-muted);">本回合總分</div>
+<div class="result-score-num" id="sort-final-score">0 / 2 分</div>
+</div>
+<div class="result-title-badge" id="sort-final-title">見習小吏</div>
+</div>
+<div id="sort-wrong-wrap"></div><div class="a19-result-tools" id="sort-result-tools"></div>
+<button class="btn-primary" id="sort-retry-btn" type="button">再玩一次</button>
+</div>
+</section>
+<section aria-label="論功行賞最終榜單" class="book-frame" id="panel-leaderboard" style="display:none;"><div class="stage-screen active"><div class="section-heading-wrap"><span class="seal-mark">征金・論功行賞</span><h2 class="sub-heading">論功行賞・最終榜單</h2></div><p>三項挑戰的正式成績｜採用各遊戲最近一次完整挑戰。</p><div id="leaderboard-content"></div></div></section></main>
+<section aria-label="資料來源" class="sources-section">
+<div class="section-heading-wrap">
+<span class="seal-mark">出處</span>
+<h2 class="sub-heading">資料來源</h2>
+</div>
+<ul class="sources-list">
+<li>胡雲鳳老師金文課講義</li>
+<li>書法空間</li>
+<li>金投收藏網</li>
+<li>國立故宮博物院</li>
+<li>小學堂</li>
+<li>漢語多功能字庫</li>
+<li>搜狐</li>
+<li>bilibili</li>
+</ul>
+</section>
+<footer class="jw-foot">「征金」白銀｜金文課分組專題</footer>
+<button aria-label="回到頁面頂端" class="back-to-top" id="backToTop" title="回到頁面頂端" type="button">↑</button>
+<!-- A9：全螢幕器物圖片檢視 -->
+<div aria-hidden="true" aria-label="題目圖片全螢幕檢視" aria-modal="true" class="image-viewer" id="mcqImageViewer" role="dialog" tabindex="-1">
+<!-- 關閉按鈕 -->
+<button aria-label="關閉圖片" class="image-viewer-close" id="mcqCloseImageViewer" type="button"><span aria-hidden="true" class="image-viewer-close-glyph">×</span></button>
+<!-- 全螢幕圖片 -->
+<div class="image-viewer-content">
+<img alt="題目放大圖片" id="mcqViewerImage">
+<!-- 圖片載入失敗提示 -->
+<p class="image-error" id="mcqImageError" role="alert">
+        圖片載入失敗，請稍後再試。
+      </p>
+</img></div>
+<!-- 圖片檢視工具列 -->
+<div class="image-viewer-toolbar">
+<!-- 重設檢視按鈕 -->
+<button class="image-viewer-reset" id="mcqResetImageViewer" type="button">
+<span aria-hidden="true">⟲</span>
+        重設檢視
+      </button>
+<!-- 單一可編輯倍率欄位：可選預設值，也可直接輸入自訂倍率 -->
+<div class="image-viewer-zoom-control" id="mcqImageViewerZoomControl">
+<label class="image-viewer-zoom-label" for="mcqImageViewerZoomInput">倍率</label>
+<input aria-controls="mcqImageViewerZoomPresets" aria-describedby="mcqImageViewerZoomHelp mcqImageViewerZoomError" aria-errormessage="mcqImageViewerZoomError" aria-expanded="false" aria-invalid="false" aria-label="圖片縮放倍率；按 Enter 或空白鍵開啟倍率選單，可選預設倍率或自訂倍率" autocomplete="off" id="mcqImageViewerZoomInput" inputmode="numeric" readonly="" spellcheck="false" type="text" value="100%"/>
+<span class="sr-only" id="mcqImageViewerZoomHelp">請輸入 50 到 800 之間的整數倍率，可輸入百分比符號。</span>
+<p aria-live="assertive" class="image-viewer-zoom-error" hidden="" id="mcqImageViewerZoomError" role="alert"></p>
+<div aria-label="縮放倍率選項" class="image-viewer-zoom-presets" id="mcqImageViewerZoomPresets" role="group">
+<button data-zoom="50" type="button">50%</button>
+<button data-zoom="75" type="button">75%</button>
+<button data-zoom="100" type="button">100%</button>
+<button data-zoom="125" type="button">125%</button>
+<button data-zoom="150" type="button">150%</button>
+<button data-zoom="200" type="button">200%</button>
+<button data-zoom="300" type="button">300%</button>
+<button aria-label="輸入自訂縮放倍率" data-action="custom-zoom" type="button">自訂倍率……</button>
+</div>
+</div>
+<span aria-atomic="true" aria-live="polite" class="image-viewer-zoom-status" hidden="" id="mcqImageViewerZoomStatus" role="status"></span>
+</div>
+<p class="image-viewer-exit-hint">
+      按右上角 ×、點擊圖片外空白處，或按 Esc 即可退出圖片檢視
+    </p>
+</div>
+<script>
+(function () {
+  "use strict";
+
+      // 全螢幕檢視器核心程式直接移植自首頁 index.html；僅調整圖片來源與觸發焦點。
+      let viewerLoadToken = 0;
+      let mcqViewerPreviousFocus = null;
+      let mcqViewerScrollY = 0;
+      let mcqPendingImageSrc = "";
+      let mcqPendingImageAlt = "";
+      const imageViewer = document.getElementById("mcqImageViewer");
+      const viewerImage = document.getElementById("mcqViewerImage");
+      const closeImageViewer = document.getElementById("mcqCloseImageViewer");
+      const imageError = document.getElementById("mcqImageError");
+      const zoomInput = document.getElementById("mcqImageViewerZoomInput");
+      const zoomPresets = document.getElementById("mcqImageViewerZoomPresets");
+      const zoomError = document.getElementById("mcqImageViewerZoomError");
+      const zoomStatus = document.getElementById("mcqImageViewerZoomStatus");
+      let zoomPresetMenuOpened = false;
+
+      // A10：ESC 關閉全螢幕檢視器。倍率選單／自訂輸入仍由各自欄位先處理；
+      // 若選單在背景狀態仍開啟，第一次 ESC 先收合選單，下一次才關閉檢視器。
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || !imageViewer.classList.contains("is-visible")) return;
+
+        if (zoomPresetMenuOpened) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeZoomPresetMenu();
+          zoomInput.focus();
+          return;
+        }
+
+        if (!zoomInput.readOnly) {
+          event.preventDefault();
+          event.stopPropagation();
+          zoomInput.value = `${Math.round(imageScale * 100)}%`;
+          zoomInput.readOnly = true;
+          clearZoomError();
+          zoomInput.focus();
+          return;
+        }
+
+        event.preventDefault();
+        closeImageViewerWindow();
+      });
+
+      // A10：焦點陷阱。Tab／Shift+Tab 僅能在檢視器目前可見的控制項間循環。
+      // 倍率預設選單關閉時，其按鈕不列入焦點順序；開啟時則自然加入循環。
+      function getViewerFocusableElements() {
+        const selector = 'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        return Array.from(imageViewer.querySelectorAll(selector)).filter(element => {
+          return element.getClientRects().length > 0 &&
+            getComputedStyle(element).visibility !== "hidden" &&
+            element.getAttribute("aria-hidden") !== "true";
+        });
+      }
+
+      imageViewer.addEventListener("keydown", event => {
+        if (event.key !== "Tab" || !imageViewer.classList.contains("is-visible")) return;
+        const focusable = getViewerFocusableElements();
+        if (!focusable.length) {
+          event.preventDefault();
+          imageViewer.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (!imageViewer.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && (active === first || !focusable.includes(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !focusable.includes(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }, true);
+
+      // 防止程式或瀏覽器將焦點移到遮罩外的背景頁面。
+      imageViewer.addEventListener("focusin", event => {
+        if (!imageViewer.classList.contains("is-visible") || imageViewer.contains(event.target)) return;
+        const focusable = getViewerFocusableElements();
+        (focusable[0] || imageViewer).focus();
+      });
+
+      // 圖片縮放與拖曳狀態
+      let imageScale = 1;
+      let imagePositionX = 0;
+      let imagePositionY = 0;
+      let isDraggingImage = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      let dragOriginX = 0;
+      let dragOriginY = 0;
+
+      let activePointers = new Map();
+      let pinchStartDistance = 0;
+      let pinchStartScale = 1;
+
+      // 更新圖片縮放與位置，並限制移動範圍
+      function updateViewerImage() {
+
+        const container = viewerImage.parentElement;
+
+        // 取得圖片與檢視區域的尺寸
+        // 桌面版四周保留 40px 留白
+        const isDesktop = window.innerWidth > 560;
+        const viewerPadding = isDesktop ? 40 : 0;
+
+        const containerWidth = container.clientWidth - viewerPadding * 2;
+        const containerHeight = container.clientHeight - viewerPadding * 2;
+
+        const imageWidth = viewerImage.offsetWidth * imageScale;
+        const imageHeight = viewerImage.offsetHeight * imageScale;
+
+        // 計算圖片可以移動的最大距離
+        const maxX = Math.max(0, (imageWidth - containerWidth) / 2);
+        const maxY = Math.max(0, (imageHeight - containerHeight) / 2);
+
+        // 限制圖片左右移動範圍
+        imagePositionX = Math.max(
+          -maxX,
+          Math.min(maxX, imagePositionX)
+        );
+
+        // 限制圖片上下移動範圍
+        imagePositionY = Math.max(
+          -maxY,
+          Math.min(maxY, imagePositionY)
+        );
+
+        // 更新圖片位置與大小
+        viewerImage.style.transform =
+          `translate(${imagePositionX}px, ${imagePositionY}px) scale(${imageScale})`;
+
+        // 同步單一倍率欄位；使用者編輯期間不覆寫正在輸入的內容。
+        const currentZoom = Math.round(imageScale * 100);
+        if (zoomInput && (zoomInput.readOnly || document.activeElement !== zoomInput)) {
+          zoomInput.value = `${currentZoom}%`;
+        }
+
+      }
+
+      // 視窗尺寸改變時，重新調整圖片
+      function resizeImageViewer() {
+        // 只有圖片檢視器開啟時才執行
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        // 圖片尚未載入完成，或目前處於載入失敗狀態時，不執行
+        if (!viewerImage.complete || !viewerImage.naturalWidth) return;
+        if (viewerImage.style.display === "none") return;
+
+        const container = viewerImage.parentElement;
+
+        // 桌面版四周保留 40px 黑色留白
+        const isDesktop = window.innerWidth > 560;
+        const viewerPadding = isDesktop ? 40 : 0;
+
+        const containerWidth = container.clientWidth - viewerPadding * 2;
+        const containerHeight = container.clientHeight - viewerPadding * 2;
+
+        const originalWidth = viewerImage.naturalWidth;
+        const originalHeight = viewerImage.naturalHeight;
+
+        // 重新計算圖片最適合的顯示比例
+        const fitScale = Math.min(
+          containerWidth / originalWidth,
+          containerHeight / originalHeight
+        );
+
+        viewerImage.style.width = `${originalWidth * fitScale}px`;
+        viewerImage.style.height = `${originalHeight * fitScale}px`;
+
+        // 重新置中，但保留目前的縮放倍率
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        updateViewerImage();
+      }
+
+      // 使用滑鼠滾輪縮放圖片
+      imageViewer.addEventListener("wheel", event => {
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        event.preventDefault();
+
+        const zoomSpeed = 0.001;
+        const newScale = imageScale - event.deltaY * zoomSpeed;
+
+        imageScale = Math.min(8, Math.max(0.5, newScale));
+
+        updateViewerImage();
+      }, { passive: false });
+
+
+      // 計算兩根手指之間的距離
+      function getPointerDistance() {
+        const points = Array.from(activePointers.values());
+
+        if (points.length < 2) return 0;
+
+        const dx = points[0].x - points[1].x;
+        const dy = points[0].y - points[1].y;
+
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+
+      // 開始拖曳或雙指縮放
+      viewerImage.addEventListener("pointerdown", event => {
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        event.preventDefault();
+
+        viewerImage.setPointerCapture(event.pointerId);
+
+        activePointers.set(event.pointerId, {
+          x: event.clientX,
+          y: event.clientY
+        });
+
+        if (activePointers.size === 1) {
+          isDraggingImage = true;
+
+          dragStartX = event.clientX;
+          dragStartY = event.clientY;
+
+          dragOriginX = imagePositionX;
+          dragOriginY = imagePositionY;
+        }
+
+        if (activePointers.size === 2) {
+          isDraggingImage = false;
+
+          pinchStartDistance = getPointerDistance();
+          pinchStartScale = imageScale;
+        }
+      });
+
+
+      // 移動手指或滑鼠
+      viewerImage.addEventListener("pointermove", event => {
+        if (!activePointers.has(event.pointerId)) return;
+
+        activePointers.set(event.pointerId, {
+          x: event.clientX,
+          y: event.clientY
+        });
+
+        // 兩根手指：縮放圖片
+        if (activePointers.size === 2) {
+          const distance = getPointerDistance();
+
+          if (pinchStartDistance > 0) {
+            imageScale = Math.min(
+              8,
+              Math.max(0.5, pinchStartScale * distance / pinchStartDistance)
+            );
+
+            updateViewerImage();
+          }
+        }
+
+        // 一根手指或滑鼠：拖曳圖片
+        else if (activePointers.size === 1 && isDraggingImage) {
+          imagePositionX = dragOriginX + event.clientX - dragStartX;
+          imagePositionY = dragOriginY + event.clientY - dragStartY;
+
+          updateViewerImage();
+        }
+      });
+
+
+      // 結束拖曳或縮放
+      function stopImagePointer(event) {
+        activePointers.delete(event.pointerId);
+
+        if (activePointers.size === 0) {
+          isDraggingImage = false;
+          pinchStartDistance = 0;
+        }
+
+        // 雙指縮放結束後，重新設定單指拖曳起點
+        else if (activePointers.size === 1) {
+          const remainingPointer = Array.from(activePointers.values())[0];
+
+          isDraggingImage = true;
+
+          dragStartX = remainingPointer.x;
+          dragStartY = remainingPointer.y;
+
+          dragOriginX = imagePositionX;
+          dragOriginY = imagePositionY;
+        }
+      }
+
+      viewerImage.addEventListener("pointerup", stopImagePointer);
+      viewerImage.addEventListener("pointercancel", stopImagePointer);
+      viewerImage.addEventListener("lostpointercapture", stopImagePointer);
+
+      // 開啟全螢幕圖片
+      function openImageViewer(src, alt, triggerElement) {
+        if (!src) return;
+        mcqPendingImageSrc = src;
+        mcqPendingImageAlt = alt || "題目圖片";
+        mcqViewerPreviousFocus = triggerElement || document.activeElement;
+
+        imageScale = 1;
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        isDraggingImage = false;
+        activePointers.clear();
+
+        viewerImage.style.transform = "none";
+        viewerImage.style.width = "auto";
+        viewerImage.style.height = "auto";
+
+        viewerImage.alt = mcqPendingImageAlt;
+
+        imageError.classList.remove("is-visible");
+        hideZoomStatus();
+
+        // 鎖住背景頁面捲動，避免誤觸頁面捲軸；關閉時會恢復原位置。
+        mcqViewerScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add("mcq-viewer-open");
+        document.body.classList.add("mcq-viewer-open");
+
+        imageViewer.classList.add("is-visible");
+        imageViewer.setAttribute("aria-hidden", "false");
+        const thisViewerLoad = ++viewerLoadToken;
+
+        // 全螢幕檢視器開啟後，立即將鍵盤焦點移入內層視窗。
+        // 這樣接下來的 Tab / Shift+Tab 才會從檢視器控制項開始導覽。
+        closeImageViewer.focus();
+
+        // 等圖片載入完成，再計算最佳顯示尺寸
+        viewerImage.onload = () => {
+          if (thisViewerLoad !== viewerLoadToken || !imageViewer.classList.contains("is-visible")) return;
+          const container = viewerImage.parentElement;
+
+          // 桌面版四周保留 40px 黑色留白
+          const isDesktop = window.innerWidth > 560;
+          const viewerPadding = isDesktop ? 40 : 0;
+
+          const containerWidth = container.clientWidth - viewerPadding * 2;
+          const containerHeight = container.clientHeight - viewerPadding * 2;
+
+          const originalWidth = viewerImage.naturalWidth;
+          const originalHeight = viewerImage.naturalHeight;
+
+          // 計算圖片放大至可用空間的最大比例
+          const fitScale = Math.min(
+            containerWidth / originalWidth,
+            containerHeight / originalHeight
+          );
+
+          // 依照原始比例設定圖片尺寸
+          viewerImage.style.width = `${originalWidth * fitScale}px`;
+          viewerImage.style.height = `${originalHeight * fitScale}px`;
+
+          // 每次開啟都回到置中、最大適合尺寸
+          imageScale = 1;
+          imagePositionX = 0;
+          imagePositionY = 0;
+
+          updateViewerImage();
+        };
+
+        // 圖片載入失敗時顯示提示
+        viewerImage.onerror = () => {
+          if (thisViewerLoad !== viewerLoadToken || !imageViewer.classList.contains("is-visible")) return;
+          viewerImage.style.display = "none";
+          viewerImage.style.width = "auto";
+          viewerImage.style.height = "auto";
+          viewerImage.style.transform = "none";
+
+          imageError.classList.add("is-visible");
+        };
+
+        viewerImage.src = mcqPendingImageSrc;
+      }
+
+
+      // 重設圖片檢視
+      function resetImageViewer() {
+        // 圖片尚未載入完成時不執行
+        if (!viewerImage.complete || !viewerImage.naturalWidth) return;
+
+        // 恢復初始適應畫面的倍率，並同步倍率欄位與選單狀態。
+        imageScale = 1;
+        zoomInput.value = "100%";
+        zoomInput.readOnly = true;
+        closeZoomPresetMenu();
+
+        // 恢復圖片中央位置
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        // 清除目前拖曳與雙指縮放狀態
+        isDraggingImage = false;
+        activePointers.clear();
+        pinchStartDistance = 0;
+        pinchStartScale = 1;
+
+        // 更新圖片，並向輔助科技回報重設結果。
+        updateViewerImage();
+        clearZoomError();
+        announceZoomStatus();
+      }
+
+
+      // 關閉全螢幕圖片
+      function closeImageViewerWindow() {
+        imageViewer.classList.remove("is-visible");
+        imageViewer.setAttribute("aria-hidden", "true");
+        document.documentElement.classList.remove("mcq-viewer-open");
+        document.body.classList.remove("mcq-viewer-open");
+        window.scrollTo(0, mcqViewerScrollY);
+        viewerLoadToken++;
+        viewerImage.onload = null;
+        viewerImage.onerror = null;
+
+        imageScale = 1;
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        isDraggingImage = false;
+        activePointers.clear();
+
+        viewerImage.style.transform = "none";
+        viewerImage.style.display = "block";
+        viewerImage.removeAttribute("src");
+        imageError.classList.remove("is-visible");
+        zoomInput.value = "100%";
+        zoomInput.readOnly = true;
+        clearZoomError();
+        hideZoomStatus();
+        closeZoomPresetMenu();
+
+        // 不論透過 Esc、右上角 × 或空白遮罩關閉，焦點都回到原器物圖片。
+        if (mcqViewerPreviousFocus && mcqViewerPreviousFocus.isConnected) mcqViewerPreviousFocus.focus();
+      }
+
+
+      // 點擊重設按鈕時恢復初始檢視
+      document.getElementById("mcqResetImageViewer")
+        .addEventListener("click", resetImageViewer);
+
+      // 單一倍率欄位：第一次點擊顯示預設倍率；選單開啟時再次點擊可輸入自訂值。
+      function closeZoomPresetMenu() {
+        zoomPresets.classList.remove("is-visible");
+        zoomPresetMenuOpened = false;
+        zoomInput.setAttribute("aria-expanded", "false");
+      }
+
+      function showZoomPresetMenu() {
+        zoomPresets.classList.add("is-visible");
+        zoomPresetMenuOpened = true;
+        zoomInput.setAttribute("aria-expanded", "true");
+      }
+
+      // 將輸入錯誤與縮放狀態分開回報，避免使用阻斷式 alert。
+      function clearZoomError() {
+        zoomError.textContent = "";
+        zoomError.hidden = true;
+        zoomInput.setAttribute("aria-invalid", "false");
+      }
+
+      let zoomStatusTimer = null;
+      let zoomStatusFadeTimer = null;
+
+      function hideZoomStatus() {
+        if (zoomStatusTimer !== null) {
+          clearTimeout(zoomStatusTimer);
+          zoomStatusTimer = null;
+        }
+        if (zoomStatusFadeTimer !== null) {
+          clearTimeout(zoomStatusFadeTimer);
+          zoomStatusFadeTimer = null;
+        }
+        zoomStatus.classList.remove("is-fading");
+        zoomStatus.hidden = true;
+        zoomStatus.textContent = "";
+      }
+
+      function showZoomError() {
+        hideZoomStatus();
+        zoomError.textContent = "請輸入 50 到 800 之間的整數倍率，例如 300 或 300%。";
+        zoomError.hidden = false;
+        zoomInput.setAttribute("aria-invalid", "true");
+      }
+
+      function announceZoomStatus() {
+        // 新提示出現時，取消上一輪的顯示與淡出計時，避免舊計時器提前收掉新提示。
+        if (zoomStatusTimer !== null) {
+          clearTimeout(zoomStatusTimer);
+          zoomStatusTimer = null;
+        }
+        if (zoomStatusFadeTimer !== null) {
+          clearTimeout(zoomStatusFadeTimer);
+          zoomStatusFadeTimer = null;
+        }
+
+        const message = `目前圖片縮放倍率為 ${Math.round(imageScale * 100)}%。`;
+        zoomStatus.classList.remove("is-fading");
+        zoomStatus.textContent = "";
+        zoomStatus.hidden = false;
+        requestAnimationFrame(() => {
+          if (!zoomStatus.hidden) zoomStatus.textContent = message;
+        });
+
+        zoomStatusTimer = setTimeout(() => {
+          zoomStatus.classList.add("is-fading");
+          zoomStatusTimer = null;
+          zoomStatusFadeTimer = setTimeout(() => {
+            zoomStatus.hidden = true;
+            zoomStatus.textContent = "";
+            zoomStatus.classList.remove("is-fading");
+            zoomStatusFadeTimer = null;
+          }, 300);
+        }, 2800);
+      }
+
+      function applyZoomValue(value) {
+        if (!Number.isInteger(value) || value < 50 || value > 800) return false;
+        if (!viewerImage.complete || !viewerImage.naturalWidth) return false;
+        imageScale = value / 100;
+        imagePositionX = 0;
+        imagePositionY = 0;
+        zoomInput.value = `${value}%`;
+        zoomInput.readOnly = true;
+        closeZoomPresetMenu();
+        updateViewerImage();
+        clearZoomError();
+        announceZoomStatus();
+        // 此函式只負責套用倍率；焦點由各操作情境自行決定，避免 Tab 失焦時被搶回。
+        return true;
+      }
+
+      function beginZoomEditing() {
+        closeZoomPresetMenu();
+        clearZoomError();
+        zoomInput.readOnly = false;
+        zoomInput.value = `${Math.round(imageScale * 100)}`;
+        zoomInput.focus();
+        zoomInput.select();
+      }
+
+      function finishZoomEditing() {
+        if (zoomInput.readOnly) return;
+        const rawValue = zoomInput.value.trim().replace(/％/g, "%").replace(/%$/, "").trim();
+        const value = Number(rawValue);
+
+        if (rawValue && Number.isInteger(value) && value >= 50 && value <= 800) {
+          applyZoomValue(value);
+        } else {
+          // 保留無效內容與編輯狀態，讓使用者回到欄位後可以直接修正；不搶回焦點。
+          showZoomError();
+        }
+      }
+
+      function applyZoomFieldValue() {
+        const rawValue = zoomInput.value.trim().replace(/％/g, "%").replace(/%$/, "").trim();
+        const value = Number(rawValue);
+        if (!rawValue || !Number.isInteger(value) || value < 50 || value > 800) {
+          showZoomError();
+          zoomInput.focus();
+          zoomInput.select();
+          return false;
+        }
+        return applyZoomValue(value);
+      }
+
+      zoomInput.addEventListener("input", () => {
+        const rawValue = zoomInput.value.trim().replace(/％/g, "%").replace(/%$/, "").trim();
+        const value = Number(rawValue);
+        if (rawValue && Number.isInteger(value) && value >= 50 && value <= 800) {
+          clearZoomError();
+        }
+      });
+
+      zoomInput.addEventListener("click", () => {
+        if (zoomInput.readOnly) {
+          if (!zoomPresetMenuOpened) {
+            showZoomPresetMenu();
+          } else {
+            beginZoomEditing();
+          }
+        }
+      });
+
+      zoomPresets.addEventListener("click", event => {
+        const customOption = event.target.closest('button[data-action="custom-zoom"]');
+        if (customOption) {
+          beginZoomEditing();
+          return;
+        }
+
+        const option = event.target.closest("button[data-zoom]");
+        if (!option) return;
+        if (applyZoomValue(Number(option.dataset.zoom))) zoomInput.focus();
+      });
+
+      zoomInput.addEventListener("keydown", event => {
+        if (zoomInput.readOnly && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (zoomPresetMenuOpened) {
+            closeZoomPresetMenu();
+          } else {
+            showZoomPresetMenu();
+          }
+        } else if (event.key === "Enter" && !zoomInput.readOnly) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (applyZoomFieldValue()) zoomInput.focus();
+        } else if (event.key === "Escape") {
+          if (zoomPresetMenuOpened) {
+            // 第一層：先關閉倍率選單，焦點回到倍率欄位；不關閉整個檢視器。
+            event.preventDefault();
+            event.stopPropagation();
+            closeZoomPresetMenu();
+            zoomInput.focus();
+            return;
+          }
+
+          if (!zoomInput.readOnly) {
+            // 第二層：正在輸入自訂倍率時，先取消編輯並還原目前倍率。
+            event.preventDefault();
+            event.stopPropagation();
+            zoomInput.value = `${Math.round(imageScale * 100)}%`;
+            zoomInput.readOnly = true;
+            clearZoomError();
+            zoomInput.focus();
+            return;
+          }
+
+          // 倍率欄位處於唯讀且選單已關閉：讓 ESC 冒泡至 document，
+          // 由全域 ESC 處理器關閉全螢幕檢視器。
+        }
+      });
+
+      // 預設倍率選項：方向鍵可移動，Home／End 可跳至首尾；Tab 順序維持原生行為。
+      zoomPresets.addEventListener("keydown", event => {
+        const options = Array.from(zoomPresets.querySelectorAll('button[data-zoom], button[data-action="custom-zoom"]'))
+          .filter(option => option.getClientRects().length > 0);
+        const currentOption = event.target.closest?.('button[data-zoom], button[data-action="custom-zoom"]');
+        const currentIndex = options.indexOf(currentOption);
+        if (currentIndex < 0) return;
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          closeZoomPresetMenu();
+          zoomInput.focus();
+          return;
+        }
+
+        let nextIndex = null;
+        if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % options.length;
+        else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + options.length) % options.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = options.length - 1;
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          options[nextIndex].focus();
+        }
+      });
+
+      zoomInput.addEventListener("blur", finishZoomEditing);
+
+      // 點擊倍率欄位以外的地方，結束編輯並關閉預設選單。
+      document.addEventListener("click", event => {
+        const clickedInput = event.target === zoomInput;
+        const clickedPreset = zoomPresets.contains(event.target);
+        if (clickedInput || clickedPreset) return;
+        finishZoomEditing();
+        closeZoomPresetMenu();
+      });
+
+
+
+
+
+      // 滑鼠按下 × 時阻止瀏覽器先把焦點移到即將隱藏的按鈕。
+      // 這樣關閉後，焦點可以留在原器物圖片，不會因按鈕隱藏而遺失。
+      closeImageViewer.addEventListener("pointerdown", event => {
+        event.preventDefault();
+      });
+
+      // 點擊右上角 × 時關閉全螢幕檢視，並在點擊預設行為結束後再次恢復焦點。
+      closeImageViewer.addEventListener("click", event => {
+        event.preventDefault();
+        closeImageViewerWindow();
+        requestAnimationFrame(() => {
+          if (!imageViewer.classList.contains("is-visible")) {
+            if (mcqViewerPreviousFocus && mcqViewerPreviousFocus.isConnected) mcqViewerPreviousFocus.focus();
+          }
+        });
+      });
+
+      // 點擊空白遮罩時，先阻止瀏覽器把滑鼠焦點留在遮罩上。
+      // 只處理真正的空白區，不影響圖片、工具列與控制項。
+      const imageViewerContent = viewerImage.parentElement;
+      imageViewer.addEventListener("pointerdown", event => {
+        if (event.target === imageViewerContent) {
+          event.preventDefault();
+        }
+      });
+
+      // 點擊圖片外的空白遮罩處關閉；關閉後於瀏覽器完成點擊預設行為後，
+      // 再將焦點明確送回原器物圖片。
+      imageViewer.addEventListener("click", event => {
+        if (event.target === imageViewerContent) {
+          event.preventDefault();
+          closeImageViewerWindow();
+          requestAnimationFrame(() => {
+            if (!imageViewer.classList.contains("is-visible")) {
+              if (mcqViewerPreviousFocus && mcqViewerPreviousFocus.isConnected) mcqViewerPreviousFocus.focus();
+            }
+          });
+        }
+      });
+
+      // 視窗尺寸改變時，重新調整圖片
+      window.addEventListener("resize", resizeImageViewer);
+
+
+  function createImgBox(filename, boxClass) {
+    const box = document.createElement("div");
+    box.className = "img-light-box " + boxClass;
+
+    const img = document.createElement("img");
+    img.src = "images/" + filename;
+    img.alt = filename;
+    img.loading = "lazy";
+
+    img.addEventListener("error", function () {
+      box.innerHTML = "";
+      const fb = document.createElement("div");
+      fb.className = "img-fallback-box";
+
+      const title = document.createElement("div");
+      title.className = "img-fallback-name";
+      title.textContent = "🖼 " + filename;
+
+      const tip = document.createElement("div");
+      tip.className = "img-fallback-tip";
+      tip.textContent = "放進 images 資料夾、上線後就會出現";
+
+      fb.appendChild(title);
+      fb.appendChild(tip);
+      box.appendChild(fb);
+    }, { once: true });
+
+    box.appendChild(img);
+
+    if (boxClass === "question-img-box") {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "點擊放大檢視題目圖片：" + filename);
+      const openFromImage = () => openImageViewer(img.currentSrc || img.src, img.alt, img);
+      img.addEventListener("click", openFromImage);
+      img.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openFromImage();
+        }
+      });
+
+      const fullscreenBtn = document.createElement("button");
+      fullscreenBtn.type = "button";
+      fullscreenBtn.className = "mcq-fullscreen-trigger";
+      fullscreenBtn.setAttribute("aria-label", "全螢幕檢視題目圖片");
+      fullscreenBtn.innerHTML = '<span class="expand-icon" aria-hidden="true">⤢</span><span>全螢幕檢視</span>';
+      fullscreenBtn.addEventListener("click", () => openImageViewer(img.currentSrc || img.src, img.alt, fullscreenBtn));
+      box.appendChild(fullscreenBtn);
+    }
+
+    return box;
+  }
+
+  /* 陣列隨機洗牌 */
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /* 三種稱號（不寫任何金文知識） */
+  function getTitleByRatio(score, maxScore) {
+    const ratio = maxScore > 0 ? score / maxScore : 0;
+    if (ratio >= 0.8) return "吉金大師";
+    if (ratio >= 0.45) return "宗廟執事";
+    return "見習小吏";
+  }
+
+  function renderStreakBadge(container, streak) {
+    container.innerHTML = "";
+    if (streak >= 3) {
+      const el = document.createElement("div");
+      el.className = "streak-banner";
+      el.textContent = "連對 " + streak + " 題！";
+      container.appendChild(el);
+    }
+  }
+
+  /* ==================== 互動 1：選擇題資料 ==================== */
+  const MCQ_DATA = [
+    {
+      id: 1,
+      image: "Q1.jpg",
+      prompt: "新郪虎符記載多少人出兵要出示虎符告知君王？",
+      options: [
+        { key: "A", text: "１０人" },
+        { key: "B", text: "５０人" },
+        { key: "C", text: "１００人" }
+      ],
+      answer: "B",
+      explanation: "新郪虎符記載出兵５０人要出示虎符告知君王。"
+    },
+    {
+      id: 2,
+      image: "Q2.jpg",
+      prompt: "小臣艅犀尊銘文記載王去攻打的國家是？",
+      options: [
+        { key: "A", text: "人方" },
+        { key: "B", text: "鬼方" },
+        { key: "C", text: "土方" }
+      ],
+      answer: "A",
+      explanation: "小臣艅犀尊銘文記載王去攻打的國家是人方。"
+    },
+    {
+      id: 3,
+      image: null,
+      prompt: "征伐銘文的內容？",
+      options: [
+        { key: "A", text: "打仗失敗" },
+        { key: "B", text: "祈願獲勝" },
+        { key: "C", text: "戰爭大捷" }
+      ],
+      answer: "C",
+      explanation: "征伐銘文的內容是戰爭大捷。"
+    },
+    {
+      id: 4,
+      image: "多友鼎_器物2.jpg",
+      prompt: "為什麼古人會將征伐事蹟鑄刻在青銅器上？",
+      options: [
+        { key: "A", text: "作為裝飾，增加器物美觀" },
+        { key: "B", text: "記錄功績，彰顯榮耀並傳諸後世" },
+        { key: "C", text: "作為軍隊作戰時的暗號" }
+      ],
+      answer: "B",
+      explanation: "古人將征伐事蹟鑄刻在青銅器上，是為了記錄功績，彰顯榮耀並傳諸後世。"
+    },
+    {
+      id: 5,
+      image: null,
+      prompt: "在征伐銘文中看不到哪種內容？",
+      options: [
+        { key: "A", text: "戰爭獲勝而得到君王賞賜" },
+        { key: "B", text: "對於被打敗的惋惜和自我勉勵" },
+        { key: "C", text: "在征伐中的戰果" }
+      ],
+      answer: "B",
+      explanation: "征伐銘文中看不到對於被打敗的惋惜和自我勉勵。"
+    },
+    {
+      id: 6,
+      image: "王令.jpg",
+      prompt: "征伐銘文中若出現「王命」一詞，最可能代表什麼？",
+      options: [
+        { key: "A", text: "將領自行決定戰爭" },
+        { key: "B", text: "君王下達軍事命令" },
+        { key: "C", text: "敵方主動投降" }
+      ],
+      answer: "B",
+      explanation: "征伐銘文中出現「王命」，代表君王下達軍事命令。"
+    },
+    {
+      id: 7,
+      image: "利簋銘文.png",
+      prompt: "下列何者是青銅器上征伐銘文，除了研究古文字外的歷史價值？",
+      options: [
+        { key: "A", text: "還原戰爭的細節" },
+        { key: "B", text: "能夠提供古代軍事、政治及社會活動的記錄" },
+        { key: "C", text: "證明史書記載" },
+        { key: "D", text: "以上皆是" }
+      ],
+      answer: "D",
+      explanation: "青銅器上征伐銘文除了研究古文字外，還包含還原戰爭細節、提供古代軍事政治及社會活動記錄、證明史書記載，故選以上皆是。"
+    },
+    {
+      id: 8,
+      image: "defend-u.jpg",
+      prompt: "這張圖是征伐銘文中的常見字，請問其在銘文中的釋義是?",
+      options: [
+        { key: "A", text: "防禦" },
+        { key: "B", text: "助攻" },
+        { key: "C", text: "攻打" }
+      ],
+      answer: "A",
+      explanation: "此字在征伐銘文中的釋義是防禦。"
+    },
+    {
+      id: 9,
+      image: "折首.jpg",
+      prompt: "「折首」在征伐銘文中的含意是?",
+      options: [
+        { key: "A", text: "覲見叩首" },
+        { key: "B", text: "將領點兵" },
+        { key: "C", text: "斬殺敵人" }
+      ],
+      answer: "C",
+      explanation: "「折首」在征伐銘文中的含意是斬殺敵人。"
+    }
+  ];
+
+  /* ==================== 互動 2：配對資料 ==================== */
+  const MATCH_DATA = [
+    { id: "attack", image: "attack.jpg", meaning: "出兵討伐", explanation: "此金文字詞對應的意思是「出兵討伐」。" , clerical: "征" },
+    { id: "defend-s", image: "defend-s.jpg", meaning: "防衛保禦", explanation: "此金文字詞對應的意思是「防衛保禦」。" , clerical: "戍" },
+    { id: "win", image: "win.jpg", meaning: "戰爭獲勝", explanation: "此金文字詞對應的意思是「戰爭獲勝」。" , clerical: "克" },
+    { id: "calm", image: "calm.jpg", meaning: "平定止息", explanation: "此金文字詞對應的意思是「平定止息」。" , clerical: "靜（靖）" },
+    { id: "army", image: "army.jpg", meaning: "軍隊編制", explanation: "此金文字詞對應的意思是「軍隊編制」。" , clerical: "師" },
+    { id: "pursuit", image: "pursuit.jpg", meaning: "追擊敵軍", explanation: "此金文字詞對應的意思是「追擊敵軍」。" , clerical: "追" },
+    { id: "prisoner", image: "prisoner.jpg", meaning: "戰俘奴隸", explanation: "此金文字詞對應的意思是「戰俘奴隸」。" , clerical: "孚" },
+    { id: "ask", image: "ask.jpg", meaning: "捉拿審問", explanation: "此金文字詞對應的意思是「捉拿審問」。" , clerical: "執訊" },
+    { id: "kill", image: "kill.jpg", meaning: "擊殺敵人", explanation: "此金文字詞對應的意思是「擊殺敵人」。" , clerical: "折首" }
+  ];
+
+  /* ==================== 互動 3：排序資料 ==================== */
+  const SORT_DATA = [
+    {
+      id: "tiger-order",
+      title: "題目 1：虎符敬稱對應時代",
+      description: "根據虎符對王的敬稱，判斷其對應的時代。",
+      explanation: "依虎符對王的敬稱順序為：杜虎符稱「君」，對應秦惠文君；新郪虎符稱「王」，對應秦惠文王；陽陵虎符稱「皇帝」，對應秦始皇。",
+      items: [
+        { uid: "t1", label: "杜虎符-君", image: "tiger1.jpg" },
+        { uid: "t2", label: "新郪虎符-王", image: "tiger2.jpg" },
+        { uid: "t3", label: "陽陵虎符-皇帝", image: "tiger3.jpg" }
+      ]
+    },
+    {
+      id: "ligui-order",
+      title: "題目 2：利簋拓片排序",
+      description: "根據利簋釋文將以下拓片排序成正確的樣子。釋文：珷征商，隹（唯）甲子朝，歲鼎克，聞（昏）夙又（有）商。辛未，王才（在）管師，易（通賜）又（右）吏利金，用乍（作）旜公寶尊彝",
+      explanation: "請依利簋釋文脈絡將 8 張拓片依序排成正確順序。",
+      items: [
+        { uid: "L1", label: "拓片 1", image: "L1.jpg" },
+        { uid: "L2", label: "拓片 2", image: "L2.jpg" },
+        { uid: "L3", label: "拓片 3", image: "L3.jpg" },
+        { uid: "L4", label: "拓片 4", image: "L4.jpg" },
+        { uid: "L5", label: "拓片 5", image: "L5.jpg" },
+        { uid: "L6", label: "拓片 6", image: "L6.jpg" },
+        { uid: "L7", label: "拓片 7", image: "L7.jpg" },
+        { uid: "L8", label: "拓片 8", image: "L8.jpg" }
+      ]
+    }
+  ];
+
+  /* ==================== A19：正式成績、錯題練習與最終榜單 ==================== */
+  const LEADERBOARD_STORAGE_KEY = "zhengjin_learning_records_v2";
+  function loadLeaderboardRecords() {
+    try {
+      const raw = localStorage.getItem(LEADERBOARD_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) { return {}; }
+  }
+  let leaderboardRecords = loadLeaderboardRecords();
+  function isValidFormalRecord(record, expectedMax) {
+    return !!record && record.completed === true &&
+      Number.isInteger(record.score) && record.score >= 0 && record.score <= expectedMax &&
+      record.maxScore === expectedMax && Number.isFinite(record.completedAt) && record.completedAt > 0;
+  }
+  function saveFormalResult(game, score, maxScore) {
+    // 僅完整挑戰的結果頁會呼叫此函式；再做一次分數範圍檢查，避免無效資料進榜。
+    if (!Number.isInteger(score) || !Number.isInteger(maxScore) || maxScore <= 0 || score < 0 || score > maxScore) return;
+    leaderboardRecords[game] = { score, maxScore, completedAt: Date.now(), completed: true };
+    try { localStorage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(leaderboardRecords)); }
+    catch (error) { console.warn("無法保存正式成績：", error); }
+  }
+  function makeActionButton(label, className, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className || "btn-secondary";
+    button.textContent = label;
+    button.addEventListener("click", onClick);
+    return button;
+  }
+  function appendAnswerDetails(container, title, rows) {
+    const details = document.createElement("details");
+    details.className = "a19-answer-details";
+    const summary = document.createElement("summary");
+    summary.textContent = "展開完整解答（包含答對題目）";
+    details.appendChild(summary);
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    details.appendChild(heading);
+    const list = document.createElement("div");
+    list.className = "a19-answer-list";
+    rows.forEach((row, index) => {
+      const card = document.createElement("article");
+      card.className = "a19-answer-card";
+      const h = document.createElement("strong");
+      h.textContent = (index + 1) + ". " + row.title;
+      card.appendChild(h);
+      if (row.answer) {
+        const answer = document.createElement("p");
+        answer.textContent = "正確答案：" + row.answer;
+        card.appendChild(answer);
+      }
+      if (row.explanation) {
+        const explanation = document.createElement("p");
+        explanation.textContent = "說明：" + row.explanation;
+        card.appendChild(explanation);
+      }
+      list.appendChild(card);
+    });
+    details.appendChild(list);
+    container.appendChild(details);
+  }
+  function renderResultTools(game, options) {
+    const host = document.getElementById(game + "-result-tools");
+    if (!host) return;
+    host.innerHTML = "";
+    const { isPractice, wrongCount, sourceWrongCount, score, maxScore, answers, startPractice, openBoard } = options;
+    if (isPractice) {
+      const compare = document.createElement("div");
+      compare.className = "a19-practice-summary";
+      const rate = maxScore ? Math.round(score / maxScore * 100) : 0;
+      compare.textContent = "錯題複習成效｜本次複習前錯題 " + sourceWrongCount + " 題；本次答對 " + score + "／" + maxScore + " 題，正確率 " + rate + "%。此成績不計入正式總榜。";
+      host.appendChild(compare);
+    }
+    if (wrongCount > 0) {
+      host.appendChild(makeActionButton("只重做錯題（" + wrongCount + "）", "btn-secondary", startPractice));
+    } else {
+      const clean = document.createElement("p");
+      clean.className = "a19-no-wrong";
+      clean.textContent = "本次挑戰全部正確，沒有需要重做的錯題！";
+      host.appendChild(clean);
+    }
+    appendAnswerDetails(host, "完整解答", answers);
+    host.appendChild(makeActionButton("前往論功行賞・最終榜單", "btn-primary", openBoard));
+  }
+
+  // A25：以網站視覺取代 Chrome 原生 confirm，並提供可鍵盤操作的確認對話框。
+  function openFormalScoreResetDialog() {
+    const dialog = document.getElementById("formal-score-reset-dialog");
+    if (!dialog) return;
+    const cancel = document.getElementById("formal-score-reset-cancel");
+    dialog.classList.add("is-open");
+    dialog.setAttribute("aria-hidden", "false");
+    document.body.classList.add("jw-dialog-open");
+    if (cancel) cancel.focus();
+  }
+  function closeFormalScoreResetDialog() {
+    const dialog = document.getElementById("formal-score-reset-dialog");
+    if (!dialog) return;
+    dialog.classList.remove("is-open");
+    dialog.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("jw-dialog-open");
+    const trigger = document.querySelector(".a24-reset-button");
+    if (trigger) trigger.focus();
+  }
+  function confirmFormalScoreReset() {
+    leaderboardRecords = {};
+    try { localStorage.removeItem(LEADERBOARD_STORAGE_KEY); }
+    catch (error) { console.warn("無法清除正式成績：", error); }
+    closeFormalScoreResetDialog();
+    renderLeaderboard();
+  }
+  document.addEventListener("click", event => {
+    if (event.target && event.target.id === "formal-score-reset-cancel") closeFormalScoreResetDialog();
+    if (event.target && event.target.id === "formal-score-reset-confirm") confirmFormalScoreReset();
+    if (event.target && event.target.id === "formal-score-reset-dialog") closeFormalScoreResetDialog();
+  });
+  document.addEventListener("keydown", event => {
+    const dialog = document.getElementById("formal-score-reset-dialog");
+    if (!dialog || !dialog.classList.contains("is-open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeFormalScoreResetDialog();
+    }
+    if (event.key === "Tab") {
+      const controls = [...dialog.querySelectorAll("button:not([disabled])")];
+      if (!controls.length) return;
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+
+  function renderLeaderboard() {
+    const host = document.getElementById("leaderboard-content");
+    if (!host) return;
+    host.innerHTML = "";
+    const games = [
+      { key: "mcq", title: "金文知識選擇題", max: MCQ_DATA.length },
+      { key: "match", title: "金文字詞配對", max: MATCH_DATA.length },
+      { key: "sort", title: "拓片順序排列", max: SORT_DATA.reduce((sum, q) => sum + q.items.length, 0) }
+    ];
+    const completed = games.filter(game => isValidFormalRecord(leaderboardRecords[game.key], game.max));
+    const allDone = completed.length === games.length;
+    const totalScore = completed.reduce((sum, game) => sum + leaderboardRecords[game.key].score, 0);
+    const totalMax = games.reduce((sum, game) => sum + game.max, 0); // 9 + 9 + 11 = 29
+    const hero = document.createElement("div");
+    hero.className = "a19-leaderboard-hero";
+    const label = document.createElement("p");
+    label.textContent = "三項挑戰的正式成績";
+    hero.appendChild(label);
+    const score = document.createElement("div");
+    score.className = "a19-total-score";
+    score.textContent = allDone ? totalScore + " / " + totalMax : "尚未完成三項挑戰";
+    hero.appendChild(score);
+    const status = document.createElement("p");
+    status.textContent = allDone ? "總成績｜" + getTitleByRatio(totalScore, totalMax) : "完成三種遊戲的完整挑戰後，才會產生正式總分與稱號。";
+    hero.appendChild(status);
+    host.appendChild(hero);
+    const rows = document.createElement("div");
+    rows.className = "a19-leaderboard-rows";
+    games.forEach(game => {
+      const record = leaderboardRecords[game.key];
+      const valid = isValidFormalRecord(record, game.max);
+      const row = document.createElement("article");
+      row.className = "a19-leaderboard-row";
+      const h = document.createElement("h3");
+      h.textContent = game.title;
+      row.appendChild(h);
+      const value = document.createElement("strong");
+      value.textContent = valid ? record.score + " / " + game.max : "尚未完成";
+      row.appendChild(value);
+      const track = document.createElement("div");
+      track.className = "a19-leaderboard-track";
+      const fill = document.createElement("span");
+      fill.style.width = valid ? Math.max(0, Math.min(100, record.score / game.max * 100)) + "%" : "0%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      rows.appendChild(row);
+    });
+    host.appendChild(rows);
+    const note = document.createElement("p");
+    note.className = "a19-board-note";
+    note.textContent = "採用每種遊戲最近一次完整挑戰成績；錯題練習不會更動正式總榜。成績保存在目前瀏覽器；本版只採計完成完整挑戰後寫入的有效紀錄，舊版測試紀錄不列入榜單。排序題共 11 個位置，總分滿分 29 分。";
+    host.appendChild(note);
+
+    const actions = document.createElement("div");
+    actions.className = "a24-leaderboard-actions";
+    const resetButton = makeActionButton("歸零再戰", "btn-secondary a24-reset-button", () => {
+      openFormalScoreResetDialog();
+    });
+    resetButton.setAttribute("aria-label", "歸零再戰：清除本瀏覽器保存的三項正式成績");
+    actions.appendChild(resetButton);
+    host.appendChild(actions);
+  }
+  function openLeaderboard() {
+    modeButtons.forEach(btn => {
+      const active = btn.getAttribute("data-mode") === "leaderboard";
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    Object.keys(panels).forEach(key => { panels[key].style.display = key === "leaderboard" ? "block" : "none"; });
+    renderLeaderboard();
+    document.dispatchEvent(new CustomEvent("jw:modechange", { detail: { mode: "leaderboard" } }));
+  }
+
+  /* ==================== 頂部模式切換 ==================== */
+  const modeButtons = document.querySelectorAll(".mode-btn");
+  const panels = {
+    mcq: document.getElementById("panel-mcq"),
+    match: document.getElementById("panel-match"),
+    sort: document.getElementById("panel-sort"),
+    leaderboard: document.getElementById("panel-leaderboard")
+  };
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetMode = btn.getAttribute("data-mode");
+      modeButtons.forEach((b) => {
+        const isTarget = b.getAttribute("data-mode") === targetMode;
+        b.classList.toggle("active", isTarget);
+        b.setAttribute("aria-pressed", String(isTarget));
+      });
+      Object.keys(panels).forEach((key) => {
+        panels[key].style.display = key === targetMode ? "block" : "none";
+      });
+      // B1.3：通知獨立的進場控制器；遊戲狀態、題目與計分邏輯不在此修改。
+      document.dispatchEvent(new CustomEvent("jw:modechange", { detail: { mode: targetMode } }));
+    });
+  });
+
+  /* ==================== 選擇題控制器 ==================== */
+  const mcqState = {
+    questions: [],
+    index: 0,
+    score: 0,
+    streak: 0,
+    selectedKey: null,
+    checked: false,
+    wrongItems: [],
+    mode: "full",
+    practiceSourceCount: 0
+  };
+
+  const mcqStartScreen = document.getElementById("mcq-start");
+  const mcqPlayScreen = document.getElementById("mcq-play");
+  const mcqResultScreen = document.getElementById("mcq-result");
+
+  function switchMcqScreen(screenName) {
+    mcqStartScreen.classList.toggle("active", screenName === "start");
+    mcqPlayScreen.classList.toggle("active", screenName === "play");
+    mcqResultScreen.classList.toggle("active", screenName === "result");
+  }
+
+  function startMcqGame(isPractice = false) {
+    const sourceWrong = isPractice ? mcqState.wrongItems.slice() : [];
+    const ids = new Set(sourceWrong.map(item => item.id));
+    const sourceQuestions = isPractice ? MCQ_DATA.filter(q => ids.has(q.id)) : MCQ_DATA;
+    if (!sourceQuestions.length) return;
+    mcqState.mode = isPractice ? "practice" : "full";
+    mcqState.practiceSourceCount = sourceQuestions.length;
+    mcqState.questions = shuffleArray(sourceQuestions).map((q) => ({
+      ...q,
+      shuffledOptions: shuffleArray(q.options)
+    }));
+    mcqState.index = 0;
+    mcqState.score = 0;
+    mcqState.streak = 0;
+    mcqState.wrongItems = [];
+    switchMcqScreen("play");
+    renderMcqQuestion();
+  }
+
+  function renderMcqQuestion() {
+    const q = mcqState.questions[mcqState.index];
+    const total = mcqState.questions.length;
+    mcqState.selectedKey = null;
+    mcqState.checked = false;
+
+    document.getElementById("mcq-progress-text").textContent = "第 " + (mcqState.index + 1) + " 題／共 " + total + " 題";
+    const pct = Math.round((mcqState.index / total) * 100);
+    document.getElementById("mcq-pct-text").textContent = pct + "%";
+    document.getElementById("mcq-progress-bar").style.width = pct + "%";
+    document.getElementById("mcq-score-text").textContent = String(mcqState.score);
+    renderStreakBadge(document.getElementById("mcq-streak-box"), mcqState.streak);
+
+    document.getElementById("mcq-q-label").textContent = "第 " + (mcqState.index + 1) + " 題";
+    // 題目文字先顯示，題圖緊接在題目下方、選項上方。
+    document.getElementById("mcq-prompt-text").textContent = q.prompt;
+
+    const imgWrap = document.getElementById("mcq-img-wrap");
+    imgWrap.innerHTML = "";
+    if (q.image) {
+      imgWrap.style.marginBottom = "16px";
+      imgWrap.appendChild(createImgBox(q.image, "question-img-box"));
+    } else {
+      imgWrap.style.marginBottom = "0";
+    }
+
+    const grid = document.getElementById("mcq-options-grid");
+    grid.innerHTML = "";
+    q.shuffledOptions.forEach((opt, optionIndex) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mcq-option-btn";
+      btn.setAttribute("data-key", opt.key);
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "opt-key";
+      keySpan.textContent = String.fromCharCode(65 + optionIndex);
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener("click", () => {
+        if (mcqState.checked) return;
+        mcqState.selectedKey = opt.key;
+        grid.querySelectorAll(".mcq-option-btn").forEach((b) => {
+          b.classList.toggle("selected", b.getAttribute("data-key") === opt.key);
+        });
+        document.getElementById("mcq-check-btn").disabled = false;
+      });
+
+      grid.appendChild(btn);
+    });
+
+    document.getElementById("mcq-check-btn").disabled = true;
+    document.getElementById("mcq-check-btn").style.display = "inline-flex";
+    document.getElementById("mcq-next-btn").style.display = "none";
+    document.getElementById("mcq-feedback-wrap").innerHTML = "";
+  }
+
+  function checkMcqAnswer() {
+    if (!mcqState.selectedKey || mcqState.checked) return;
+    mcqState.checked = true;
+    const q = mcqState.questions[mcqState.index];
+    const isCorrect = mcqState.selectedKey === q.answer;
+    const correctOpt = q.options.find((o) => o.key === q.answer);
+    const chosenOpt = q.options.find((o) => o.key === mcqState.selectedKey);
+    const correctDisplayIndex = q.shuffledOptions.findIndex((o) => o.key === q.answer);
+    const chosenDisplayIndex = q.shuffledOptions.findIndex((o) => o.key === mcqState.selectedKey);
+    const correctDisplayLabel = correctDisplayIndex >= 0 ? String.fromCharCode(65 + correctDisplayIndex) : q.answer;
+    const chosenDisplayLabel = chosenDisplayIndex >= 0 ? String.fromCharCode(65 + chosenDisplayIndex) : mcqState.selectedKey;
+
+    const grid = document.getElementById("mcq-options-grid");
+    grid.querySelectorAll(".mcq-option-btn").forEach((btn) => {
+      const k = btn.getAttribute("data-key");
+      btn.disabled = true;
+      btn.classList.remove("selected");
+
+      if (k === q.answer) {
+        btn.classList.add("correct");
+        const mark = document.createElement("span");
+        mark.className = "mark-badge";
+        mark.textContent = "✓";
+        btn.appendChild(mark);
+      } else if (k === mcqState.selectedKey && !isCorrect) {
+        btn.classList.add("wrong");
+        const mark = document.createElement("span");
+        mark.className = "mark-badge";
+        mark.textContent = "✗";
+        btn.appendChild(mark);
+      }
+    });
+
+    const fbWrap = document.getElementById("mcq-feedback-wrap");
+    const box = document.createElement("div");
+    box.className = "feedback-box";
+
+    const status = document.createElement("p");
+    const detail = document.createElement("p");
+    detail.className = "feedback-detail";
+
+    if (isCorrect) {
+      mcqState.score += 1;
+      mcqState.streak += 1;
+      status.className = "feedback-status is-ok";
+      status.textContent = "答對了！＋1 分";
+      detail.textContent = q.explanation;
+    } else {
+      mcqState.streak = 0;
+      status.className = "feedback-status is-err";
+      status.textContent = "答錯了（正確答案：" + correctDisplayLabel + "．" + (correctOpt ? correctOpt.text : "") + "）";
+      detail.textContent = q.explanation;
+      mcqState.wrongItems.push({
+        id: q.id,
+        prompt: q.prompt,
+        yourAnswer: chosenOpt ? chosenDisplayLabel + "．" + chosenOpt.text : mcqState.selectedKey,
+        correctAnswer: correctOpt ? correctDisplayLabel + "．" + correctOpt.text : q.answer,
+        explanation: q.explanation
+      });
+    }
+
+    box.appendChild(status);
+    box.appendChild(detail);
+    fbWrap.innerHTML = "";
+    fbWrap.appendChild(box);
+
+    document.getElementById("mcq-score-text").textContent = String(mcqState.score);
+    renderStreakBadge(document.getElementById("mcq-streak-box"), mcqState.streak);
+
+    document.getElementById("mcq-check-btn").style.display = "none";
+    const nextBtn = document.getElementById("mcq-next-btn");
+    nextBtn.style.display = "inline-flex";
+    nextBtn.textContent = mcqState.index + 1 < mcqState.questions.length ? "下一題" : "查看結果";
+  }
+
+  function showMcqResult() {
+    document.getElementById("mcq-progress-bar").style.width = "100%";
+    document.getElementById("mcq-pct-text").textContent = "100%";
+    switchMcqScreen("result");
+
+    const total = mcqState.questions.length;
+    document.getElementById("mcq-final-score").textContent = mcqState.score + " / " + total + " 分";
+    document.getElementById("mcq-final-title").textContent = getTitleByRatio(mcqState.score, total);
+
+    const wrongWrap = document.getElementById("mcq-wrong-wrap");
+    wrongWrap.innerHTML = "";
+    if (mcqState.wrongItems.length === 0) {
+      const okBox = document.createElement("div");
+      okBox.className = "feedback-box";
+      okBox.style.marginBottom = "22px";
+      okBox.innerHTML = '<p class="feedback-status is-ok">全部答對！沒有錯題。</p>';
+      wrongWrap.appendChild(okBox);
+    } else {
+      const list = document.createElement("div");
+      list.className = "wrong-list";
+      mcqState.wrongItems.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "wrong-item";
+        card.innerHTML =
+          '<div style="font-weight:700; font-size:20px; margin-bottom:6px;">錯題 ' + (idx + 1) + '：' + item.prompt + '</div>' +
+          '<div style="color:var(--jw-accent); margin-bottom:4px;">你的作答：' + item.yourAnswer + ' ｜ 正確答案：' + item.correctAnswer + '</div>' +
+          '<div style="color:var(--jw-ink);">說明：' + item.explanation + '</div>';
+        list.appendChild(card);
+      });
+      wrongWrap.appendChild(list);
+    }
+    if (mcqState.mode === "full") saveFormalResult("mcq", mcqState.score, total);
+    const allAnswers = MCQ_DATA.map(q => {
+      const correct = q.options.find(o => o.key === q.answer);
+      return { title: q.prompt, answer: correct ? correct.text : q.answer, explanation: q.explanation };
+    });
+    document.getElementById("mcq-retry-btn").textContent = "重新挑戰完整遊戲";
+    renderResultTools("mcq", {
+      isPractice: mcqState.mode === "practice", wrongCount: mcqState.wrongItems.length,
+      sourceWrongCount: mcqState.practiceSourceCount, score: mcqState.score, maxScore: total,
+      answers: allAnswers, startPractice: () => startMcqGame(true), openBoard: openLeaderboard
+    });
+  }
+
+  document.getElementById("mcq-start-btn").addEventListener("click", () => startMcqGame(false));
+  document.getElementById("mcq-check-btn").addEventListener("click", checkMcqAnswer);
+  document.getElementById("mcq-next-btn").addEventListener("click", () => {
+    if (mcqState.index + 1 < mcqState.questions.length) {
+      mcqState.index += 1;
+      renderMcqQuestion();
+    } else {
+      showMcqResult();
+    }
+  });
+  document.getElementById("mcq-retry-btn").addEventListener("click", () => startMcqGame(false));
+
+  /* ==================== 互動 2：配對控制器 ==================== */
+  const matchState = {
+    pairs: [],
+    leftOrder: [],
+    rightOrder: [],
+    selectedSide: null, // 'left' | 'right' | null
+    selectedId: null,
+    matchedIds: new Set(),
+    wrongIds: new Set(),
+    score: 0,
+    streak: 0,
+    attempts: 0,
+    errorAttempts: 0,
+    mode: "full",
+    practiceSourceCount: 0
+  };
+
+  const matchStartScreen = document.getElementById("match-start");
+  const matchPlayScreen = document.getElementById("match-play");
+  const matchResultScreen = document.getElementById("match-result");
+
+  function switchMatchScreen(screenName) {
+    matchStartScreen.classList.toggle("active", screenName === "start");
+    matchPlayScreen.classList.toggle("active", screenName === "play");
+    matchResultScreen.classList.toggle("active", screenName === "result");
+  }
+
+  function startMatchGame(isPractice = false) {
+    const sourceWrongIds = isPractice ? Array.from(matchState.wrongIds) : [];
+    const sourcePairs = isPractice ? MATCH_DATA.filter(pair => sourceWrongIds.includes(pair.id)) : MATCH_DATA;
+    if (!sourcePairs.length) return;
+    matchState.mode = isPractice ? "practice" : "full";
+    matchState.practiceSourceCount = sourcePairs.length;
+    matchState.pairs = shuffleArray(sourcePairs);
+    matchState.leftOrder = shuffleArray(matchState.pairs);
+    matchState.rightOrder = shuffleArray(matchState.pairs);
+    matchState.selectedSide = null;
+    matchState.selectedId = null;
+    matchState.matchedIds = new Set();
+    matchState.wrongIds = new Set();
+    matchState.score = 0;
+    matchState.streak = 0;
+    matchState.attempts = 0;
+    matchState.errorAttempts = 0;
+
+    document.getElementById("match-finish-wrap").style.display = "none";
+    document.getElementById("match-feedback-wrap").innerHTML =
+      '<div class="feedback-box"><p class="feedback-status is-ok">尚未配對任何一組</p><p class="feedback-detail">請點選左欄拓片與右欄釋義進行配對。</p></div>';
+
+    switchMatchScreen("play");
+    renderMatchBoard();
+  }
+
+  function renderMatchBoard() {
+    const total = matchState.pairs.length;
+    const done = matchState.matchedIds.size;
+    const pct = Math.round((done / total) * 100);
+
+    document.getElementById("match-progress-text").textContent = "已完成 " + done + "／共 " + total + " 組";
+    document.getElementById("match-pct-text").textContent = pct + "%";
+    document.getElementById("match-progress-bar").style.width = pct + "%";
+    document.getElementById("match-score-text").textContent = String(matchState.score);
+    const reportScore = document.getElementById("match-score-report");
+    if (reportScore) reportScore.textContent = matchState.score + " / " + total;
+    renderStreakBadge(document.getElementById("match-streak-box"), matchState.streak);
+
+    const leftGrid = document.getElementById("match-left-grid");
+    const rightGrid = document.getElementById("match-right-grid");
+    leftGrid.innerHTML = "";
+    rightGrid.innerHTML = "";
+
+    for (let i = 0; i < total; i++) {
+      const leftItem = matchState.leftOrder[i];
+      const rightItem = matchState.rightOrder[i];
+
+      const leftBtn = document.createElement("button");
+      leftBtn.type = "button";
+      leftBtn.className = "match-card match-card-image";
+      if (matchState.matchedIds.has(leftItem.id)) {
+        leftBtn.classList.add("matched");
+        leftBtn.disabled = true;
+      } else if (matchState.selectedSide === "left" && matchState.selectedId === leftItem.id) {
+        leftBtn.classList.add("selected");
+      }
+      leftBtn.appendChild(createImgBox(leftItem.image, "card-img-box"));
+      const leftCaption = document.createElement("span");
+      leftCaption.textContent = matchState.matchedIds.has(leftItem.id)
+        ? "✓ " + leftItem.clerical + "｜" + leftItem.meaning
+        : "金文字詞 #" + (i + 1);
+      leftBtn.appendChild(leftCaption);
+      leftBtn.addEventListener("click", () => handleMatchClick("left", leftItem.id));
+      leftGrid.appendChild(leftBtn);
+
+      const rightBtn = document.createElement("button");
+      rightBtn.type = "button";
+      rightBtn.className = "match-card match-card-meaning";
+      if (matchState.matchedIds.has(rightItem.id)) {
+        rightBtn.classList.add("matched");
+        rightBtn.disabled = true;
+      } else if (matchState.selectedSide === "right" && matchState.selectedId === rightItem.id) {
+        rightBtn.classList.add("selected");
+      }
+      const rightText = document.createElement("span");
+      rightText.textContent = matchState.matchedIds.has(rightItem.id)
+        ? "✓ " + rightItem.meaning
+        : rightItem.meaning;
+      rightBtn.appendChild(rightText);
+      rightBtn.addEventListener("click", () => handleMatchClick("right", rightItem.id));
+      rightGrid.appendChild(rightBtn);
+    }
+
+    if (done === total) {
+      document.getElementById("match-finish-wrap").style.display = "flex";
+    }
+  }
+
+  function handleMatchClick(side, id) {
+    if (matchState.matchedIds.has(id)) return;
+
+    // 同一張再點一次就取消
+    if (matchState.selectedSide === side && matchState.selectedId === id) {
+      matchState.selectedSide = null;
+      matchState.selectedId = null;
+      renderMatchBoard();
+      return;
+    }
+
+    // 尚未選取或點的是同一側，改為選取這張
+    if (!matchState.selectedSide || matchState.selectedSide === side) {
+      matchState.selectedSide = side;
+      matchState.selectedId = id;
+      renderMatchBoard();
+      return;
+    }
+
+    // 左右各選一張，自動判斷對錯
+    const leftId = side === "left" ? id : matchState.selectedId;
+    const rightId = side === "right" ? id : matchState.selectedId;
+    const isMatch = leftId === rightId;
+    matchState.attempts += 1;
+
+    matchState.selectedSide = null;
+    matchState.selectedId = null;
+
+    const fbWrap = document.getElementById("match-feedback-wrap");
+    const box = document.createElement("div");
+    box.className = "feedback-box";
+
+    const status = document.createElement("p");
+    const detail = document.createElement("p");
+    detail.className = "feedback-detail";
+
+    if (isMatch) {
+      matchState.matchedIds.add(leftId);
+      matchState.score += 1;
+      matchState.streak += 1;
+      const targetPair = matchState.pairs.find((p) => p.id === leftId);
+      status.className = "feedback-status is-ok";
+      status.textContent = "配對成功！＋1 分";
+      detail.textContent = "隸定字：「" + targetPair.clerical + "」；字義：「" + targetPair.meaning + "」。" + targetPair.explanation;
+    } else {
+      matchState.errorAttempts += 1;
+      matchState.streak = 0;
+      matchState.wrongIds.add(leftId);
+      matchState.wrongIds.add(rightId);
+      const leftPair = matchState.pairs.find((p) => p.id === leftId);
+      const rightPair = matchState.pairs.find((p) => p.id === rightId);
+      status.className = "feedback-status is-err";
+      status.textContent = "✗ 配對不符";
+      detail.textContent =
+        "你將「" + (rightPair ? rightPair.meaning : "") + "」與另一張拓片配對；正確應為「" +
+        (leftPair ? leftPair.meaning : "") + "」對應其金文字詞。" +
+        (leftPair ? leftPair.explanation : "");
+    }
+
+    box.appendChild(status);
+    box.appendChild(detail);
+    fbWrap.innerHTML = "";
+    fbWrap.appendChild(box);
+
+    renderMatchBoard();
+  }
+
+  function showMatchResult() {
+    switchMatchScreen("result");
+    const total = matchState.pairs.length;
+    document.getElementById("match-final-score").textContent = matchState.score + " / " + total + " 分";
+    document.getElementById("match-final-title").textContent = getTitleByRatio(matchState.score, total);
+
+    const wrongWrap = document.getElementById("match-wrong-wrap");
+    wrongWrap.innerHTML = "";
+    const wrongListData = matchState.pairs.filter((p) => matchState.wrongIds.has(p.id));
+
+    if (wrongListData.length === 0) {
+      const okBox = document.createElement("div");
+      okBox.className = "feedback-box";
+      okBox.style.marginBottom = "22px";
+      okBox.innerHTML = '<p class="feedback-status is-ok">一次配對全中！沒有錯題。</p>';
+      wrongWrap.appendChild(okBox);
+    } else {
+      const list = document.createElement("div");
+      list.className = "wrong-list";
+      wrongListData.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "wrong-item";
+        card.innerHTML =
+          '<div style="font-weight:700; font-size:20px; margin-bottom:6px;">曾配錯項目 ' + (idx + 1) + '：' + item.meaning + '（' + item.image + '）</div>' +
+          '<div style="color:var(--jw-ink);">說明：' + item.explanation + '</div>';
+        list.appendChild(card);
+      });
+      wrongWrap.appendChild(list);
+    }
+    const accuracy = matchState.attempts ? Math.round(matchState.score / matchState.attempts * 100) : 0;
+    const stats = document.createElement("div");
+    stats.className = "a19-match-stats";
+    [ [matchState.score, "正確配對數"], [matchState.errorAttempts, "錯誤嘗試數"], [matchState.attempts, "總嘗試次數"], [accuracy + "%", "配對正確率"] ].forEach(([value, label]) => {
+      const item = document.createElement("div"); item.className = "a19-match-stat";
+      const strong = document.createElement("strong"); strong.textContent = String(value); item.appendChild(strong);
+      const span = document.createElement("span"); span.textContent = label; item.appendChild(span); stats.appendChild(item);
+    });
+    wrongWrap.prepend(stats);
+    if (matchState.mode === "full") saveFormalResult("match", matchState.score, total);
+    const allAnswers = MATCH_DATA.map(item => ({ title: item.clerical + "（" + item.image + "）", answer: item.meaning, explanation: item.explanation }));
+    document.getElementById("match-retry-btn").textContent = "重新挑戰完整遊戲";
+    renderResultTools("match", {
+      isPractice: matchState.mode === "practice", wrongCount: matchState.wrongIds.size,
+      sourceWrongCount: matchState.practiceSourceCount, score: matchState.score, maxScore: total,
+      answers: allAnswers, startPractice: () => startMatchGame(true), openBoard: openLeaderboard
+    });
+  }
+
+  document.getElementById("match-start-btn").addEventListener("click", () => startMatchGame(false));
+  document.getElementById("match-finish-btn").addEventListener("click", showMatchResult);
+  document.getElementById("match-retry-btn").addEventListener("click", () => startMatchGame(false));
+
+  /* ==================== 互動 3：排序控制器 ==================== */
+  const sortState = {
+    questions: [],
+    index: 0,
+    shuffledPool: [],
+    chosenUids: [],
+    score: 0,
+    maxScore: 0,
+    streak: 0,
+    checked: false,
+    wrongItems: [],
+    mode: "full",
+    practiceSourceCount: 0
+  };
+
+  const sortStartScreen = document.getElementById("sort-start");
+  const sortPlayScreen = document.getElementById("sort-play");
+  const sortResultScreen = document.getElementById("sort-result");
+
+  function switchSortScreen(screenName) {
+    sortStartScreen.classList.toggle("active", screenName === "start");
+    sortPlayScreen.classList.toggle("active", screenName === "play");
+    sortResultScreen.classList.toggle("active", screenName === "result");
+  }
+
+  function startSortGame(isPractice = false) {
+    const sourceWrong = isPractice ? sortState.wrongItems.slice() : [];
+    const ids = new Set(sourceWrong.map(item => item.id));
+    const sourceQuestions = isPractice ? SORT_DATA.filter(q => ids.has(q.id)) : SORT_DATA;
+    if (!sourceQuestions.length) return;
+    sortState.mode = isPractice ? "practice" : "full";
+    sortState.practiceSourceCount = sourceQuestions.length;
+    sortState.questions = shuffleArray(sourceQuestions);
+    sortState.index = 0;
+    sortState.score = 0;
+    sortState.maxScore = sortState.questions.reduce((sum, q) => sum + q.items.length, 0);
+    sortState.streak = 0;
+    sortState.wrongItems = [];
+    switchSortScreen("play");
+    renderSortQuestion();
+  }
+
+  function renderSortQuestion() {
+    const q = sortState.questions[sortState.index];
+    const totalQ = sortState.questions.length;
+    sortState.shuffledPool = shuffleArray(q.items);
+    sortState.chosenUids = [];
+    sortState.checked = false;
+
+    document.getElementById("sort-progress-text").textContent = "第 " + (sortState.index + 1) + " 題／共 " + totalQ + " 題";
+    const pct = Math.round((sortState.index / totalQ) * 100);
+    document.getElementById("sort-pct-text").textContent = pct + "%";
+    document.getElementById("sort-progress-bar").style.width = pct + "%";
+    document.getElementById("sort-score-text").textContent = String(sortState.score);
+    renderStreakBadge(document.getElementById("sort-streak-box"), sortState.streak);
+
+    document.getElementById("sort-q-title").textContent = q.title;
+    document.getElementById("sort-q-desc").textContent = q.description;
+    document.getElementById("sort-check-btn").disabled = true;
+    document.getElementById("sort-check-btn").style.display = "inline-flex";
+    document.getElementById("sort-clear-btn").disabled = false;
+    document.getElementById("sort-next-btn").style.display = "none";
+    document.getElementById("sort-feedback-wrap").innerHTML = "";
+
+    refreshSortBoards();
+  }
+
+  function refreshSortBoards() {
+    const q = sortState.questions[sortState.index];
+    const poolGrid = document.getElementById("sort-pool-grid");
+    const slotsGrid = document.getElementById("sort-answer-slots");
+    poolGrid.innerHTML = "";
+    slotsGrid.innerHTML = "";
+
+    // 打亂區塊池
+    sortState.shuffledPool.forEach((item) => {
+      const isChosen = sortState.chosenUids.includes(item.uid);
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "sort-tile" + (isChosen ? " used-placeholder" : "");
+      tile.disabled = isChosen || sortState.checked;
+
+      tile.appendChild(createImgBox(item.image, "card-img-box"));
+      const lbl = document.createElement("span");
+      lbl.textContent = item.label;
+      tile.appendChild(lbl);
+
+      tile.addEventListener("click", () => {
+        if (sortState.checked || isChosen) return;
+        sortState.chosenUids.push(item.uid);
+        refreshSortBoards();
+      });
+
+      poolGrid.appendChild(tile);
+    });
+
+    // 答案列
+    sortState.chosenUids.forEach((uid, idx) => {
+      const item = q.items.find((x) => x.uid === uid);
+      if (!item) return;
+      const slotBtn = document.createElement("button");
+      slotBtn.type = "button";
+      slotBtn.className = "sort-tile in-answer";
+      slotBtn.disabled = sortState.checked;
+
+      const badge = document.createElement("span");
+      badge.className = "slot-order-badge";
+      badge.textContent = String(idx + 1);
+
+      slotBtn.appendChild(badge);
+      slotBtn.appendChild(createImgBox(item.image, "card-img-box"));
+
+      const lbl = document.createElement("span");
+      lbl.textContent = item.label;
+      slotBtn.appendChild(lbl);
+
+      slotBtn.addEventListener("click", () => {
+        if (sortState.checked) return;
+        sortState.chosenUids.splice(idx, 1);
+        refreshSortBoards();
+      });
+
+      slotsGrid.appendChild(slotBtn);
+    });
+    const checkButton = document.getElementById("sort-check-btn");
+    const clearButton = document.getElementById("sort-clear-btn");
+    checkButton.disabled = sortState.checked || sortState.chosenUids.length !== q.items.length;
+    clearButton.disabled = sortState.checked;
+    const fillStatus = document.getElementById("sort-fill-status");
+    if (fillStatus) {
+      const filled = sortState.chosenUids.length;
+      fillStatus.textContent = filled === q.items.length
+        ? "已填滿全部 " + q.items.length + " 格，可以檢查答案。"
+        : "目前已填入 " + filled + "／" + q.items.length + " 格，請先完成所有排序位置。";
+    }
+  }
+
+  function checkSortAnswer() {
+    if (sortState.checked) return;
+    const currentQuestion = sortState.questions[sortState.index];
+    if (!currentQuestion || sortState.chosenUids.length !== currentQuestion.items.length) return;
+    sortState.checked = true;
+    const q = sortState.questions[sortState.index];
+    const expectedUids = q.items.map((x) => x.uid);
+
+    let matchedSlots = 0;
+    for (let i = 0; i < expectedUids.length; i++) {
+      if (sortState.chosenUids[i] === expectedUids[i]) {
+        matchedSlots += 1;
+      }
+    }
+
+    const isAllRight = matchedSlots === expectedUids.length;
+    sortState.score += matchedSlots;
+    if (isAllRight) {
+      sortState.streak += 1;
+    } else {
+      sortState.streak = 0;
+    }
+
+    // 標示答案列每格對錯
+    const slotsGrid = document.getElementById("sort-answer-slots");
+    const slotButtons = slotsGrid.querySelectorAll(".sort-tile");
+    slotButtons.forEach((btn, idx) => {
+      const ok = sortState.chosenUids[idx] === expectedUids[idx];
+      btn.classList.add(ok ? "correct-tile" : "wrong-tile");
+      const mark = document.createElement("span");
+      mark.className = "mark-badge";
+      mark.style.marginLeft = "0";
+      mark.textContent = ok ? "✓" : "✗";
+      btn.appendChild(mark);
+    });
+
+    const correctOrderLabels = q.items.map((it, idx) => (idx + 1) + ". " + it.label).join(" → ");
+    const fbWrap = document.getElementById("sort-feedback-wrap");
+    const box = document.createElement("div");
+    box.className = "feedback-box";
+
+    const status = document.createElement("p");
+    const detail = document.createElement("p");
+    detail.className = "feedback-detail";
+
+    if (isAllRight) {
+      status.className = "feedback-status is-ok";
+      status.textContent = "順序完全正確！本題得 " + matchedSlots + " / " + expectedUids.length + " 分";
+      detail.textContent = q.explanation;
+    } else {
+      status.className = "feedback-status is-err";
+      status.textContent = "本題排對 " + matchedSlots + " / " + expectedUids.length + " 格（得 " + matchedSlots + " 分）";
+      detail.textContent = "正確順序：" + correctOrderLabels + "。說明：" + q.explanation;
+      sortState.wrongItems.push({
+        id: q.id,
+        title: q.title,
+        got: matchedSlots + " / " + expectedUids.length + " 格",
+        correctOrder: correctOrderLabels,
+        explanation: q.explanation
+      });
+    }
+
+    box.appendChild(status);
+    box.appendChild(detail);
+    fbWrap.innerHTML = "";
+    fbWrap.appendChild(box);
+
+    document.getElementById("sort-score-text").textContent = String(sortState.score);
+    renderStreakBadge(document.getElementById("sort-streak-box"), sortState.streak);
+
+    document.getElementById("sort-check-btn").disabled = true;
+    document.getElementById("sort-clear-btn").disabled = true;
+    const nextBtn = document.getElementById("sort-next-btn");
+    nextBtn.style.display = "inline-flex";
+    nextBtn.textContent = sortState.index + 1 < sortState.questions.length ? "下一題" : "查看結果";
+  }
+
+  function showSortResult() {
+    document.getElementById("sort-progress-bar").style.width = "100%";
+    document.getElementById("sort-pct-text").textContent = "100%";
+    switchSortScreen("result");
+
+    document.getElementById("sort-final-score").textContent = sortState.score + " / " + sortState.maxScore + " 分";
+    document.getElementById("sort-final-title").textContent = getTitleByRatio(sortState.score, sortState.maxScore);
+
+    const wrongWrap = document.getElementById("sort-wrong-wrap");
+    wrongWrap.innerHTML = "";
+    if (sortState.wrongItems.length === 0) {
+      const okBox = document.createElement("div");
+      okBox.className = "feedback-box";
+      okBox.style.marginBottom = "22px";
+      okBox.innerHTML = '<p class="feedback-status is-ok">排序全對！沒有錯題。</p>';
+      wrongWrap.appendChild(okBox);
+    } else {
+      const list = document.createElement("div");
+      list.className = "wrong-list";
+      sortState.wrongItems.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "wrong-item";
+        card.innerHTML =
+          '<div style="font-weight:700; font-size:20px; margin-bottom:6px;">錯題 ' + (idx + 1) + '：' + item.title + '（排對 ' + item.got + '）</div>' +
+          '<div style="color:var(--jw-accent); margin-bottom:4px;">正確順序：' + item.correctOrder + '</div>' +
+          '<div style="color:var(--jw-ink);">說明：' + item.explanation + '</div>';
+        list.appendChild(card);
+      });
+      wrongWrap.appendChild(list);
+    }
+    if (sortState.mode === "full") saveFormalResult("sort", sortState.score, sortState.maxScore);
+    const allAnswers = SORT_DATA.map(q => ({
+      title: q.title,
+      answer: q.items.map((item, index) => (index + 1) + ". " + item.label).join(" → "),
+      explanation: q.explanation
+    }));
+    document.getElementById("sort-retry-btn").textContent = "重新挑戰完整遊戲";
+    renderResultTools("sort", {
+      isPractice: sortState.mode === "practice", wrongCount: sortState.wrongItems.length,
+      sourceWrongCount: sortState.practiceSourceCount, score: sortState.score, maxScore: sortState.maxScore,
+      answers: allAnswers, startPractice: () => startSortGame(true), openBoard: openLeaderboard
+    });
+  }
+
+  document.getElementById("sort-start-btn").addEventListener("click", () => startSortGame(false));
+  document.getElementById("sort-clear-btn").addEventListener("click", () => {
+    if (sortState.checked) return;
+    sortState.chosenUids = [];
+    sortState.shuffledPool = shuffleArray(sortState.questions[sortState.index].items);
+    document.getElementById("sort-feedback-wrap").innerHTML = "";
+    refreshSortBoards();
+  });
+  document.getElementById("sort-check-btn").addEventListener("click", checkSortAnswer);
+  document.getElementById("sort-next-btn").addEventListener("click", () => {
+    if (sortState.index + 1 < sortState.questions.length) {
+      sortState.index += 1;
+      renderSortQuestion();
+    } else {
+      showSortResult();
+    }
+  });
+  document.getElementById("sort-retry-btn").addEventListener("click", () => startSortGame(false));
+  // A19：榜單可由上方獨立導覽進入；載入時只讀取既有紀錄，不建立虛構成績。
+  // A20：開始／完整重玩事件明確傳入 false，避免 MouseEvent 被誤判為錯題練習。
+  // A21：最終榜單面板加入進場動畫控制器，避免面板顯示後仍維持透明。
+  renderLeaderboard();
+})();</script>
+<script>
+// H-K-1：回頂端按鈕獨立控制，不介入任何遊戲狀態或事件流程。
+(() => {
+  const button = document.getElementById("backToTop");
+  if (!button) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updateVisibility = () => {
+    button.classList.toggle("is-visible", window.scrollY > 300);
+  };
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+  });
+})();
+</script>
+<script id="b14-reveal-controller-play">
+// B1.4：恢復 HK1 的雙 requestAnimationFrame 初始化節奏，避免首屏在首次繪製前
+// 就被 Observer 加上 is-revealed，導致使用者只看到靜態完成狀態。
+// Observer 回呼內也延後兩個影格再切換 class，確保 opacity:0 的起始狀態已經繪製。
+// 保留 B1.3 的逾時 fail-open、目前可見面板觀察及模式切換同步。
+(() => {
+  const selector = '.page-shell > .hero-section, .page-shell > .switcher-grid, .page-shell > .book-frame, body > .sources-section, body > .jw-foot';
+  const allTargets = Array.from(document.querySelectorAll(selector));
+  const panels = new Set(['panel-mcq', 'panel-match', 'panel-sort', 'panel-leaderboard']);
+  const isPanel = element => panels.has(element.id);
+  const isVisible = element => getComputedStyle(element).display !== 'none';
+  const showAll = () => allTargets.forEach(element => element.classList.add('is-revealed'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!allTargets.length) return;
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    showAll();
+    return;
+  }
+
+  let observer = null;
+  let receivedInitialEntry = false;
+  let fallbackTimer = null;
+  const observed = new Set();
+  const transitionTokens = new WeakMap();
+
+  const afterTwoFrames = callback => {
+    requestAnimationFrame(() => requestAnimationFrame(callback));
+  };
+
+  const scheduleRevealState = (element, shouldReveal) => {
+    const token = (transitionTokens.get(element) || 0) + 1;
+    transitionTokens.set(element, token);
+    afterTwoFrames(() => {
+      // 若同一元素在等待期間又收到新的進出視窗通知，丟棄舊狀態，避免競態。
+      if (transitionTokens.get(element) !== token) return;
+      element.classList.toggle('is-revealed', shouldReveal);
+    });
+  };
+
+  const observeVisibleTarget = element => {
+    if (!element || !isVisible(element) || observed.has(element) || !observer) return;
+    element.classList.remove('is-revealed');
+    observed.add(element);
+    observer.observe(element);
+  };
+
+  const startObserver = () => {
+    try {
+      observer = new IntersectionObserver(entries => {
+        try {
+          if (entries.length) receivedInitialEntry = true;
+          entries.forEach(entry => {
+            scheduleRevealState(entry.target, entry.isIntersecting);
+          });
+          if (receivedInitialEntry && fallbackTimer !== null) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+        } catch (error) {
+          showAll();
+          if (observer) observer.disconnect();
+          console.warn('[play B1.4] Observer 回呼失敗，已改為直接顯示內容。', error);
+        }
+      }, { threshold: 0.08 });
+
+      allTargets.forEach(element => {
+        if (!isPanel(element)) observeVisibleTarget(element);
+      });
+      const activePanel = allTargets.find(element => isPanel(element) && isVisible(element));
+      observeVisibleTarget(activePanel);
+
+      fallbackTimer = window.setTimeout(() => {
+        if (!receivedInitialEntry) {
+          showAll();
+          if (observer) observer.disconnect();
+          console.warn('[play B1.4] Observer 初始回呼逾時，已啟用顯示備援。');
+        }
+      }, 1800);
+
+      document.addEventListener('jw:modechange', event => {
+        const idByMode = { mcq: 'panel-mcq', match: 'panel-match', sort: 'panel-sort', leaderboard: 'panel-leaderboard' };
+        const nextPanel = document.getElementById(idByMode[event.detail && event.detail.mode]);
+        if (!nextPanel) return;
+        // 先讓既有遊戲控制器完成 display 切換，再於下一影格開始觀察新面板。
+        requestAnimationFrame(() => {
+          try {
+            observeVisibleTarget(nextPanel);
+          } catch (error) {
+            nextPanel.classList.add('is-revealed');
+            console.warn('[play B1.4] 新面板動畫同步失敗，已直接顯示面板。', error);
+          }
+        });
+      });
+    } catch (error) {
+      if (fallbackTimer !== null) clearTimeout(fallbackTimer);
+      showAll();
+      if (observer) observer.disconnect();
+      console.warn('[play B1.4] 動畫初始化失敗，已改為直接顯示內容。', error);
+    }
+  };
+
+  // 關鍵修正：先讓瀏覽器至少完成兩次畫面更新，再建立 Observer。
+  // 這是 HK1 原版有效的初始化節奏，B1.3 的同步啟動缺少了這一段。
+  try {
+    afterTwoFrames(startObserver);
+  } catch (error) {
+    showAll();
+    console.warn('[play B1.4] 雙影格初始化不可用，已改為直接顯示內容。', error);
+  }
+})();
+</script>
+<style id="a17-sort-answer-fixed-height">
+/* A17：答題後的勾叉標記浮在卡片上，不參與格線排版，避免答案卡片被撐高 */
+.sort-slots .sort-tile {
+  position: relative;
+  box-sizing: border-box;
+  height: 84px;
+  min-height: 84px;
+  max-height: 84px;
+  overflow: hidden;
+  padding-right: 38px;
+}
+.sort-slots .sort-tile .mark-badge {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 !important;
+  font-size: 20px;
+  line-height: 1;
+  z-index: 2;
+}
+@media(max-width:560px) {
+  .sort-slots .sort-tile { height: 68px; min-height: 68px; max-height: 68px; padding-right: 34px; }
+}
+</style>
+
+<div class="jw-confirm-backdrop" id="formal-score-reset-dialog" aria-hidden="true">
+  <section class="jw-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="formal-score-reset-title" aria-describedby="formal-score-reset-description">
+    <p class="jw-confirm-kicker">征金・論功行賞</p>
+    <h2 class="jw-confirm-title" id="formal-score-reset-title">重新整備，再度出征？</h2>
+    <p class="jw-confirm-copy" id="formal-score-reset-description">確定要將本瀏覽器保存的三項正式成績全部歸零嗎？</p>
+    <div class="jw-confirm-warning"><span aria-hidden="true">⚠</span><span>此操作無法復原。遊戲內容與錯題練習不會受到影響。</span></div>
+    <div class="jw-confirm-actions">
+      <button class="btn-secondary jw-confirm-cancel" id="formal-score-reset-cancel" type="button">暫不歸零</button>
+      <button class="btn-primary jw-confirm-danger" id="formal-score-reset-confirm" type="button">確認歸零</button>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
