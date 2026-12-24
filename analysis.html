@@ -1,0 +1,3740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「征金」白銀｜金文解析</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<!-- analysis test v3: modal analysis dialog, researched seven-object details, preserve v2 transcription data. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--jw-main:#B0442E;--jw-bg:#191514;--jw-ink:#F2EEE6;--jw-nav-ink:#fff;--jw-accent:#D8A297;--jw-card:#292524;--jw-muted:#A9B3AF;--jw-scroll-cover-height:58.5px}
+body{margin:0;background:var(--jw-bg);color:var(--jw-ink);font-family:"Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif}
+.jw-nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 20px;background:var(--jw-main);width:100%;box-sizing:border-box}
+/* 與 HK1 統一：導覽列維持磚紅底，未選取連結以淡白遮罩回饋 Hover。 */
+.jw-link{transition:background .18s ease}
+.jw-link:hover{background:rgba(255,255,255,.14)}
+.jw-link.on:hover{background:var(--jw-nav-ink)}
+
+.jw-site{color:var(--jw-nav-ink);font-weight:700;font-size:20px;text-decoration:none}
+.jw-links{display:flex;flex-wrap:wrap;gap:6px}
+.jw-link{padding:8px 14px;border-radius:999px;color:var(--jw-nav-ink);text-decoration:none;font-size:18px}
+.jw-link.on{background:var(--jw-nav-ink);color:var(--jw-main);font-weight:700}
+.jw-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.jw-tag{display:inline-block;margin:40px 0 8px;padding:4px 14px;border:1.5px solid var(--jw-accent);border-radius:999px;color:var(--jw-accent);font-size:17px;letter-spacing:.08em}
+.jw-h1{margin:8px 0 12px;font-size:clamp(32px,5vw,46px);line-height:1.25;color:var(--jw-accent)}
+.jw-lead{max-width:720px;margin:0 0 32px;font-size:19px;line-height:1.8;color:var(--jw-muted)}
+.jw-h2{margin:48px 0 20px;font-size:clamp(24px,3vw,30px);color:var(--jw-ink)}
+.jw-h2::after{content:"";display:block;width:48px;height:4px;margin-top:10px;border-radius:2px;background:var(--jw-main)}
+.jw-card{background:var(--jw-card);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35);padding:20px}
+.jw-tbd{display:inline-block;padding:2px 10px;border:2px dashed var(--jw-muted);border-radius:8px;color:var(--jw-muted)}
+.jw-foot{margin-top:48px;padding:20px;text-align:center;font-size:17px;border-top:3px solid var(--jw-main)}
+
+
+/* 銘文選讀：分類標示不參與器物卡片的尺寸計算 */
+#objectList.object-list{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;width:100%;}
+#objectList.is-grouped .object-group{display:grid;grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;align-items:start;}
+#objectList.is-grouped .object-group-cards{display:grid;grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;min-width:0;}
+#objectList.is-grouped .object-group-heading{position:absolute;top:0;left:-132px;width:116px;display:flex;align-items:stretch;gap:10px;padding:0;pointer-events:none;}
+#objectList.is-grouped .object-group-heading::before{content:"";display:block;flex:0 0 4px;align-self:stretch;min-height:64px;border-radius:4px;background:var(--jw-main);}
+#objectList.is-grouped .object-group-heading-copy{min-width:0;}
+#objectList.is-grouped .object-group-heading h3{margin:0 0 5px;color:var(--jw-ink);font-size:16px;line-height:1.45;overflow-wrap:anywhere;}
+#objectList.is-grouped .object-group-count{display:block;color:var(--jw-muted);font-size:12px;line-height:1.4;}
+#objectList.is-grouped .object-group-caption{margin:5px 0 0;color:var(--jw-muted);font-size:11px;line-height:1.45;}
+#objectList.is-grouped .object-group + .object-group{padding:0;border:0;}
+@media(max-width:1449px){
+ #objectList.object-list.is-grouped{display:flex;flex-direction:column;gap:24px;}
+ #objectList.is-grouped .object-group{display:block;}
+ #objectList.is-grouped .object-group-heading{position:static;width:auto;margin:0 0 12px;}
+ #objectList.is-grouped .object-group-heading::before{min-height:38px;}
+ #objectList.is-grouped .object-group-heading h3{font-size:17px;}
+ #objectList.is-grouped .object-group-caption{font-size:13px;}
+ #objectList.is-grouped .object-group-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+}
+@media(max-width:700px){#objectList.object-list{grid-template-columns:repeat(2,minmax(0,1fr));}#objectList.object-list.is-grouped{gap:20px;}#objectList.is-grouped .object-group-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+@media(max-width:480px){#objectList.object-list{grid-template-columns:1fr;}#objectList.is-grouped .object-group-cards{grid-template-columns:1fr;}#objectList.is-grouped .object-group-cards .object-card .object-image{height:190px;}}
+
+/* 銘文選讀：雙模式分組索引 */
+.collection-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 22px}
+.collection-tools-label{color:var(--jw-muted);font-size:15px;font-weight:700;letter-spacing:.06em}
+.collection-mode-switch{display:inline-flex;gap:5px;padding:4px;border:1px solid rgba(216,162,151,.24);border-radius:9px;background:rgba(0,0,0,.16)}
+.collection-mode-button{min-height:42px;padding:8px 16px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--jw-muted);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.collection-mode-button:hover{color:var(--jw-ink);border-color:rgba(216,162,151,.35)}
+.collection-mode-button.is-active{background:var(--jw-main);border-color:var(--jw-main);color:#fff}
+.collection-mode-button:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+.collection-mode-note{flex-basis:100%;margin:0 0 0 0;color:var(--jw-muted);font-size:15px;line-height:1.6}
+/* 分類區塊帶著自己的卡片一起流動；標籤在側邊定位，不佔用卡片欄位 */
+.object-group{display:grid;grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;align-items:start}
+.object-group-heading{position:absolute;left:-132px;width:116px;display:flex;align-items:stretch;gap:10px;pointer-events:none}
+.object-group-heading::before{content:"";display:block;flex:0 0 4px;min-height:64px;border-radius:4px;background:var(--jw-main)}
+.object-group-heading-copy{min-width:0}
+.object-group-heading h3{margin:0 0 5px;color:var(--jw-ink);font-size:16px;line-height:1.45}
+.object-group-count{display:block;color:var(--jw-muted);font-size:12px;line-height:1.4}
+.object-group-caption{margin:5px 0 0;color:var(--jw-muted);font-size:11px;line-height:1.45}
+.object-group-cards{display:grid;grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;min-width:0}
+.object-group + .object-group{padding:0;border:0}
+@media(max-width:1449px){
+ .object-list{display:flex;flex-direction:column;gap:24px}
+ .object-group{display:block}
+ .object-group-heading{position:static;width:auto;margin:0 0 12px}
+ .object-group-heading::before{min-height:38px}
+ .object-group-heading h3{font-size:17px}
+ .object-group-caption{font-size:13px}
+ .object-group-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+}
+@media(max-width:900px){.object-group-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:700px){.collection-tools{gap:10px;margin:20px 0}.collection-tools-label{flex-basis:100%}.collection-mode-switch{width:100%}.collection-mode-button{flex:1;padding:8px 7px;font-size:14px}.object-list{gap:20px}.object-group-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:480px){.object-group-cards{grid-template-columns:1fr}.object-group-cards .object-card .object-image{height:190px}}
+
+    /* 快速章節導覽：雙行四欄，低調融入首頁色系 */
+    .quick-nav {
+      margin: 4px 0 38px;
+      padding: 16px 18px 14px;
+      border-top: 1px solid rgba(216, 162, 151, .28);
+      border-bottom: 1px solid rgba(216, 162, 151, .28);
+      background: rgba(41, 37, 36, .42);
+    }
+    .quick-nav-heading {
+      margin: 0 0 12px;
+      color: var(--jw-muted);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 14px;
+      row-gap: 8px;
+    }
+    .quick-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      min-height: 62px;
+      padding: 8px 12px;
+      color: var(--jw-ink);
+      text-decoration: none;
+      font-size: 18px;
+      line-height: 1.45;
+      border: 1px solid rgba(216, 162, 151, .22);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .025);
+      transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .quick-nav-category {
+      display: inline-block;
+      color: var(--jw-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.2;
+    }
+    .quick-nav-label {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      min-width: 0;
+    }
+    .quick-nav a:hover {
+      color: var(--jw-accent);
+      border-color: rgba(216, 162, 151, .62);
+      background: rgba(216, 162, 151, .08);
+      transform: translateY(-1px);
+    }
+    .quick-nav a:focus-visible { outline: 2px solid var(--jw-accent); outline-offset: 3px; }
+    .quick-nav-number { flex: 0 0 auto; color: var(--jw-main); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    /* 桌面與手機皆統一採用 45px 章節上方留白；實際導覽列高度由 JS 更新。 */
+    :root { --quick-nav-offset: 92px; --quick-nav-gap: 45px; }
+    [id$="-title"] { scroll-margin-top: calc(var(--quick-nav-offset) + var(--quick-nav-gap)); }
+    @media (max-width: 700px) {
+      .quick-nav { margin-bottom: 30px; padding: 13px 12px 11px; }
+      .quick-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 5px; }
+      .quick-nav a { min-height: 60px; font-size: 15px; padding: 8px 9px; gap: 4px; }
+      .quick-nav-category { font-size: 10px; }
+    }
+    /* 快速章節導覽進場：整個底板先浮現，再由標題帶出五張導覽卡。 */
+    @keyframes quickNavPanelEnter {
+      from { opacity: 0; transform: translateY(20px) scale(.985); background-color: rgba(41, 37, 36, .08); }
+      to { opacity: 1; transform: translateY(0) scale(1); background-color: rgba(41, 37, 36, .42); }
+    }
+    @keyframes quickNavItemEnter {
+      from { opacity: 0; transform: translateY(13px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .quick-nav:not(.is-in-view) { opacity: 0; transform: translateY(20px) scale(.985); }
+      .quick-nav.is-in-view { animation: quickNavPanelEnter .7s cubic-bezier(.2,.7,.25,1) both; }
+      .quick-nav-heading,
+      .quick-nav-grid a { opacity: 0; }
+      .quick-nav.is-in-view .quick-nav-heading {
+        animation: quickNavItemEnter .55s cubic-bezier(.2,.7,.25,1) .12s both;
+      }
+      .quick-nav.is-in-view .quick-nav-grid a {
+        animation: quickNavItemEnter .58s cubic-bezier(.2,.7,.25,1) both;
+      }
+      .quick-nav.is-in-view .quick-nav-grid a:nth-child(1) { animation-delay: .22s; }
+      .quick-nav.is-in-view .quick-nav-grid a:nth-child(2) { animation-delay: .31s; }
+      .quick-nav.is-in-view .quick-nav-grid a:nth-child(3) { animation-delay: .40s; }
+      .quick-nav.is-in-view .quick-nav-grid a:nth-child(4) { animation-delay: .49s; }
+      .quick-nav.is-in-view .quick-nav-grid a:nth-child(5) { animation-delay: .58s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .quick-nav, .quick-nav-heading, .quick-nav-grid a { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+
+/* 頁尾延伸導覽：沿用首頁磚紅色跳轉按鈕樣式 */
+.cta-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:52px 0 58px}
+.cta-link{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 18px;border:2px solid var(--jw-main);border-radius:10px;background:var(--jw-main);color:#fff;text-decoration:none;font-size:19px;font-weight:700;text-align:center;transition:background .18s ease,transform .18s ease}
+.cta-link:hover{background:#8f3525}
+.cta-link:active{transform:scale(.985)}
+.cta-link:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+@media(max-width:600px){.cta-area{grid-template-columns:1fr;gap:12px;margin:36px 0 42px}.cta-link{min-height:58px;font-size:17px}}
+
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-size:18px;line-height:1.75}
+button,a{font:inherit}
+button{cursor:pointer}
+.jw-wrap{padding-bottom:36px}
+.intro-note{color:var(--jw-muted);font-size:18px;line-height:1.8}
+.section-space{margin-top:58px}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info-card h3,.object-card h3{margin:0 0 12px;color:var(--jw-accent);font-size:21px}
+.info-card p{margin:0}
+.structure-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.structure-item{padding:18px;border-left:4px solid var(--jw-main);background:var(--jw-card);border-radius:8px}
+.structure-item strong{display:block;color:var(--jw-accent);margin-bottom:6px}
+.object-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.object-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.object-card:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(0,0,0,.42);border-color:rgba(216,162,151,.35)}
+.object-card:focus-within{outline:3px solid var(--jw-accent);outline-offset:3px}
+.object-card .object-image{height:205px;display:flex;align-items:center;justify-content:center;padding:12px;background:#e8e0d2;border-radius:8px;overflow:hidden}
+.object-card .object-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .22s ease}
+.object-card:hover .object-image img{transform:scale(1.035)}
+.object-card .object-image-placeholder{color:#6b6259;text-align:center;font-size:15px}
+.object-card .object-card-body{display:flex;flex-direction:column;flex:1;gap:9px}
+.object-card .object-card-body h3{margin:0;color:var(--jw-ink);font-size:23px}
+.object-card .object-era{margin:0;color:var(--jw-accent);font-size:16px}
+.object-card .object-summary{margin:0;color:var(--jw-muted);font-size:16px;line-height:1.75}
+.object-card .object-meta{font-size:15px;margin:0}
+.object-card p{margin:0}
+.object-meta{color:var(--jw-muted);font-size:18px}
+.object-card button,.line-button,.tab-button,.clear-button{min-height:48px;padding:10px 16px;border:2px solid var(--jw-main);border-radius:8px;background:var(--jw-main);color:#fff;font-size:18px;font-weight:700;transition:background .18s ease,transform .12s ease,border-color .18s ease}
+.object-card button:hover,.line-button:hover,.tab-button:hover,.clear-button:hover{background:#873321;border-color:#873321}
+.object-card button:active,.line-button:active,.tab-button:active,.clear-button:active{transform:scale(.98)}
+.object-card button:focus-visible,.line-button:focus-visible,.tab-button:focus-visible,.clear-button:focus-visible,.jw-link:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+.image-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;margin-top:16px;padding:18px;background:#e8e0d2;border-radius:8px;overflow:hidden}
+.image-stage img{display:block;max-width:100%;max-height:680px;width:auto;height:auto;object-fit:contain}
+.image-placeholder{width:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;color:#292524;border:2px dashed #8b8176;border-radius:6px}
+.image-placeholder strong{font-size:22px}
+.image-placeholder span{font-size:17px;margin-top:8px}
+.hotspot{display:none!important}
+.line-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.line-button{background:transparent;color:var(--jw-accent);min-height:48px}
+.line-button.selected{background:var(--jw-main);color:#fff;box-shadow:0 0 0 3px rgba(216,162,151,.25)}
+.reading-box{margin-top:18px;padding:20px;border:1px solid rgba(216,162,151,.45);border-radius:10px;background:#211d1c}
+.reading-box h4{margin:0 0 8px;color:var(--jw-accent);font-size:20px}
+.reading-box p{margin:0 0 14px;overflow-wrap:anywhere}
+.reading-box p:last-child{margin-bottom:0}
+.reading-label{display:block;color:var(--jw-accent);font-weight:700;margin-bottom:4px}
+.reading-muted{color:var(--jw-muted)}
+.source-list{padding-left:24px}
+.source-list li{margin:8px 0}
+.source-note{color:var(--jw-muted);font-size:18px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.clear-button{background:transparent;color:var(--jw-accent)}
+@media(max-width:700px){
+ body{font-size:17px}
+ .jw-wrap{padding-left:16px;padding-right:16px}
+ .content-grid,.structure-list{grid-template-columns:1fr}
+ .object-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jw-lead{font-size:18px}\n .object-meta,.source-note{font-size:17px}
+ .jw-tag{margin-top:28px}
+ .section-space{margin-top:42px}
+ .jw-card{padding:16px}
+ .image-stage{min-height:230px;padding:10px}
+ .image-placeholder{min-height:210px}
+ .object-card button,.line-button,.tab-button,.clear-button{width:100%}
+ .line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+@media(max-width:480px){.object-list{grid-template-columns:1fr}.object-card .object-image{height:190px}}
+@media(max-width:390px){
+ .jw-nav{padding:10px 12px}
+ .jw-site{font-size:19px}
+ .jw-link{padding:8px 10px;font-size:17px}
+ .jw-wrap{padding-left:14px;padding-right:14px}
+}
+</style>
+
+<style id="duoyou-gallery-style">
+.duoyou-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:22px;margin-top:18px;align-items:start}
+.duoyou-media,.duoyou-info{min-width:0;background:#211d1c;border:1px solid rgba(216,162,151,.18);border-radius:10px;padding:16px}
+.duoyou-media h4,.duoyou-info h4{margin:0 0 12px;color:var(--jw-accent);font-size:20px}
+.duoyou-categories{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.duoyou-category{border:1px solid var(--jw-main);background:transparent;color:var(--jw-accent);border-radius:7px;padding:7px 11px;font-size:15px;font-weight:700}
+.duoyou-category.active{background:var(--jw-main);color:#fff}
+.duoyou-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px;padding:14px;background:#e8e0d2;border-radius:8px;overflow:hidden}
+.duoyou-stage img{display:block;max-width:100%;max-height:620px;width:auto;height:auto;object-fit:contain}
+.duoyou-stage .image-placeholder{min-height:280px}
+.duoyou-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.duoyou-controls button{border:1px solid var(--jw-main);background:transparent;color:var(--jw-accent);border-radius:7px;padding:7px 12px;font-size:15px}
+.duoyou-controls button:disabled{opacity:.35;cursor:not-allowed}
+.duoyou-count{font-size:14px;color:var(--jw-muted);font-variant-numeric:tabular-nums}
+.duoyou-thumbs{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:thin;scrollbar-color:var(--jw-main) #292524}
+.duoyou-thumb{flex:0 0 76px;width:76px;padding:4px;border:1px solid #51413c;border-radius:7px;background:#292524;color:var(--jw-muted);font-size:12px;line-height:1.35}
+.duoyou-thumb.active{border:2px solid var(--jw-main);padding:3px;color:var(--jw-ink)}
+.duoyou-thumb img{display:block;width:100%;height:54px;object-fit:contain;background:#e8e0d2;border-radius:4px;margin-bottom:4px}
+.duoyou-thumb .thumb-empty{height:54px;display:grid;place-items:center;background:#191514;border-radius:4px;margin-bottom:4px;color:var(--jw-accent);font-size:20px}
+.duoyou-info .line-list{margin-top:10px}
+.duoyou-info .reading-box{margin-top:14px}
+.duoyou-info .source-note{font-size:15px}
+@media(max-width:760px){.duoyou-layout{grid-template-columns:1fr;gap:14px}.duoyou-media,.duoyou-info{padding:13px}.duoyou-stage{min-height:230px}.duoyou-stage .image-placeholder{min-height:200px}.duoyou-thumb{flex-basis:68px;width:68px}.duoyou-thumb img,.duoyou-thumb .thumb-empty{height:48px}}
+
+</style>
+
+<style id="analysis-v2-card-detail-style">
+#artifactIntro{display:grid;gap:14px;max-height:680px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--jw-main) transparent}
+#artifactIntro::-webkit-scrollbar{width:5px}#artifactIntro::-webkit-scrollbar-thumb{background:var(--jw-main);border-radius:8px}
+.artifact-info-section{padding:0 0 13px;border-bottom:1px solid rgba(216,162,151,.2)}
+.artifact-info-section:last-child{border-bottom:0;padding-bottom:0}
+.artifact-info-section h5{margin:0 0 7px;color:var(--jw-accent);font-size:18px}
+.artifact-info-section p{margin:0 0 6px;color:var(--jw-ink);font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.artifact-info-section p:last-child{margin-bottom:0}
+@media(max-width:760px){#artifactIntro{max-height:none}}
+</style>
+
+
+<style id="analysis-modal-style">
+.analysis-backdrop{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.80)}
+.analysis-backdrop.is-open{display:flex}
+.analysis-dialog{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);height:min(860px,calc(100dvh - 36px));min-height:0;overflow:hidden;padding:24px;background:var(--jw-card);border:1px solid rgba(216,162,151,.45);border-top:5px solid var(--jw-main);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.58)}
+.analysis-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex:0 0 auto;padding-right:48px}
+.analysis-modal-header h2{margin:0;color:var(--jw-accent);font-size:clamp(24px,3vw,32px);line-height:1.35}
+.analysis-modal-close{position:absolute;top:14px;right:16px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--jw-muted);border-radius:50%;background:transparent;color:var(--jw-ink);font-size:28px;line-height:1}
+.analysis-modal-close:hover{background:var(--jw-main);border-color:var(--jw-main)}
+.analysis-modal-lead{flex:0 0 auto;margin:10px 0 12px}
+.analysis-dialog .duoyou-layout{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:0;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+/* 左側影像區、右側釋文區各自獨立捲動；強制保留捲軸欄，避免兩欄共用外層捲動。 */
+.analysis-dialog .duoyou-media,.analysis-dialog .duoyou-info{box-sizing:border-box;min-width:0;min-height:0;overflow-y:scroll;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--jw-main) rgba(255,255,255,.045);scrollbar-gutter:stable}
+.analysis-dialog .duoyou-media::-webkit-scrollbar,.analysis-dialog .duoyou-info::-webkit-scrollbar{width:7px}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-track,.analysis-dialog .duoyou-info::-webkit-scrollbar-track{background:rgba(255,255,255,.045);border-radius:8px}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-thumb,.analysis-dialog .duoyou-info::-webkit-scrollbar-thumb{background:var(--jw-main);border:1px solid rgba(25,21,20,.7);border-radius:8px}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-thumb:hover,.analysis-dialog .duoyou-info::-webkit-scrollbar-thumb:hover{background:#D16A52}
+ /* 銘文圖片區比照首頁器物介紹：深色展示底、圖片完整置入容器 */
+ .analysis-dialog .duoyou-stage{
+   height:clamp(280px,48vh,500px);
+   min-height:280px;
+   padding:12px;
+   background:#100e0d;
+   border-radius:12px;
+ }
+ .analysis-dialog .duoyou-stage img{
+   display:block;
+   width:100%;
+   height:100%;
+   max-width:100%;
+   max-height:100%;
+   object-fit:contain;
+   background:transparent;
+   border-radius:8px;
+   cursor:zoom-in;
+ }
+ /* CSS 的 display 不得覆蓋 hidden 屬性 */
+ .analysis-dialog .duoyou-stage img[hidden],
+ .analysis-dialog .duoyou-stage .image-placeholder[hidden]{display:none!important}
+ .analysis-dialog .duoyou-stage img:focus-visible{outline:3px solid var(--jw-accent);outline-offset:4px}
+.analysis-modal-hint{flex:0 0 auto;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(216,162,151,.22);color:var(--jw-muted);font-size:14px}
+.analysis-dialog button:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+@media(max-width:760px){
+ .analysis-backdrop{padding:8px}
+ .analysis-dialog{width:100%;height:calc(100dvh - 16px);padding:17px 13px 12px;border-radius:11px}
+ .analysis-modal-header{padding-right:42px}
+ .analysis-modal-close{top:10px;right:10px;width:40px;height:40px}
+ /* 手機版上下排列，但影像與釋文仍各自捲動，不再由整個 duoyou-layout 共用捲軸。 */
+ .analysis-dialog .duoyou-layout{display:flex;flex:1 1 auto;flex-direction:column;gap:12px;min-height:0;overflow:hidden;padding-right:2px}
+ .analysis-dialog .duoyou-media,.analysis-dialog .duoyou-info{flex:1 1 0;min-height:0;overflow-y:scroll;overscroll-behavior:contain;padding:12px;scrollbar-width:thin;scrollbar-color:var(--jw-main) rgba(255,255,255,.045)}
+ .analysis-dialog .duoyou-stage{
+   height:clamp(220px,42vh,360px);
+   min-height:220px;
+   padding:10px;
+   background:#100e0d;
+   border-radius:12px;
+ }
+ .analysis-dialog .duoyou-stage img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+ .analysis-dialog .duoyou-stage img[hidden],
+ .analysis-dialog .duoyou-stage .image-placeholder[hidden]{display:none!important}
+ .analysis-dialog .duoyou-thumbs{max-height:112px}
+ .analysis-modal-lead{font-size:15px;line-height:1.6}
+ .analysis-modal-hint{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.analysis-backdrop *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+
+<style id="analysis-hk1-modal-transplant">
+    .object-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto}
+    .intro-image-placeholder{display:grid;place-items:center;width:100%;min-height:180px;padding:18px;color:var(--jw-muted);text-align:center;border:1px dashed rgba(216,162,151,.4);border-radius:8px}
+    .intro-image-placeholder[hidden]{display:none!important}
+    .modal-image{display:none;width:100%;height:100%;max-height:100%;object-fit:contain;background:transparent;border-radius:8px;margin-bottom:0;cursor:zoom-in}
+    .modal-image.is-visible{display:block}
+    .object-card .object-card-actions button{min-width:0;min-height:52px;padding:9px 10px;white-space:normal;line-height:1.4;font-size:15px}
+    .object-card .object-card-actions .intro-action{background:var(--jw-main);color:#fff}
+    .object-card .object-card-actions .reading-action{background:transparent;color:var(--jw-accent)}
+    .object-card .object-card-actions .reading-action:hover{background:#873321;color:#fff}
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, .78)
+    }
+
+    .modal-backdrop.is-open {
+      display: flex
+    }
+
+    .detail-modal {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(960px, 100%);
+      height: min(720px, calc(100dvh - 36px));
+      overflow: hidden;
+      padding: 28px;
+      background: var(--jw-card);
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-top: 5px solid var(--jw-main);
+      border-radius: 14px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .55);
+    }
+
+    .detail-modal h2 {
+      margin: 0 48px 8px 0;
+      font-size: 30px;
+      line-height: 1.35;
+      color: var(--jw-accent)
+    }
+
+    .modal-header {
+      flex: 0 0 auto;
+    }
+
+    /* 器物圖片與文字的左右布局 */
+    .modal-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      flex: 1 1 auto;
+      min-height: 0;
+overflow: hidden;
+    }
+
+    /* 左側圖片區域 */
+    .modal-image-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+      min-height: 0;
+      background: #100e0d;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    /* 圖片提示 */
+    .image-hint {
+      margin: 8px 0 0;
+      color: var(--jw-muted);
+      font-size: 13px;
+    }
+
+    .detail-modal .modal-era {
+      margin: 0 0 18px;
+      color: var(--jw-muted);
+      font-size: 17px
+    }
+
+    /* 右側文字區 */
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 8px 10px 24px 0;
+
+      /* 捲動軸樣式 */
+      scrollbar-width: thin;
+      scrollbar-color: #B0442E transparent;
+    }
+
+    /* Chrome、Edge 等瀏覽器 */
+    .modal-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .modal-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb {
+      background: #B0442E;
+      border-radius: 10px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb:hover {
+      background: #D16A52;
+    }
+
+    .detail-modal dl {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 12px 16px;
+      margin: 0
+    }
+
+    .detail-modal dt {
+      color: var(--jw-accent);
+      font-weight: 700
+    }
+
+    .detail-modal dd {
+      margin: 0;
+      line-height: 1.7;
+      overflow-wrap: anywhere
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--jw-muted);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--jw-ink);
+      font-size: 26px;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer
+    }
+
+    .modal-close:hover {
+      background: var(--jw-main);
+border-color: var(--jw-main)
+    }
+
+    /* 左側關閉提示 */
+    .modal-hint {
+      margin: 0;
+    }
+
+    /* 右側延伸閱讀 */
+    .modal-reading {
+      margin-left: auto;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+
+    .modal-reading-title {
+      margin: 0 0 5px;
+      font-size: 16px;
+      color: var(--jw-muted);
+    }
+
+    /* 延伸閱讀按鈕 */
+    .modal-reading-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 18px;
+      border: 1.5px solid var(--jw-main);
+      border-radius: 7px;
+      color: var(--jw-accent);
+      background: transparent;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .modal-reading-link:hover {
+      background: var(--jw-main);
+      color: #fff;
+    }
+
+    /* 底部區域 */
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      flex: 0 0 auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(216, 162, 151, .25);
+    }
+
+    /* 各項資訊標題 */
+    .modal-field h3 {
+      margin: 0 0 8px;
+      color: var(--jw-accent);
+      font-size: 19px;
+    }
+
+    /* 資訊區塊間距 */
+    .modal-body .modal-field+.modal-field {
+      margin-top: 24px;
+    }
+
+    .collection-field {
+      margin-top: 28px;
+    }
+
+
+    .modal-field p {
+      margin: 0;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+
+    /* 全螢幕圖片檢視背景 */
+    .image-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 8, 7, .97);
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* 開啟圖片檢視時 */
+    .image-viewer.is-visible {
+      display: flex;
+    }
+
+    /* 全螢幕圖片容器 */
+    .image-viewer-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 全螢幕圖片 */
+    .image-viewer-content img {
+      display: block;
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transform-origin: center center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: grab;
+    }
+
+    .image-viewer-content img:active {
+      cursor: grabbing;
+    }
+
+    /* 圖片載入失敗提示 */
+    .image-error {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2001;
+
+      width: min(90%, 420px);
+      margin: 0;
+      padding: 20px 24px;
+
+      color: #F2EEE6;
+      background: #292524;
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-radius: 10px;
+
+      font-size: 18px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .image-error.is-visible {
+      display: block;
+    }
+
+    /* 右上角關閉按鈕 */
+    .image-viewer-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      background: rgba(40, 35, 32, .8);
+      color: #fff;
+      font-size: 32px;
+      line-height: 1;
+      padding: 0 0 2px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .image-viewer-close:hover {
+      background: #B0442E;
+      border-color: #B0442E;
+    }
+
+
+    /* 圖片檢視器底部工具列 */
+    .image-viewer-toolbar {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 2;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 9px 12px;
+      background: rgba(41, 37, 36, .92);
+      border: 1px solid rgba(216, 162, 151, .35);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 重設檢視按鈕 */
+    .image-viewer-reset {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 7px;
+
+      background: #B0442E;
+      color: #F2EEE6;
+
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .image-viewer-reset:hover {
+      background: #C45A43;
+    }
+
+    /* 重設圖示 */
+    .image-viewer-reset span {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* 縮放倍率控制區：單一可編輯下拉欄位（Combo Box） */
+    .image-viewer-zoom-control {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .image-viewer-zoom-label {
+      color: #F2EEE6;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .image-viewer-zoom-control {
+      position: relative;
+    }
+
+    .image-viewer-zoom-control input {
+      width: 92px;
+      min-width: 76px;
+      padding: 8px 9px;
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-radius: 7px;
+      background: #191514;
+      color: #F2EEE6;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .image-viewer-zoom-control input:hover,
+    .image-viewer-zoom-control input:focus {
+      border-color: #D8A297;
+      background: #302421;
+      outline: none;
+    }
+
+    /* 錯誤提示固定顯示於工具列上方，避免被視窗底部裁切。 */
+    .image-viewer-zoom-error {
+      position: fixed;
+      left: 50%;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 2002;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 32px));
+      margin: 0;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 190, 170, .65);
+      border-radius: 7px;
+      background: #6B342A;
+      color: #FFF4EE;
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: center;
+      white-space: normal;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .4);
+    }
+
+    .image-viewer-zoom-error[hidden] {
+      display: none !important;
+    }
+
+    /* 成功套用或重設倍率時，提供視覺提示及螢幕閱讀器播報。 */
+    .image-viewer-zoom-status {
+      position: fixed;
+      left: 50%;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 1;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 32px));
+      padding: 8px 12px;
+      transition: opacity .28s ease;
+      border: 1px solid rgba(216, 162, 151, .55);
+      border-radius: 7px;
+      background: rgba(41, 37, 36, .96);
+      color: #F2EEE6;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .4);
+      pointer-events: none;
+    }
+
+    .image-viewer-zoom-status.is-fading {
+      opacity: 0;
+    }
+
+    .image-viewer-zoom-status[hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+}
+
+    .image-viewer-zoom-presets {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 9px);
+      z-index: 20;
+      display: none;
+      grid-template-columns: repeat(4, minmax(54px, 1fr));
+      gap: 6px;
+      width: max-content;
+      max-width: min(280px, calc(100vw - 32px));
+      padding: 8px;
+      border: 1px solid rgba(216, 162, 151, .45);
+      border-radius: 9px;
+      background: #191514;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      transform: translateX(-50%);
+    }
+
+    .image-viewer-zoom-presets.is-visible {
+      display: grid;
+    }
+
+    .image-viewer-zoom-presets button {
+      padding: 7px 8px;
+      border: 1px solid rgba(216, 162, 151, .25);
+      border-radius: 6px;
+      background: #302421;
+      color: #F2EEE6;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .image-viewer-zoom-presets button[data-action="custom-zoom"] {
+      grid-column: 1 / -1;
+    }
+
+    .image-viewer-zoom-presets button:hover,
+    .image-viewer-zoom-presets button:focus-visible {
+      border-color: #D8A297;
+      background: #6B342A;
+      outline: none;
+    }
+
+    /* 退出圖片檢視提示 */
+    .image-viewer-exit-hint {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      z-index: 2;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 32px);
+      margin: 0;
+      padding: 7px 13px;
+      border: 1px solid rgba(216, 162, 151, .25);
+      border-radius: 7px;
+      background: rgba(25, 21, 20, .82);
+      color: #F2EEE6;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* 手機版工具列 */
+    @media (max-width: 560px) {
+      .image-viewer-toolbar {
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        gap: 8px;
+        padding: 7px 9px;
+      }
+
+      .image-viewer-reset {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .image-viewer-toolbar {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: calc(100vw - 24px);
+        transform: none;
+        justify-content: center;
+        flex-wrap: wrap;
+        row-gap: 7px;
+      }
+
+      .image-viewer-zoom-control {
+        gap: 5px;
+      }
+
+      .image-viewer-zoom-label {
+        font-size: 12px;
+      }
+
+      .image-viewer-zoom-control input {
+        width: 78px;
+        min-width: 68px;
+        padding: 8px 6px;
+        font-size: 12px;
+      }
+
+      .image-viewer-zoom-error,
+      .image-viewer-zoom-status {
+        bottom: calc(136px + env(safe-area-inset-bottom));
+        max-width: calc(100vw - 24px);
+      }
+
+      .image-viewer-exit-hint {
+        top: 82px;
+        left: 12px;
+        right: 12px;
+        transform: none;
+        max-width: none;
+        font-size: 12px;
+      }
+    }
+
+
+    @media(max-width:800px) {
+      .detail-modal { width:100%; height:calc(100dvh - 28px); max-height:calc(100dvh - 28px); padding:20px 16px; }
+      .modal-content { display:flex; flex-direction:column; gap:14px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#B0442E transparent; }
+      .modal-content::-webkit-scrollbar { width:5px; }
+      .modal-content::-webkit-scrollbar-track { background:transparent; }
+      .modal-content::-webkit-scrollbar-thumb { background:#B0442E; border-radius:10px; }
+      .modal-content::-webkit-scrollbar-thumb:hover { background:#D16A52; }
+      .modal-image-area { flex:0 0 auto; height:240px; padding:8px; }
+      .modal-body { flex:0 0 auto; overflow:visible; padding:8px 0 20px; }
+      .modal-image { height:240px; max-height:32vh; }
+      .detail-modal h2 { font-size:26px; padding-right:28px; }
+      .detail-modal dl { grid-template-columns:88px minmax(0,1fr); gap:10px 12px; }
+      .modal-close { top:12px; right:12px; }
+    }
+    @media(max-width:560px) {
+      .image-viewer-toolbar { bottom:calc(18px + env(safe-area-inset-bottom)); gap:8px; padding:7px 9px; left:12px; right:12px; width:auto; max-width:calc(100vw - 24px); transform:none; justify-content:center; flex-wrap:wrap; row-gap:7px; }
+      .image-viewer-reset { padding:9px 12px; font-size:13px; }
+      .image-viewer-zoom-control { gap:5px; }
+      .image-viewer-zoom-label { font-size:12px; }
+      .image-viewer-zoom-control input { width:78px; min-width:68px; padding:8px 6px; font-size:12px; }
+      .image-viewer-zoom-error,.image-viewer-zoom-status { bottom:calc(136px + env(safe-area-inset-bottom)); max-width:calc(100vw - 24px); }
+      .image-viewer-exit-hint { top:82px; left:12px; right:12px; transform:none; max-width:none; font-size:12px; }
+    }
+
+    @media(prefers-reduced-motion:reduce){.modal-backdrop *,.image-viewer *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+
+<style id="hk1-shared-site-features">
+/* HK1 共通導覽列識別：favicon 與 hover 狀態 */
+.jw-site{display:flex;align-items:center;gap:10px}
+.jw-site-icon{width:48px;height:48px;object-fit:contain;flex-shrink:0;border:2px solid #333;border-radius:12px;box-sizing:border-box}
+.jw-link{transition:background .18s ease}
+.jw-link:hover{background:rgba(255,255,255,.14)}
+.jw-link.on:hover{background:var(--jw-nav-ink)}
+/* 導覽列尺寸與 HK1 對齊：手機版採滿寬連結列；窄視窗桌面保留桌面尺寸。 */
+@media(max-width:560px){
+  .jw-nav{padding:10px 14px}
+  .jw-site{font-size:19px}
+  .jw-links{width:100%;gap:4px}
+  .jw-link{padding:8px 10px;font-size:16px}
+}
+@media(max-width:560px) and (hover:hover) and (pointer:fine){
+  .jw-nav{padding:12px 20px}
+  .jw-site{font-size:20px}
+  .jw-links{width:auto;gap:6px}
+  .jw-link{padding:8px 14px;font-size:18px}
+}
+
+
+/* 全站捲軸樣式：直接沿用首頁 HK1 的原生捲軸軌道漸層，不另加浮動遮罩。 */
+    /* 全站捲軸樣式 */
+    html::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    html::-webkit-scrollbar-track {
+      /* 桌面版：直接由原生捲軸軌道繪製頂端磚紅色區域，不使用浮動遮罩。 */
+      background: linear-gradient(to bottom,
+          var(--jw-main) 0,
+          var(--jw-main) var(--jw-scroll-cover-height),
+          var(--jw-bg) var(--jw-scroll-cover-height),
+          var(--jw-bg) 100%);
+    }
+
+    /* 手機版：直接切換捲軸軌道的背景，不依賴 JavaScript 或固定定位元素。 */
+    @media (max-width: 560px) and (hover: none) and (pointer: coarse) {
+      html::-webkit-scrollbar-track {
+        background: linear-gradient(to bottom,
+            var(--jw-main) 0,
+            var(--jw-main) 106px,
+            var(--jw-bg) 106px,
+            var(--jw-bg) 100%);
+      }
+    }
+
+    html::-webkit-scrollbar-corner {
+      background: var(--jw-main);
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background: var(--jw-main);
+      border-radius: 999px;
+      border: 2px solid var(--jw-bg);
+    }
+
+    html::-webkit-scrollbar-thumb:hover {
+      background: #C45A43;
+    }
+
+    /* 捲軸上方箭頭 ▲ */
+    html::-webkit-scrollbar-button:single-button:vertical:decrement {
+      display: block;
+      height: 14px;
+      background-color: var(--jw-main);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2 L1 10 H11 Z' fill='%23B0442E'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px 10px;
+    }
+
+    /* 捲軸下方箭頭 ▼ */
+    html::-webkit-scrollbar-button:single-button:vertical:increment {
+      display: block;
+      height: 14px;
+      background-color: var(--jw-bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 2 H11 L6 10 Z' fill='%23B0442E'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px 10px;
+    }
+
+/* 資料來源區塊與 HK1 統一：主標題分隔線、分類磚紅側線、連結與註記。 */
+.sources{margin:52px 0 48px;padding:24px 28px}
+.sources h2{margin:0 0 20px;padding-bottom:12px;border-bottom:2px solid rgba(160,135,115,.45);font-size:24px}
+.sources h3{margin:22px 0 12px;color:var(--jw-accent);font-size:20px;font-weight:600;padding-left:12px;border-left:4px solid var(--jw-main)}
+.sources h3:first-of-type{margin-top:0}
+.sources p{margin:0 0 12px}
+.sources ul{margin:0;padding-left:24px}
+.sources li{margin:7px 0;font-size:18px;overflow-wrap:anywhere}
+.sources a{color:var(--jw-accent);text-underline-offset:4px}
+.sources a:hover{color:var(--jw-ink)}
+.sources .source-note{margin:14px 0 0;color:var(--jw-muted);font-size:17px}
+@media(max-width:700px){.sources{margin-top:40px;padding:20px}}
+
+/* HK1 共通鍵盤焦點：不改變控制項尺寸。 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--jw-accent,#D8A297);outline-offset:3px}
+.image-viewer-close:focus-visible{border-radius:50%;outline:3px solid var(--jw-accent,#D8A297);outline-offset:3px}
+.image-viewer-zoom-presets button:focus-visible{outline:3px solid var(--jw-accent,#D8A297);outline-offset:3px}
+
+/* HK1 共通進場動畫：離開視野後會重置，重新進入時再次播放。 */
+.jw-reveal,.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.jw-reveal.is-revealed,.reveal-on-scroll.is-revealed{opacity:1;transform:translateY(0)}
+.jw-reveal{transition:opacity .65s ease,transform .65s ease!important}
+/* 頁首三個導讀元素採輕微錯開的進場節奏，避免標籤、主標與導言同時跳動。 */
+.jw-wrap > .jw-tag.jw-reveal{transition-delay:0ms!important}
+.jw-wrap > .jw-h1.jw-reveal{transition-delay:110ms!important}
+.jw-wrap > .jw-lead.jw-reveal{transition-delay:220ms!important}
+
+/* HK1 回頂端按鈕與提示框 */
+.back-to-top{position:fixed;right:22px;bottom:22px;z-index:60;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:var(--jw-main);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s,transform .35s ease,background .18s ease}
+.back-to-top.is-visible{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto;transition:opacity .35s ease,visibility 0s,transform .35s ease,background .18s ease}
+.back-to-top:hover{transform:translateY(-3px);background:#8f3525}
+.back-to-top:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+.back-to-top::after{content:attr(aria-label);position:absolute;right:calc(100% + 12px);top:50%;z-index:1;padding:7px 11px;border:1px solid var(--jw-main);border-radius:6px;background:var(--jw-card);color:var(--jw-ink);font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.32);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-50%);transition:opacity .18s ease,visibility 0s linear .18s}
+@media(hover:hover) and (pointer:fine){.back-to-top:hover::after{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}}
+.back-to-top:focus-visible::after{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
+@media(max-width:760px){.back-to-top{right:15px;bottom:15px;width:44px;height:44px}}
+
+/* 無障礙：尊重系統減少動態效果設定，並確保動畫初始化失敗時內容仍可讀。 */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .jw-reveal,.jw-reveal.is-revealed,.reveal-on-scroll,.reveal-on-scroll.is-revealed{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;will-change:auto!important}
+}
+</style>
+
+
+<style id="hk1-reading-panel-format-style">
+/* 常見內容區：標題與導讀文字先橫向排列，四個線索獨立置於下方 2×2 四宮格。 */
+.reading-panel {
+  display: block;
+  padding: 24px;
+  border-left: 4px solid var(--jw-main);
+}
+.reading-intro {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.reading-intro h3 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--jw-accent);
+font-size: 22px;
+}
+.reading-intro p {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--jw-muted);
+  line-height: 1.85;
+}
+.reading-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: reading;
+}
+.reading-steps li {
+  counter-increment: reading;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #211d1b;
+  border-radius: 8px;
+  color: var(--jw-ink);
+  transition: transform .25s ease, box-shadow .25s ease;
+  cursor: default;
+}
+.reading-steps li strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--jw-accent);
+  font-weight: 700;
+}
+.reading-steps li.is-active {
+  transform: translateY(-3px);
+  box-shadow: 5px 6px 0 rgba(176, 68, 46, .75);
+}
+.reading-steps li::before {
+  content: counter(reading, decimal-leading-zero);
+  flex: 0 0 auto;
+  color: var(--jw-accent);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+@media (max-width: 700px) {
+  .reading-panel { padding: 19px; }
+  .reading-intro { display: block; margin-bottom: 16px; }
+  .reading-intro h3 { margin-bottom: 6px; }
+  /* 手機版改為單欄直式：標題下方依序呈現 01、02、03、04；桌面版維持 2×2。 */
+  .reading-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .reading-steps li { gap: 10px; padding: 12px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-steps li { transition: none !important; }
+  .reading-steps li.is-active { transform: none !important; }
+}
+
+/* 逐段閱讀介面：進度、釋文、翻譯與前後段導覽 */
+.analysis-dialog .duoyou-info{display:flex;flex-direction:column;gap:14px}
+ .yu-version-switch{padding:13px 14px;border:1px solid rgba(216,162,151,.32);border-radius:10px;background:rgba(176,68,46,.08)}
+.yu-version-switch[hidden]{display:none!important}
+.yu-version-heading{margin:0 0 9px;color:var(--jw-accent);font-size:16px;font-weight:800;letter-spacing:.04em}
+.yu-version-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yu-version-buttons button{min-width:0;padding:10px 11px;border:1px solid rgba(216,162,151,.42);border-radius:8px;background:#211d1c;color:var(--jw-ink);font-size:15px;line-height:1.5;font-weight:700;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.yu-version-buttons button[aria-pressed="true"]{background:var(--jw-main);border-color:var(--jw-main);color:#fff}
+.yu-version-buttons button:focus-visible{outline:2px solid var(--jw-accent);outline-offset:3px}
+.yu-version-note{margin:9px 0 0;color:var(--jw-muted);font-size:14px;line-height:1.7}
+@media(max-width:520px){.yu-version-buttons{grid-template-columns:1fr}.yu-version-buttons button{padding:9px}}
+.reading-progress{padding:2px 1px 0}
+.reading-progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:var(--jw-muted);font-size:15px}
+.reading-progress-meta strong{color:var(--jw-accent);font-variant-numeric:tabular-nums}
+.reading-progress-track{display:flex;gap:5px;width:100%}
+.reading-progress-segment{height:5px;flex:1 1 0;border-radius:99px;background:#51413c;transition:background .2s ease}
+.reading-progress-segment.is-done{background:var(--jw-main)}
+.reading-progress-segment.is-current{background:var(--jw-accent)}
+.analysis-dialog .duoyou-info .line-list{display:none!important}
+.analysis-dialog .duoyou-info .reading-box{margin:0;padding:18px 17px;background:#211d1c;border:1px solid rgba(216,162,151,.25);border-radius:10px;flex:1 0 auto}
+.analysis-dialog .reading-box h4{margin:0 0 17px;color:var(--jw-accent);font-size:21px;line-height:1.5}
+.analysis-dialog .reading-box .reading-label{margin:15px 0 7px;font-size:15px}
+.analysis-dialog .reading-box .reading-label:first-of-type{margin-top:0}
+.analysis-dialog .reading-box p{font-size:17px;line-height:1.9;overflow-wrap:anywhere}
+.analysis-dialog .reading-box .reading-context{margin-top:12px}
+.analysis-dialog .reading-box .reading-keywords{margin-top:8px}
+.reading-navigation{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:3px}
+.reading-navigation button{min-width:112px;padding:10px 15px;border:1px solid var(--jw-main);border-radius:8px;background:transparent;color:var(--jw-accent);font-size:15px;font-weight:700;cursor:pointer}
+.reading-navigation button:last-child{background:var(--jw-main);color:#fff}
+.reading-navigation button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:760px){
+ .analysis-dialog .duoyou-info{gap:11px}
+ .analysis-dialog .duoyou-info .reading-box{padding:15px 13px}
+ .analysis-dialog .reading-box h4{font-size:19px}
+ .analysis-dialog .reading-box p{font-size:16px}
+ .reading-navigation button{min-width:0;flex:1}
+}
+</style>
+
+
+  <style id="diagnostic-test-a">
+    /* 與目前 HK1 基準一致：停用瀏覽器捲動錨定，不覆寫平滑捲動設定。 */
+    html { overflow-anchor: none !important; }
+  </style>
+
+<style id="analysis-v22-content-styles">
+/* V22 僅新增內容板塊樣式；不改動共用導覽列、頁尾與既有 HK1 元件。 */
+.reading-steps li:nth-child(5){grid-column:1 / -1}
+.reading-caution{margin:18px 0 0;padding:12px 15px;border-left:3px solid var(--jw-main);background:rgba(176,68,46,.10);color:var(--jw-muted);font-size:16px}
+.reading-caution strong{color:var(--jw-accent)}
+.history-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.history-period{min-width:0;padding:20px 21px;border-radius:10px;background:var(--jw-card);border-top:3px solid var(--jw-main)}
+.history-period h3{margin:8px 0;color:var(--jw-accent);font-size:21px}
+.history-period p{margin:8px 0;color:var(--jw-muted);line-height:1.8}
+.history-period .period-label{display:inline-block;color:var(--jw-ink);font-size:14px;letter-spacing:.08em;padding:3px 10px;border:1px solid rgba(216,162,151,.55);border-radius:999px}
+.history-period .period-artifacts{color:var(--jw-ink);font-size:15px}
+.history-period-later{border-top-color:#8d776b}
+.vocabulary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.vocabulary-card{display:flex;align-items:flex-start;gap:15px;min-width:0;padding:17px;border-radius:10px;background:var(--jw-card);border-left:3px solid var(--jw-main)}
+.vocabulary-character{flex:0 0 62px;display:grid;place-items:center;min-height:62px;border-radius:8px;background:#211d1b;color:var(--jw-accent);font-size:22px;font-weight:800;text-align:center;padding:5px}
+.vocabulary-card h3{margin:0 0 4px;color:var(--jw-accent);font-size:19px}
+.vocabulary-card p{margin:0;color:var(--jw-muted);font-size:16px;line-height:1.75}
+.vocabulary-example{display:block;margin-top:7px;color:var(--jw-ink);font-size:14px}
+.reading-box .reading-label{display:block;margin:15px 0 5px;color:var(--jw-accent);font-size:14px;font-weight:800;letter-spacing:.06em}
+.reading-box .reading-context{margin:8px 0 0;padding:12px 14px;border-left:3px solid var(--jw-main);border-radius:0 7px 7px 0;background:#211d1b;color:var(--jw-muted);font-size:15px;line-height:1.8}
+.reading-box .reading-keywords{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}
+.reading-box .reading-keyword{display:inline-block;padding:3px 9px;border:1px solid rgba(216,162,151,.45);border-radius:999px;color:var(--jw-accent);font-size:14px}
+.reading-box .reading-note{margin:8px 0 0;color:var(--jw-muted);font-size:14px;line-height:1.75}
+@media(max-width:700px){
+  .reading-steps li:nth-child(5){grid-column:auto}
+  .history-timeline,.vocabulary-grid{grid-template-columns:minmax(0,1fr)}
+  .history-period{padding:17px}
+  .vocabulary-card{gap:12px;padding:14px}
+  .vocabulary-character{flex-basis:54px;min-height:54px}
+}
+</style>
+
+
+<style id="analysis-v25-readability-scroll-punctuation">
+/* v25：提高關鍵詞卡片與銘文閱讀文字的可讀性 */
+.vocabulary-card p{font-size:18px;line-height:1.85}
+.vocabulary-example{font-size:16px;line-height:1.7}
+.history-period .period-label{font-size:15px}
+.history-period .period-artifacts{font-size:16px;line-height:1.75}
+.artifact-info-section p{font-size:16px;line-height:1.85}
+.duoyou-info .source-note{font-size:16px}
+.duoyou-controls button{font-size:16px}
+.duoyou-count{font-size:15px}
+.duoyou-thumb{font-size:13px}
+.reading-box .reading-label{font-size:16px;line-height:1.6}
+.reading-box .reading-context{font-size:17px;line-height:1.9}
+.reading-box .reading-keyword{font-size:16px;padding:4px 10px}
+.reading-box .reading-note{font-size:16px;line-height:1.9}
+.analysis-dialog .reading-box p{font-size:18px;line-height:1.9}
+.analysis-dialog .reading-box .reading-context,
+.analysis-dialog .reading-box .reading-note{font-size:17px}
+
+/* 桌面與手機：圖片欄、文字欄各自獨立上下捲動，使用網站磚紅色卷軸。 */
+.analysis-dialog .duoyou-media,
+.analysis-dialog .duoyou-info{
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--jw-main) transparent;
+}
+.analysis-dialog .duoyou-media::-webkit-scrollbar,
+.analysis-dialog .duoyou-info::-webkit-scrollbar{width:7px}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-track,
+.analysis-dialog .duoyou-info::-webkit-scrollbar-track{background:transparent}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-thumb,
+.analysis-dialog .duoyou-info::-webkit-scrollbar-thumb{background:var(--jw-main);border-radius:8px}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-thumb:hover,
+.analysis-dialog .duoyou-info::-webkit-scrollbar-thumb:hover{background:#D16A52}
+
+@media(max-width:760px){
+  /* 手機改為上下兩個獨立可捲動面板，不再由整個雙欄容器統一捲動。 */
+  .analysis-dialog .duoyou-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+    flex:1 1 auto;
+    min-height:0;
+    overflow:hidden;
+    gap:10px;
+    padding-right:0;
+  }
+  .analysis-dialog .duoyou-media,
+  .analysis-dialog .duoyou-info{
+    min-height:0;
+    flex:initial;
+    overflow-y:auto;
+    padding:12px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--jw-main) transparent;
+  }
+  .analysis-dialog .duoyou-stage{height:clamp(180px,30vh,260px);min-height:180px}
+  .analysis-dialog .duoyou-stage img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+  .analysis-dialog .reading-box p{font-size:17px}
+  .analysis-dialog .reading-box .reading-context,
+  .analysis-dialog .reading-box .reading-note{font-size:16px}
+  .analysis-modal-lead{font-size:16px;line-height:1.7}
+  .analysis-modal-hint{font-size:14px}
+}
+@media(max-width:390px){
+  .vocabulary-card p{font-size:17px}
+  .analysis-dialog .reading-box p{font-size:16px}
+}
+</style>
+
+
+<style id="analysis-independent-scroll-fix-v27">
+/* v27 修正：左右欄必須取得受限高度，否則 overflow-y 不會產生實際捲動範圍。 */
+.analysis-dialog .duoyou-layout {
+  align-items: stretch;
+  min-height: 0;
+  overflow: hidden;
+}
+.analysis-dialog .duoyou-media,
+.analysis-dialog .duoyou-info {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #B0442E transparent;
+}
+.analysis-dialog .duoyou-media::-webkit-scrollbar,
+.analysis-dialog .duoyou-info::-webkit-scrollbar {
+  width: 7px;
+}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-track,
+.analysis-dialog .duoyou-info::-webkit-scrollbar-track {
+  background: transparent;
+}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-thumb,
+.analysis-dialog .duoyou-info::-webkit-scrollbar-thumb {
+  background: #B0442E;
+  border: 1px solid #211d1c;
+  border-radius: 999px;
+}
+.analysis-dialog .duoyou-media::-webkit-scrollbar-thumb:hover,
+.analysis-dialog .duoyou-info::-webkit-scrollbar-thumb:hover {
+  background: #D16A52;
+}
+
+/* 手機版：外層不再捲動；上下兩個面板各自取得一半可用高度並獨立捲動。 */
+@media (max-width: 760px) {
+  .analysis-dialog .duoyou-layout {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    gap: 12px;
+    padding-right: 2px;
+  }
+  .analysis-dialog .duoyou-media,
+  .analysis-dialog .duoyou-info {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 12px;
+  }
+}
+</style>
+
+<style id="b-left-final-overrides">
+/* B版左側：取消縮圖列，主圖最大化；器物資料移至解析視窗外框右上。 */
+.analysis-dialog .analysis-modal-lead{display:none!important}
+.analysis-dialog .duoyou-media h4,.analysis-dialog .duoyou-categories,.analysis-dialog .image-hint{display:none!important}
+.analysis-dialog .duoyou-media{position:relative;padding:14px;display:flex;flex-direction:column;gap:10px}
+.artifact-quickinfo{position:relative;max-width:100%}
+.artifact-header-quickinfo{margin:4px 54px 0 auto;flex:0 0 auto;z-index:30}
+.analysis-modal-header{align-items:flex-start}
+.analysis-dialog .duoyou-media{padding:10px;gap:0}
+.analysis-dialog .gallery-bottom-meta,.analysis-dialog .duoyou-thumbs,.analysis-dialog [hidden]{display:none!important}
+.artifact-quickinfo summary{list-style:none;cursor:pointer;border:1px solid rgba(216,162,151,.55);border-radius:8px;padding:5px 12px;color:var(--jw-accent);font-size:14px;background:#292524}
+.artifact-quickinfo summary::-webkit-details-marker{display:none}
+.artifact-quickinfo-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(390px,80vw);max-height:min(62vh,560px);overflow:auto;padding:16px 18px;background:#292524;border:1px solid rgba(216,162,151,.45);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.artifact-quickinfo-panel h4{display:block!important;margin:0 0 5px!important;font-size:15px!important;color:var(--jw-accent)!important}
+.artifact-quickinfo-panel p{margin:0 0 13px;color:var(--jw-ink);font-size:14px;line-height:1.75}
+.artifact-quickinfo-panel p:last-child{margin-bottom:0}
+.analysis-dialog .duoyou-stage{flex:1 1 auto;min-height:0;height:clamp(460px,68vh,740px);margin:0;padding:22px 54px}
+.analysis-dialog .duoyou-stage img{max-height:100%;max-width:100%;width:100%;height:100%;object-fit:contain}
+.gallery-float,.gallery-zoom{position:absolute;z-index:4;display:grid;place-items:center;border:1px solid rgba(25,21,20,.25);background:rgba(25,21,20,.76);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
+.gallery-float{top:50%;transform:translateY(-50%);width:42px;height:54px;border-radius:9px;font-size:32px;line-height:1}
+.gallery-float-prev{left:9px}.gallery-float-next{right:9px}
+.gallery-float:disabled{opacity:.25;cursor:not-allowed}
+.gallery-zoom{right:10px;top:10px;width:36px;height:36px;border-radius:8px;font-size:22px}
+.gallery-bottom-meta{display:flex;justify-content:space-between;align-items:center;color:var(--jw-muted);font-size:12px}
+.analysis-dialog .duoyou-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:2px 0 4px;overflow:hidden}
+.analysis-dialog .duoyou-thumb{width:100%;min-width:0;min-height:76px;display:flex;flex-direction:column;justify-content:flex-start;padding:5px;font-size:11px}
+.analysis-dialog .duoyou-thumb img,.analysis-dialog .duoyou-thumb .thumb-empty{height:54px;flex:0 0 54px}
+.analysis-dialog .duoyou-thumb span:last-child{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+@media(max-width:760px){.analysis-modal-header{gap:8px}.artifact-header-quickinfo{margin:5px 42px 0 auto}.analysis-dialog .duoyou-stage{height:clamp(300px,55vh,560px);min-height:280px;padding:18px 42px}.artifact-quickinfo-panel{right:0;width:min(340px,84vw)}}
+
+</style>
+
+<style id="b-left-scroll-chevron-refinement">
+/* 左側只展示單張主圖：取消面板捲動，右側閱讀欄維持原本獨立捲動。 */
+.analysis-dialog .duoyou-media{
+  height:100%;min-height:0;max-height:100%;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none;
+  display:flex;flex-direction:column;
+}
+.analysis-dialog .duoyou-media::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.analysis-dialog .duoyou-stage{
+  flex:1 1 auto!important;width:100%;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  margin:0!important;box-sizing:border-box;
+}
+.analysis-dialog .duoyou-stage img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+/* 器物資料靠近外框右側，與關閉鈕保留清楚間距。 */
+.analysis-modal-header{padding-right:66px!important}
+.artifact-header-quickinfo{margin:4px 0 0 auto!important;align-self:flex-start}
+.artifact-quickinfo summary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:7px 11px 7px 13px;
+  border:1px solid rgba(216,162,151,.42);border-radius:7px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  color:var(--jw-accent);font-size:14px;letter-spacing:.04em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+  transition:border-color .18s ease,background .18s ease;
+}
+.artifact-quickinfo summary:hover{border-color:rgba(216,162,151,.8);background:rgba(216,162,151,.08)}
+.artifact-chevron{
+  display:inline-block;width:7px;height:7px;flex:0 0 7px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:translateY(-2px) rotate(45deg);
+  opacity:.82;transition:transform .2s ease,opacity .2s ease;
+}
+.artifact-quickinfo[open] .artifact-chevron{transform:translateY(2px) rotate(225deg);opacity:1}
+@media(max-width:760px){
+  .analysis-modal-header{padding-right:54px!important}
+  .artifact-header-quickinfo{margin:5px 0 0 auto!important}
+  .analysis-dialog .duoyou-media{flex:0 0 auto;height:clamp(250px,42vh,440px)!important;max-height:44vh!important}
+  .analysis-dialog .duoyou-stage{height:auto!important;min-height:0!important}
+}
+</style>
+
+
+<style id="b-left-premium-alignment-close-refinement">
+/* 器物資料只做垂直置中，保留原本靠右的位置，不再上下偏移。 */
+.analysis-modal-header{align-items:center!important}
+.artifact-header-quickinfo{margin:0 0 0 auto!important;align-self:center!important}
+
+/* 主圖展示區去除底框、底色、圓角與內距，讓圖片直接呈現。 */
+.analysis-dialog .duoyou-stage{
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.analysis-dialog .duoyou-stage img{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  outline-offset:3px;
+}
+
+/* 全站三種圓形關閉鈕統一以 CSS 繪製 X，避免字型字元造成視覺偏心。 */
+.modal-close,
+.image-viewer-close,
+.analysis-modal-close{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  line-height:0!important;
+  font-size:0!important;
+  color:transparent!important;
+  overflow:visible;
+}
+.modal-close::before,.modal-close::after,
+.image-viewer-close::before,.image-viewer-close::after,
+.analysis-modal-close::before,.analysis-modal-close::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:15px;height:1.6px;
+  border-radius:2px;
+  background:var(--jw-ink,#f4eee8);
+  transform-origin:center;
+  pointer-events:none;
+}
+.modal-close::before,.image-viewer-close::before,.analysis-modal-close::before{transform:translate(-50%,calc(-50% + 1px)) rotate(45deg)}
+.modal-close::after,.image-viewer-close::after,.analysis-modal-close::after{transform:translate(-50%,calc(-50% + 1px)) rotate(-45deg)}
+.image-viewer-close::before,.image-viewer-close::after{background:#fff}
+.modal-close:hover::before,.modal-close:hover::after,
+.analysis-modal-close:hover::before,.analysis-modal-close:hover::after{background:#fff}
+.image-viewer-close:hover::before,.image-viewer-close:hover::after{background:#fff}
+.modal-close:focus-visible,.image-viewer-close:focus-visible,.analysis-modal-close:focus-visible{
+  outline:2px solid var(--jw-accent,#D8A297)!important;
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  .analysis-modal-header{align-items:center!important}
+  .artifact-header-quickinfo{margin:0 0 0 auto!important;align-self:center!important}
+}
+</style>
+
+
+<style>
+/* 分類／卡片流動方式切換：不觸碰器物卡片自身樣式 */
+.collection-flow-label{color:var(--jw-muted);font-size:15px;font-weight:700;letter-spacing:.06em;margin-left:6px}
+.collection-flow-switch{display:inline-flex;gap:5px;padding:4px;border:1px solid rgba(216,162,151,.24);border-radius:9px;background:rgba(0,0,0,.16)}
+.collection-flow-button{min-height:42px;padding:8px 13px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--jw-muted);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.collection-flow-button:hover{color:var(--jw-ink);border-color:rgba(216,162,151,.35)}
+.collection-flow-button.is-active{background:var(--jw-main);border-color:var(--jw-main);color:#fff}
+.collection-flow-button:focus-visible{outline:3px solid var(--jw-accent);outline-offset:3px}
+@media(min-width:1450px){
+ #objectList.object-list.is-grouped.labels-follow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+ #objectList.is-grouped.labels-follow .object-group{display:contents}
+ #objectList.is-grouped.labels-follow .object-group-cards{display:contents}
+ #objectList.is-grouped.labels-follow .object-group-heading{position:absolute;left:-132px;width:116px;top:0;display:flex;align-items:stretch;gap:10px;pointer-events:none}
+}
+@media(max-width:1449px){
+ #objectList.object-list.is-grouped.labels-follow{display:flex;flex-direction:column;gap:24px}
+ #objectList.is-grouped.labels-follow .object-group{display:block}
+ #objectList.is-grouped.labels-follow .object-group-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ #objectList.is-grouped.labels-follow .object-group-heading{position:static;width:auto;margin:0 0 12px;top:auto!important}
+}
+@media(max-width:900px){.collection-flow-switch{max-width:100%}.collection-flow-button{padding:8px 9px;font-size:14px}}
+@media(max-width:700px){
+ /* 手機版兩種分類排列視覺差異有限，隱藏僅供桌面使用的切換控制 */
+ .collection-flow-label,.collection-flow-switch{display:none!important}
+ /* 手機版固定採用「卡片跟著分類跑」，避免桌面模式殘留影響卡片排列 */
+ #objectList.is-grouped.labels-follow .object-group-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:480px){
+ /* 極窄手機與原本器物卡版面一致，改為單欄滿寬 */
+ #objectList.is-grouped.labels-follow .object-group-cards{grid-template-columns:1fr;gap:12px}
+}
+</style>
+
+
+<style id="campaign-glyph-explorer-styles">
+.campaign-explorer{margin-top:34px;padding:clamp(18px,3vw,30px);border:1px solid rgba(216,162,151,.28);border-radius:16px;background:linear-gradient(145deg,rgba(176,68,46,.075),rgba(33,29,27,.42));}
+.campaign-heading{text-align:center;max-width:760px;margin:0 auto 14px}.campaign-kicker,.campaign-detail-label{display:block;color:var(--jw-accent);font-size:12px;font-weight:800;letter-spacing:.16em}.campaign-heading h3,.glyph-lab-heading h3{margin:7px 0;color:var(--jw-accent);font-size:clamp(23px,3vw,30px)}.campaign-heading p,.glyph-lab-heading p{margin:0;color:var(--jw-muted);line-height:1.8}.campaign-caution{max-width:900px;margin:16px auto 20px;padding:10px 14px;border-left:3px solid var(--jw-main);background:rgba(176,68,46,.08);color:var(--jw-muted);font-size:14px;line-height:1.75}
+.campaign-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}.campaign-stage{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:148px;padding:16px;border:1px solid rgba(216,162,151,.25);border-radius:12px;background:rgba(20,18,17,.55);color:var(--jw-ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.campaign-stage:hover{transform:translateY(-2px);border-color:var(--jw-accent)}.campaign-stage.is-active{border-color:var(--jw-accent);background:rgba(176,68,46,.17);box-shadow:inset 0 0 0 1px rgba(216,162,151,.18)}.campaign-stage-number{color:var(--jw-accent);font-size:12px;font-weight:800;letter-spacing:.12em}.campaign-stage strong{font-size:18px}.campaign-stage-terms{color:var(--jw-accent);font-size:17px;font-weight:800}.campaign-stage-hint{color:var(--jw-muted);font-size:13px;line-height:1.55}.campaign-stage-detail{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.5fr);gap:18px;align-items:center;margin:15px 0 28px;padding:18px;border-radius:12px;background:rgba(20,18,17,.48)}.campaign-stage-detail h4{margin:5px 0;color:var(--jw-accent);font-size:21px}.campaign-stage-detail p{margin:0;color:var(--jw-muted);font-size:15px;line-height:1.75}.campaign-term-list{display:flex;flex-wrap:wrap;gap:9px}.campaign-term-button,.glyph-word-button{padding:9px 15px;border:1px solid rgba(216,162,151,.4);border-radius:999px;background:transparent;color:var(--jw-ink);font:inherit;font-weight:800;cursor:pointer}.campaign-term-button:hover,.campaign-term-button.is-active,.glyph-word-button:hover,.glyph-word-button.is-active{border-color:var(--jw-accent);background:var(--jw-main);color:#fff}
+.glyph-lab{padding:clamp(16px,2.5vw,24px);border:1px solid rgba(216,162,151,.24);border-radius:14px;background:rgba(15,14,13,.42)}.glyph-lab-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}.glyph-lab-heading h3{font-size:23px}.glyph-lab-mark{display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:12px;background:#211d1b;color:var(--jw-accent);font-size:34px;font-weight:900}.glyph-word-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}.glyph-word-button{min-width:48px;padding:8px 13px}.glyph-word-button:disabled{opacity:.4;cursor:not-allowed}.glyph-selected-summary{display:flex;align-items:center;gap:13px;margin:0 0 14px;padding:12px 15px;border-radius:9px;background:rgba(176,68,46,.10)}.glyph-selected-summary strong{color:var(--jw-accent);font-size:25px}.glyph-selected-summary span{color:var(--jw-muted);font-size:14px;line-height:1.6}.glyph-comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.glyph-object-card{min-width:0;overflow:hidden;border:1px solid rgba(216,162,151,.2);border-radius:11px;background:rgba(33,29,27,.72)}.glyph-object-image{display:grid;place-items:center;min-height:155px;aspect-ratio:4/3;padding:8px;background:#171513}.glyph-object-image img{display:block;width:100%;height:100%;max-height:220px;object-fit:contain}.glyph-image-fallback{color:var(--jw-muted);font-size:13px;text-align:center;line-height:1.7}.glyph-object-copy{padding:12px}.glyph-object-copy strong{display:block;color:var(--jw-accent);font-size:17px}.glyph-object-copy p{margin:5px 0 10px;color:var(--jw-muted);font-size:13px;line-height:1.6}.glyph-object-copy button{width:100%;padding:8px 10px;border:1px solid var(--jw-main);border-radius:7px;background:transparent;color:var(--jw-accent);font:inherit;font-size:13px;font-weight:800;cursor:pointer}.glyph-object-copy button:hover{background:var(--jw-main);color:#fff}.glyph-empty{grid-column:1/-1;padding:20px;border:1px dashed rgba(216,162,151,.35);border-radius:10px;color:var(--jw-muted);line-height:1.8}.glyph-evidence-note,.campaign-extension{margin:14px 0 0;color:var(--jw-muted);font-size:13px;line-height:1.8}.campaign-extension{padding:13px 15px;border-left:3px solid var(--jw-main);background:rgba(176,68,46,.07)}.campaign-extension strong{color:var(--jw-accent)}
+@media(max-width:900px){.campaign-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.glyph-comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.campaign-stages{grid-template-columns:1fr 1fr;gap:7px}.campaign-stage{min-height:135px;padding:12px}.campaign-stage strong{font-size:16px}.campaign-stage-hint{font-size:12px}.campaign-stage-detail{grid-template-columns:1fr;padding:14px}.glyph-comparison-grid{grid-template-columns:1fr}.glyph-object-image{min-height:180px}.glyph-lab-heading h3{font-size:21px}.glyph-lab-mark{flex-basis:48px;height:48px;font-size:28px}}
+@media(max-width:390px){.campaign-stages{grid-template-columns:1fr}.campaign-stage{min-height:0}}
+</style>
+
+
+<style id="unified-vocabulary-explorer-style">
+/* 軍事詞彙、行動路徑與同字異形整合為單一探索區塊 */
+.campaign-unified{margin-top:22px}
+.campaign-unified>.campaign-heading{padding-bottom:18px;border-bottom:1px solid rgba(216,162,151,.2)}
+.campaign-unified>.campaign-heading .jw-h2{margin:8px 0;color:var(--jw-accent);font-size:clamp(25px,3vw,32px)}
+.campaign-subheading{margin:20px 0 12px}
+.campaign-subheading h3{margin:6px 0;color:var(--jw-accent);font-size:22px}
+.campaign-subheading p{margin:0;color:var(--jw-muted);line-height:1.75}
+.campaign-term-panel{display:grid;gap:13px;min-width:0}
+.campaign-term-explanation{padding:13px 15px;border:1px solid rgba(216,162,151,.2);border-radius:10px;background:rgba(176,68,46,.08)}
+.campaign-term-explanation strong{display:block;margin-bottom:5px;color:var(--jw-accent);font-size:20px}
+.campaign-term-explanation p{margin:0;color:var(--jw-ink);font-size:15px;line-height:1.8}
+.campaign-term-explanation span{display:block;margin-top:7px;color:var(--jw-muted);font-size:13px;line-height:1.6}
+.campaign-unified .glyph-lab{margin-top:22px;padding:20px 0 0;border:0;border-top:1px solid rgba(216,162,151,.22);border-radius:0;background:transparent}
+.campaign-unified .glyph-lab-heading h3{margin-top:5px}
+.campaign-unified .glyph-selected-summary{margin-top:15px}
+.campaign-unified .campaign-extension{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding-top:13px;border-top:1px solid rgba(216,162,151,.16);color:var(--jw-muted);font-size:14px;line-height:1.8}
+.campaign-unified .campaign-extension strong{color:var(--jw-accent)}
+@media(max-width:760px){.campaign-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.campaign-stage-detail{grid-template-columns:1fr}.campaign-term-explanation{margin-top:2px}.glyph-comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.campaign-stages{grid-template-columns:1fr}.glyph-comparison-grid{grid-template-columns:1fr}.campaign-unified{padding:16px}}
+
+/* 字形選擇按鈕恢復，並統一放大軍事詞彙探索區的閱讀字級 */
+.campaign-unified{font-size:17px}
+.campaign-unified>.campaign-heading .jw-h2{font-size:clamp(29px,3.3vw,36px)}
+.campaign-unified .campaign-heading p,.campaign-unified .campaign-subheading p{font-size:17px;line-height:1.9}
+.campaign-unified .campaign-subheading h3{font-size:25px}
+.campaign-unified .campaign-caution{font-size:16px;line-height:1.9}
+.campaign-unified .campaign-stage{min-height:160px;padding:18px}
+.campaign-unified .campaign-stage-number{font-size:14px}
+.campaign-unified .campaign-stage strong{font-size:20px}
+.campaign-unified .campaign-stage-terms{font-size:19px}
+.campaign-unified .campaign-stage-hint{font-size:15px;line-height:1.7}
+.campaign-unified .campaign-stage-detail h4{font-size:24px}
+.campaign-unified .campaign-stage-detail p{font-size:17px;line-height:1.9}
+.campaign-unified .campaign-term-button{font-size:17px;padding:11px 18px}
+.campaign-unified .campaign-term-explanation strong{font-size:23px}
+.campaign-unified .campaign-term-explanation p{font-size:17px;line-height:1.9}
+.campaign-unified .campaign-term-explanation span{font-size:15px}
+.campaign-unified .glyph-lab-heading h3{font-size:26px}
+.campaign-unified .glyph-lab-heading p{font-size:16px;line-height:1.9}
+.campaign-unified .glyph-word-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 16px}
+.campaign-unified .glyph-word-button{min-width:54px;padding:11px 17px;font-size:18px;line-height:1.4}
+.campaign-unified .glyph-word-button.is-active{box-shadow:0 0 0 2px rgba(216,162,151,.22)}
+.campaign-unified .glyph-selected-summary strong{font-size:29px}
+.campaign-unified .glyph-selected-summary span{font-size:16px;line-height:1.8}
+.campaign-unified .glyph-object-copy strong{font-size:19px}
+.campaign-unified .glyph-object-copy p{font-size:15px;line-height:1.8}
+.campaign-unified .glyph-object-copy button{font-size:15px;padding:10px 12px}
+.campaign-unified .glyph-evidence-note,.campaign-unified .campaign-extension{font-size:15px;line-height:1.9}
+@media(max-width:620px){
+ .campaign-unified{font-size:16px}
+ .campaign-unified .campaign-heading p,.campaign-unified .campaign-subheading p{font-size:16px}
+ .campaign-unified .campaign-stage strong{font-size:18px}
+ .campaign-unified .campaign-stage-terms{font-size:17px}
+ .campaign-unified .campaign-stage-hint{font-size:14px}
+ .campaign-unified .campaign-term-button{font-size:16px;padding:10px 15px}
+ .campaign-unified .glyph-word-button{min-width:48px;padding:10px 14px;font-size:17px}
+ .campaign-unified .glyph-selected-summary span{font-size:15px}
+}
+
+/* 本次微調：軍事詞彙、行動探索與字形觀察區整體再放大一級，維持原有版面與卡片尺寸。 */
+.campaign-unified{font-size:18px}
+.campaign-unified .campaign-heading p,.campaign-unified .campaign-subheading p{font-size:18px}
+.campaign-unified .campaign-subheading h3{font-size:26px}
+.campaign-unified .campaign-stage-number{font-size:15px}
+.campaign-unified .campaign-stage strong{font-size:21px}
+.campaign-unified .campaign-stage-terms{font-size:20px}
+.campaign-unified .campaign-stage-hint{font-size:16px}
+.campaign-unified .campaign-stage-detail h4{font-size:25px}
+.campaign-unified .campaign-stage-detail p{font-size:18px}
+.campaign-unified .campaign-term-button{font-size:18px}
+.campaign-unified .campaign-term-explanation p{font-size:18px}
+.campaign-unified .campaign-term-explanation span{font-size:16px}
+.campaign-unified .glyph-lab-heading h3{font-size:27px}
+.campaign-unified .glyph-lab-heading p{font-size:17px}
+.campaign-unified .glyph-word-button{font-size:19px}
+.campaign-unified .glyph-selected-summary span{font-size:17px}
+.campaign-unified .glyph-object-copy strong{font-size:20px}
+.campaign-unified .glyph-object-copy p{font-size:16px}
+.campaign-unified .glyph-object-copy button{font-size:16px}
+.campaign-unified .glyph-evidence-note,.campaign-unified .campaign-extension{font-size:16px}
+@media(max-width:620px){
+ .campaign-unified{font-size:17px}
+ .campaign-unified .campaign-heading p,.campaign-unified .campaign-subheading p{font-size:17px}
+ .campaign-unified .campaign-stage strong{font-size:19px}
+ .campaign-unified .campaign-stage-terms{font-size:18px}
+ .campaign-unified .campaign-stage-hint{font-size:15px}
+ .campaign-unified .campaign-term-button{font-size:17px}
+ .campaign-unified .glyph-word-button{font-size:18px}
+ .campaign-unified .glyph-selected-summary span{font-size:16px}
+}
+</style>
+
+
+<style id="artifact-quickinfo-red-scrollbar">
+/* 器物資料展開面板沿用分段閱讀視窗的紅色卷軸設定。 */
+.artifact-quickinfo-panel{
+  scrollbar-width:thin;
+  scrollbar-color:#B0442E transparent;
+  overscroll-behavior:contain;
+}
+.artifact-quickinfo-panel::-webkit-scrollbar{width:7px}
+.artifact-quickinfo-panel::-webkit-scrollbar-track{background:transparent;border-radius:999px}
+.artifact-quickinfo-panel::-webkit-scrollbar-thumb{
+  background:#B0442E;
+  border:1px solid #211d1c;
+  border-radius:999px;
+}
+.artifact-quickinfo-panel::-webkit-scrollbar-thumb:hover{background:#D16A52}
+</style>
+</head>
+<body>
+<nav class="jw-nav">
+  <a class="jw-site" href="index.html"><img src="favicon.png" alt="" class="jw-site-icon"><span>「征金」白銀</span></a>
+  <div class="jw-links"><a class="jw-link" href="index.html">首頁</a><a class="jw-link on" href="analysis.html" aria-current="page">金文解析</a><a class="jw-link" href="play.html">互動</a></div>
+</nav>
+
+<main class="jw-wrap">
+  <p class="jw-tag">金文解析｜戰爭與銘刻</p>
+  <h1 class="jw-h1">征伐銘文的解釋</h1>
+  <p class="jw-lead">青銅器上的征伐銘文，記錄了古代王室與貴族的軍事行動、軍功、王命及賞賜。這些鑄刻於青銅器上的文字，不僅保存重要的歷史事件，也呈現當時的政治秩序、軍事制度與社會關係。不過，銘文並非完整的戰爭紀錄，而是鑄造者對特定事件的選擇與記述。透過器物、文字與歷史背景的相互對照，我們得以從不同角度理解古代戰爭，並探索青銅器銘文所保存的歷史記憶。</p>
+
+  <nav class="quick-nav" aria-label="快速章節導覽">
+    <p class="quick-nav-heading">快速章節導覽｜選擇想閱讀的內容</p>
+    <div class="quick-nav-grid">
+      <a href="#format-title"><span class="quick-nav-category">導讀</span><span class="quick-nav-label"><span class="quick-nav-number">01</span>如何閱讀征伐銘文</span></a>
+      <a href="#vocabulary-title"><span class="quick-nav-category">詞彙</span><span class="quick-nav-label"><span class="quick-nav-number">02</span>軍事詞彙探索</span></a>
+      <a href="#timeline-title"><span class="quick-nav-category">歷史</span><span class="quick-nav-label"><span class="quick-nav-number">03</span>時代與軍事記憶</span></a>
+      <a href="#collection-title"><span class="quick-nav-category">器物</span><span class="quick-nav-label"><span class="quick-nav-number">04</span>十件器物銘文選讀</span></a>
+      <a href="#source-title"><span class="quick-nav-category">研究</span><span class="quick-nav-label"><span class="quick-nav-number">05</span>資料來源與校讀提醒</span></a>
+    </div>
+  </nav>
+
+  <section class="section-space" aria-labelledby="format-title">
+    <h2 class="jw-h2" id="format-title">銘文導讀｜如何閱讀征伐銘文？</h2>
+    <p class="intro-note">征伐銘文並沒有一套每篇都相同的固定格式。閱讀時，可以把以下五項當作觀察線索：有些銘文只記錄其中幾項，有些則會把事件、軍功、賞賜與作器目的連在一起。</p>
+    <div class="jw-card reading-panel" id="formatReadingPanel">
+      <div class="reading-intro">
+        <h3>從五個線索開始</h3>
+        <p>先辨認事件發生的背景，再追蹤軍事行動與結果，最後觀察王命、賞賜及鑄器者如何保存這段記憶。</p>
+      </div>
+      <ol class="reading-steps" aria-label="征伐銘文五個閱讀線索">
+        <li><span><strong>事件背景與時間</strong>留意王年、月令、干支、地點與事件發生的背景。並非每篇銘文都能提供完整年代或地理資訊。</span></li>
+        <li><span><strong>軍事行動與交戰對象</strong>辨認出征者、受命者、敵對勢力，以及進攻、追擊、駐守等行動。</span></li>
+        <li><span><strong>戰果與軍事功績</strong>觀察銘文如何記錄俘獲、斬獲、車馬或其他戰利品；數字與術語仍須依原文及研究成果判讀。</span></li>
+        <li><span><strong>王命、賞賜與政治關係</strong>留意誰下達命令、誰執行任務，以及冊命、賞賜如何呈現王室與臣屬之間的關係。</span></li>
+        <li><span><strong>作器目的與歷史記憶</strong>觀察作器者如何頌揚功績、祭祀祖先或祈求子孫永寶，理解器物如何保存家族記憶。</span></li>
+      </ol>
+      <p class="reading-caution"><strong>閱讀提醒：</strong>五項是分析時可尋找的線索，不是判斷一篇銘文是否完整的檢核表；缺少某項資訊，不代表銘文有缺漏。</p>
+    </div>
+  </section>
+
+  <section class="section-space" aria-labelledby="vocabulary-title">
+    <section class="campaign-explorer campaign-unified" aria-labelledby="vocabulary-title">
+      <div class="campaign-heading">
+        <span class="campaign-kicker">VOCABULARY · INTERACTIVE READING PATH · GLYPH COMPARISON</span>
+        <h2 class="jw-h2" id="vocabulary-title">軍事詞彙｜讀懂征伐銘文中的行動與用語</h2>
+        <p>同一個字在不同時代、句法與銘文語境中，可能有不同用法。先沿著軍事行動路徑理解詞彙，再選取單字比較不同器物中的實際字形。</p>
+      </div>
+      <div class="campaign-subheading">
+        <span class="campaign-kicker">INTERACTIVE READING PATH</span>
+        <h3 id="campaign-explorer-title">征伐銘文・行動探索</h3>
+        <p>把軍事詞彙放回事件脈絡中觀察；點選階段與詞彙，即可查看解釋、閱讀例及字形圖版。</p>
+      </div>
+      <p class="campaign-caution">以下是協助閱讀的教學關聯，不代表所有銘文都依照相同順序記載；各詞的解釋仍須回到個別銘文語境。</p>
+      <div class="campaign-stages" role="group" aria-label="選擇軍事行動階段">
+        <button type="button" class="campaign-stage is-active" data-campaign-stage="0" aria-pressed="true"><span class="campaign-stage-number">01</span><strong>出征與進攻</strong><span class="campaign-stage-terms">征・伐</span><span class="campaign-stage-hint">行動主體與征伐對象</span></button>
+        <button type="button" class="campaign-stage" data-campaign-stage="1" aria-pressed="false"><span class="campaign-stage-number">02</span><strong>交戰與勝負</strong><span class="campaign-stage-terms">克・追</span><span class="campaign-stage-hint">戰鬥結果與追擊過程</span></button>
+        <button type="button" class="campaign-stage" data-campaign-stage="2" aria-pressed="false"><span class="campaign-stage-number">03</span><strong>俘獲與戰果</strong><span class="campaign-stage-terms">俘・折首・執訊・獻馘</span><span class="campaign-stage-hint">戰果記錄與相關儀式用語</span></button>
+        <button type="button" class="campaign-stage" data-campaign-stage="3" aria-pressed="false"><span class="campaign-stage-number">04</span><strong>賞賜與紀念</strong><span class="campaign-stage-terms">賜・作器</span><span class="campaign-stage-hint">軍功、賞賜與鑄器紀念</span></button>
+      </div>
+      <div class="campaign-stage-detail" aria-live="polite">
+        <div><span class="campaign-detail-label">目前探索階段</span><h4 id="campaign-detail-title">出征與進攻</h4><p id="campaign-detail-description">先辨認銘文中的行動主體、征伐對象與行動目的。點選下方詞彙，可進一步比較不同器物中的字形。</p></div>
+        <div class="campaign-term-panel">
+          <div class="campaign-term-list" id="campaign-term-list" aria-label="此階段詞彙"></div>
+          <div class="campaign-term-explanation" id="campaign-term-explanation" aria-live="polite">
+            <strong id="campaign-term-name">征</strong>
+            <p id="campaign-term-definition">常見於出征、征討等軍事語境。可留意行動主體與征伐目的。</p>
+            <span id="campaign-term-examples">閱讀例：利簋、小臣艅犀尊</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glyph-lab" aria-labelledby="glyph-lab-title">
+        <div class="glyph-lab-heading">
+          <div><span class="campaign-detail-label">GLYPH COMPARISON</span><h3 id="glyph-lab-title">同字異形・字形觀察台</h3><p>選擇一個詞，並排查看收錄器物的銘文圖版，觀察同一字在不同銘文中的寫法。</p></div>
+          <span class="glyph-lab-mark" aria-hidden="true">字</span>
+        </div>
+        <div class="glyph-word-tabs" id="glyph-word-tabs" role="group" aria-label="選擇要比較的軍事詞彙">
+          <button type="button" class="glyph-word-button is-active" data-glyph-word="征" aria-pressed="true">征</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="伐" aria-pressed="false">伐</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="克" aria-pressed="false">克</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="俘" aria-pressed="false">俘</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="追" aria-pressed="false">追</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="折首" aria-pressed="false">折首</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="執訊" aria-pressed="false">執訊</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="獻馘" aria-pressed="false">獻馘</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="賜" aria-pressed="false">賜</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="作器" aria-pressed="false">作器</button>
+          <button type="button" class="glyph-word-button" data-glyph-word="戍" aria-pressed="false">戍</button>
+        </div>
+        <div class="glyph-selected-summary" aria-live="polite"><strong id="glyph-selected-word">征</strong><span id="glyph-selected-note">對照商代晚期與西周早期材料，留意字形輪廓與所在語境。</span></div>
+        <div class="glyph-comparison-grid" id="glyph-comparison-grid"></div>
+        <p class="glyph-evidence-note"><strong>比對提醒：</strong>本區圖片為軍事詞彙的單字／詞組局部圖版，檔名統一採「詞語_器物名稱」格式，例如「伐_禽簋.png」；請將圖片放入 images 資料夾。請依圖版與釋文核對字形及語境。圖版載入失敗時，仍可進入該器物閱讀銘文。</p>
+      </div>
+      <p class="campaign-extension"><strong>延伸詞彙：</strong><button type="button" class="campaign-term-button" id="campaign-extension-term">戍</button>　與戍守、駐防或守衛相關。現階段尚未在本區所列器物中建立可供確認的對應字形圖版，因此先保留詞義入口，不把未核實材料放入字形比較。</p>
+    </section>
+  </section>
+
+  <section class="section-space" aria-labelledby="timeline-title">
+    <h2 class="jw-h2" id="timeline-title">歷史脈絡｜從商周到秦漢的軍事記憶</h2>
+    <p class="intro-note">本頁材料跨越不同時代。先以大致年代建立閱讀脈絡，再進入個別器物；虎符屬於後世軍事制度的延伸比較，不與西周征伐銘文混為同一類材料。</p>
+    <div class="history-timeline">
+      <article class="history-period">
+        <span class="period-label">商代晚期</span>
+        <h3>王權、征伐與臣屬</h3>
+        <p>小臣艅犀尊的銘文將王室征伐、賞賜臣下與作器紀念連結起來，可作為觀察商代軍事活動與王臣關係的材料。</p>
+        <p class="period-artifacts">代表器物：小臣艅犀尊</p>
+      </article>
+      <article class="history-period">
+        <span class="period-label">西周早期</span>
+        <h3>王朝建立與東方經營</h3>
+        <p>利簋記錄武王征商及戰後賞賜；禽簋則涉及王伐奄侯、周公與禽的活動，其器主及事件解釋仍有研究討論。</p>
+        <p class="period-artifacts">代表器物：利簋、禽簋</p>
+      </article>
+      <article class="history-period">
+        <span class="period-label">西周晚期</span>
+        <h3>邊境軍事、地方治理與王權</h3>
+        <p>多友鼎、禹鼎、虢季子白盤、兮甲盤與宗周鐘，分別呈現軍事防禦、軍隊調動、戰功賞賜、地方政務，以及征伐與王權禮樂之間的關係。</p>
+        <p class="period-artifacts">代表器物：多友鼎、禹鼎、虢季子白盤、兮甲盤、宗周鐘</p>
+      </article>
+      <article class="history-period history-period-later">
+        <span class="period-label">戰國至秦漢・延伸比較</span>
+        <h3>軍令核驗與調兵制度</h3>
+        <p>新郪虎符與陽陵虎符可用來比較後世如何透過左右合符核驗軍令。新郪虎符的斷代存在不同說法，因此不在此強行定年。</p>
+        <p class="period-artifacts">代表器物：新郪虎符、陽陵虎符</p>
+      </article>
+    </div>
+    <p class="source-note">年代與分期為本頁導讀用的概括整理；個別器物的精確年代、器主及事件解釋，請以各器物介紹與所列研究資料為準。</p>
+  </section>
+
+  <section class="section-space" aria-labelledby="collection-title">
+
+    <h2 class="jw-h2" id="collection-title">代表器物｜十件征伐與軍事銘文</h2>
+    <p class="intro-note">以下依時代與主題選錄十件器物。商周青銅器是本頁的主要材料；新郪虎符與陽陵虎符則放在延伸比較，協助理解後世軍令與調兵制度。每件器物均可進入「器物介紹」或「金文閱讀」，尚待核對的資訊會清楚標示。</p>
+    <div class="collection-tools" role="group" aria-label="器物分類方式">
+      <span class="collection-tools-label">排列方式</span>
+      <div class="collection-mode-switch">
+        <button type="button" class="collection-mode-button is-active" data-collection-mode="original" aria-pressed="true">原始排列</button>
+        <button type="button" class="collection-mode-button" data-collection-mode="era" aria-pressed="false">依時代分類</button>
+        <button type="button" class="collection-mode-button" data-collection-mode="type" aria-pressed="false">依器物類型</button>
+      </div>
+      <span class="collection-flow-label">分類排列</span>
+      <div class="collection-flow-switch" role="group" aria-label="分類與器物卡片的排列關係">
+        <button type="button" class="collection-flow-button is-active" data-flow-mode="cards" aria-pressed="true">卡片跟著分類跑</button>
+        <button type="button" class="collection-flow-button" data-flow-mode="labels" aria-pressed="false">分類跟著卡片跑</button>
+      </div>
+      <p class="collection-mode-note" id="collectionModeNote">維持原本的器物卡片排列；選擇分類後，可切換分類與卡片的排列關係。</p>
+    </div>
+    <div class="object-list" id="objectList" aria-live="polite"></div>
+  </section>
+
+
+  <!-- 器物介紹視窗：完整移植首頁 HK1 的器物視窗結構 -->
+  <div class="modal-backdrop" id="introBackdrop" role="presentation" aria-hidden="true">
+    <section class="detail-modal" id="introDialog" role="dialog" aria-modal="true" aria-labelledby="introTitle" tabindex="-1">
+      <button class="modal-close" id="closeIntro" type="button" aria-label="關閉器物介紹">×</button>
+      <div class="modal-header">
+        <h2 id="introTitle">器物名稱</h2>
+        <p class="modal-era" id="introEra"></p>
+      </div>
+      <div class="modal-content">
+        <div class="modal-image-area">
+          <img class="modal-image" id="introImage" alt="器物圖片" tabindex="0" role="button" aria-label="放大檢視器物圖片">
+          <div class="intro-image-placeholder" id="introImagePlaceholder">此器物尚未設定照片</div>
+          <p class="image-hint">點擊圖片可放大檢視</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-field"><h3>器物基本資料</h3><p id="introBasic"></p></div>
+          <div class="modal-field"><h3>器物簡介</h3><p id="introDescription"></p></div>
+          <div class="modal-field"><h3>歷史意義</h3><p id="introSignificance"></p></div>
+          <div class="modal-field collection-field"><h3>收藏單位</h3><p id="introCollection"></p></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <p class="modal-hint">按右上角 ×、點擊說明卡外側，或按 Esc 即可關閉。</p>
+        <div class="modal-reading">
+          <p class="modal-reading-title">深入認識這件器物</p>
+          <a class="modal-reading-link" id="introReadingLink" href="#collection-title">延伸閱讀 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 全螢幕器物圖片檢視：移植首頁 HK1 -->
+  <div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="器物圖片全螢幕檢視" aria-hidden="true" tabindex="-1">
+    <button class="image-viewer-close" type="button" id="closeImageViewer" aria-label="關閉圖片">×</button>
+    <div class="image-viewer-content">
+      <img id="viewerImage" alt="器物放大圖片">
+      <p class="image-error" id="imageError" role="alert">圖片載入失敗，請稍後再試。</p>
+    </div>
+    <div class="image-viewer-toolbar">
+      <button class="image-viewer-reset" type="button" id="resetImageViewer"><span aria-hidden="true">⟲</span>重設檢視</button>
+      <div class="image-viewer-zoom-control" id="imageViewerZoomControl">
+        <label class="image-viewer-zoom-label" for="imageViewerZoomInput">倍率</label>
+        <input id="imageViewerZoomInput" type="text" value="100%" readonly inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="圖片縮放倍率；按 Enter 或空白鍵開啟倍率選單，可選預設倍率或自訂倍率" aria-haspopup="true" aria-expanded="false" aria-controls="imageViewerZoomPresets" aria-describedby="imageViewerZoomHelp imageViewerZoomError" aria-errormessage="imageViewerZoomError" aria-invalid="false">
+        <span id="imageViewerZoomHelp" class="sr-only">請輸入 50 到 800 之間的整數倍率，可輸入百分比符號。</span>
+        <p id="imageViewerZoomError" class="image-viewer-zoom-error" role="alert" aria-live="assertive" hidden></p>
+        <div class="image-viewer-zoom-presets" id="imageViewerZoomPresets" aria-label="縮放倍率選項">
+          <button type="button" data-zoom="50">50%</button><button type="button" data-zoom="75">75%</button><button type="button" data-zoom="100">100%</button><button type="button" data-zoom="125">125%</button><button type="button" data-zoom="150">150%</button><button type="button" data-zoom="200">200%</button><button type="button" data-zoom="300">300%</button><button type="button" data-action="custom-zoom" aria-label="輸入自訂縮放倍率">自訂倍率……</button>
+        </div>
+      </div>
+      <span id="imageViewerZoomStatus" class="image-viewer-zoom-status" role="status" aria-live="polite" aria-atomic="true" hidden></span>
+    </div>
+    <p class="image-viewer-exit-hint">按右上角 ×、點擊圖片外空白處，或按 Esc 即可退出圖片檢視</p>
+  </div>
+
+  <div class="analysis-backdrop" id="analysisBackdrop" aria-hidden="true">
+    <section class="analysis-dialog" id="analysisDialog" role="dialog" aria-modal="true" aria-labelledby="activeTitle" tabindex="-1">
+      <header class="analysis-modal-header">
+        <div>
+          <p class="jw-tag" style="margin:0 0 7px">分段閱讀</p>
+          <h2 id="activeTitle">銘文解析</h2>
+        </div>
+        <details class="artifact-quickinfo artifact-header-quickinfo">
+          <summary>器物資料 <span class="artifact-chevron" aria-hidden="true"></span></summary>
+          <div class="artifact-quickinfo-panel" id="artifactQuickInfo"></div>
+        </details>
+        <button class="analysis-modal-close" id="closePanel" type="button" aria-label="關閉器物解析">×</button>
+      </header>
+      <div class="duoyou-layout">
+        <section class="duoyou-media b-gallery" aria-label="器物與銘文影像">
+          <div class="duoyou-categories" id="duoyouCategories" hidden></div>
+          <div class="duoyou-stage image-stage" id="imageStage">
+            <div class="image-placeholder" id="imagePlaceholder"><strong>圖片尚未放入 images 資料夾</strong><span>依照下方中文檔名放置圖片即可載入。</span></div>
+            <img id="inscriptionImage" alt="" hidden tabindex="0" role="button" aria-label="放大檢視銘文圖片">
+            <div id="hotspots"></div>
+            <button class="gallery-float gallery-float-prev" id="galleryPrev" type="button" aria-label="上一張圖片">‹</button>
+            <button class="gallery-float gallery-float-next" id="galleryNext" type="button" aria-label="下一張圖片">›</button>
+            <button class="gallery-zoom" id="galleryZoom" type="button" aria-label="放大圖片" title="放大圖片">⤢</button>
+          </div>
+          <div class="gallery-bottom-meta" hidden><span class="duoyou-count" id="galleryCount">0 / 0</span><span>點擊圖片可放大檢視</span></div>
+          <div class="duoyou-thumbs" id="galleryThumbs" aria-label="影像縮圖" hidden></div>
+        </section>
+        <section class="duoyou-info" aria-label="金文分段閱讀">
+          <!-- 保留段落索引容器供閱讀控制器同步狀態；主要導覽採上一段／下一段。 -->
+          <div class="line-list" id="lineList" hidden aria-hidden="true"></div>
+          <div class="yu-version-switch" id="yuVersionSwitch" hidden aria-label="禹鼎釋文版本切換">
+            <p class="yu-version-heading">禹鼎雙版本對讀</p>
+            <div class="yu-version-buttons" role="group" aria-label="選擇禹鼎釋文版本">
+              <button type="button" data-yu-version="2833" aria-pressed="true">《集成》2833 轉錄</button>
+              <button type="button" data-yu-version="reading" aria-pressed="false">通讀句讀本</button>
+            </div>
+            <p class="yu-version-note" id="yuVersionNote">保留《殷周金文集成》2833轉錄次序；特殊字形以通讀字標示。</p>
+          </div>
+          <div class="reading-progress" id="readingProgress" aria-live="polite">
+            <div class="reading-progress-meta"><span>閱讀進度</span><strong id="readingProgressCount">0 / 0</strong></div>
+            <div class="reading-progress-track" id="readingProgressTrack" aria-hidden="true"></div>
+          </div>
+          <div class="reading-box" id="readingBox"><h4>請選擇閱讀段落</h4><p class="reading-muted">選取後可閱讀釋文與白話翻譯。</p></div>
+          <nav class="reading-navigation" aria-label="閱讀段落導覽">
+            <button id="readingPrev" type="button" disabled>← 上一段</button>
+            <button id="readingNext" type="button" disabled>下一段 →</button>
+          </nav>
+        </section>
+      </div>
+      <p class="analysis-modal-hint">按右上角 ×、點擊視窗外側，或按 Esc 即可關閉。</p>
+    </section>
+  </div>
+
+  <section class="jw-card sources" aria-labelledby="source-title">
+    <h2 id="source-title">資料來源｜典藏、研究與校讀依據</h2>
+    <h3>白話翻譯說明</h3>
+    <p>本頁白話依各段所採釋文或工作轉錄整理，目的是協助理解銘文大意，不等同於定本校勘。遇到缺字、異讀、地名或古代制度用語尚有爭議處，翻譯中以括註或保留語氣標示；不同版本分開標示，不以通讀文字取代原字形。</p>
+    <p>本頁目前收錄十件器物的銘文資料。頁面中的「閱讀段落」是為網頁閱讀與白話對照所作的編排，並非一律對應拓本實際行列；尚未完成拓本逐列核對者，均不應視為已確認列界。利簋、禽簋與小臣艅犀尊等資料保留來源釋文及異讀；多友鼎採整理釋文，禹鼎則分開呈現《殷周金文集成》2833轉錄與通讀句讀本。各段文字的完整度與校核程度並不相同。</p>
+
+    <h3>一、器物典藏與博物館資料</h3>
+    <p>本類以典藏機構或博物館公開資料為主，供核對器名、收藏資訊、器物年代、尺寸及館方所公布的銘文字數。館方介紹屬典藏／展覽資料，不等同於完整的古文字校勘論文。</p>
+    <ul class="source-list">
+      <li><strong>小臣艅犀尊：</strong><a href="https://catalog.digitalarchives.tw/item/00/33/32/66.html" target="_blank" rel="noopener">中央研究院數位典藏聯合目錄：小臣艅犀尊拓片資料</a>；<a href="https://digiarch.sinica.edu.tw/content/repository/resource_content.jsp?oid=3355238" target="_blank" rel="noopener">中央研究院數位典藏：小臣艅犀尊相關典藏紀錄</a>。</li>
+      <li><strong>利簋：</strong><a href="https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210802_250931.shtml" target="_blank" rel="noopener">中國國家博物館：「利」青銅簋</a>；<a href="https://www.chnmuseum.cn/sp/gbzp/jpwwb/202610/t20261026_283218.shtml" target="_blank" rel="noopener">中國國家博物館：利簋影音介紹</a>。</li>
+      <li><strong>禽簋：</strong><a href="https://www.sohu.com/a/251909074_203478" target="_blank" rel="noopener">中國國家博物館銅器精品類賞析（禽簋相關資料）</a>。此為介紹性資料，器物真偽及歷史解釋仍須參照專門研究。</li>
+      <li><strong>多友鼎：</strong><a href="https://www.sxhm.com/collections/detail/446.html" target="_blank" rel="noopener">陝西歷史博物館：西周「多友」銅鼎</a>。</li>
+      <li><strong>禹鼎：</strong><a href="https://www.chnmuseum.cn/zp/zpml/kgfjp/202209/t20220901_257148.shtml" target="_blank" rel="noopener">中國國家博物館：禹鼎</a>；<a href="https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00005604" target="_blank" rel="noopener">上海博物館：禹鼎</a>。</li>
+      <li><strong>虢季子白盤：</strong><a href="https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247376.shtml" target="_blank" rel="noopener">中國國家博物館：「虢季子白」青銅盤</a>；<a href="https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247376.shtml" target="_blank" rel="noopener">國博典藏資料（器物與銘文介紹）</a>。</li>
+      <li><strong>兮甲盤：</strong>香港中文大學文物館藏品及相關研究，參見下列王仁聰、杜迺松論文。</li>
+      <li><strong>宗周鐘（㝬鐘）：</strong><a href="https://digitalarchive.npm.gov.tw/Collection/Detail/1464?dep=U" target="_blank" rel="noopener">國立故宮博物院數位典藏：宗周鐘</a>。</li>
+      <li><strong>新郪虎符：</strong><a href="https://www.sris.com.tw/Events/2022_CNKI/showroom/ca008.html" target="_blank" rel="noopener">CNKI中國藝術作品庫：新郪虎符資料</a>。器名、出土地與斷代仍宜以考古及專門研究交互核對。</li>
+      <li><strong>陽陵虎符：</strong><a href="https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247415.shtml" target="_blank" rel="noopener">中國國家博物館：陽陵虎符</a>。</li>
+    </ul>
+
+    <h3>二、拓本、銘文文本與公開轉錄</h3>
+    <p>本類提供銘文圖像、拓片或可檢索文本，適合與頁面釋文逐字對照。公開轉錄文本可能經過整理、改字或加標點，不應直接視為原器拓本，也不代表已完成校勘。</p>
+    <ul class="source-list">
+      <li><strong>小臣艅犀尊：</strong>中央研究院數位典藏聯合目錄所收拓片資料，與前述典藏紀錄相互參照。</li>
+      <li><strong>利簋：</strong><a href="https://zh.wikisource.org/zh-hant/利簋銘" target="_blank" rel="noopener">維基文庫：利簋銘</a>（公開轉錄文本，供檢索及比讀）。</li>
+      <li><strong>虢季子白盤：</strong><a href="https://zh.wikisource.org/zh-hant/虢季子白盤銘文" target="_blank" rel="noopener">維基文庫：虢季子白盤銘文</a>（公開轉錄文本，字數及句讀口徑須另行核對）。</li>
+      <li><strong>兮甲盤：</strong><a href="https://zh.wikisource.org/zh-hant/兮甲盤铭文" target="_blank" rel="noopener">維基文庫：兮甲盤銘文</a>（公開轉錄文本，僅作對照）。</li>
+      <li><strong>宗周鐘：</strong><a href="https://zh.wikisource.org/zh-hant/宗周鐘銘文" target="_blank" rel="noopener">維基文庫：宗周鐘銘文</a>（與故宮典藏頁所載字數不同，須保留各自統計口徑）。</li>
+      <li><strong>多件器物通用：</strong><a href="https://w9.ihp.sinica.edu.tw/bronze/" target="_blank" rel="noopener">中央研究院歷史語言研究所：殷周金文暨青銅器資料庫</a>，可作器名、銘文及相關資料的延伸查詢入口。</li>
+    </ul>
+
+    <h3>三、學術論文與專題研究</h3>
+    <p>下列研究用於補充銘文釋讀、器物年代、人物比定及制度背景。論文的研究結論可能互有差異；本頁僅依其適用範圍引用，不把單一研究說法當作定論。</p>
+    <ul class="source-list">
+      <li><strong>禽簋：</strong><a href="https://sszk.cbpt.cnki.net/portal/journal/portal/client/paper/5510f1854f77b9f83f7dd075a1d2d3c1" target="_blank" rel="noopener">徐熠：〈禽簋銘文與魯國初封——兼說「兆」之異體</a>〉，《石家莊學院學報》26卷4期，2024年，頁42–49、68；DOI：10.13573/j.cnki.sjzxyxb.2024.04.021。</li>
+      <li><strong>多友鼎：</strong><a href="https://www.ritsumei.ac.jp/file.jsp?research%2Fshirakawa%2Ffile%2F6-07.pdf" target="_blank" rel="noopener">笠川直樹：〈金文通解 多友鼎〉</a>，《漢字學研究》第六號，2018年10月。另有田醒農、雍忠怨〈多友鼎的發現及其銘文試釋〉，《人文雜誌》1981年第4期。</li>
+      <li><strong>禹鼎：</strong><a href="https://cl.site.nthu.edu.tw/var/file/401/1401/img/1473/173244716.pdf" target="_blank" rel="noopener">黃庭頎：〈從述祖到揚己——兩周「器主曰」開篇銘文研究〉</a>，《清華中文學報》第17期，2017年6月，頁33–71。另參黃天樹〈禹鼎銘文補釋〉，收於《古文字學論稿》，合肥：安徽大學出版社，2008年，頁60–68。</li>
+      <li><strong>虢季子白盤：</strong><a href="https://www11.ihp.sinica.edu.tw/storage/w2_file/4728evChDSP.pdf" target="_blank" rel="noopener">中央研究院相關研究：〈虢季子白盤與劉銘傳〉</a>（歷史收藏與流傳背景參考）。盤銘紀年及器物年代仍有不同說法。</li>
+      <li><strong>兮甲盤：</strong><a href="https://www.cuhk.edu.hk/ics/journal/articles/v30p115.pdf" target="_blank" rel="noopener">王仁聰、杜迺松：〈中文大學文物館藏「兮甲盤」及相關問題研究（附：兮甲盤銘文考釋）〉</a>，1990年。作者姓名為「杜迺松」。</li>
+      <li><strong>新郪虎符與陽陵虎符：</strong><a href="https://www1.ihp.sinica.edu.tw/Publications/Bulletin/114/Article/525" target="_blank" rel="noopener">陳昭容：〈戰國至秦的符節——以實物資料為主〉</a>，《中央研究院歷史語言研究所集刊》66本1分，1995年3月，頁305–366；<a href="https://www11.ihp.sinica.edu.tw/storage/w2_file/3219DnBVBmJ.pdf" target="_blank" rel="noopener">論文 PDF</a>。</li>
+    </ul>
+
+    <h3>四、金文工具書與器物著錄</h3>
+    <ul class="source-list">
+      <li>《殷周金文集成》：本頁涉及小臣艅犀尊、禽簋、禹鼎、多友鼎等器物的著錄或釋文參考；相關編號依各器條目標示。集成著錄、拓本影像與後出校釋應分別辨識。</li>
+      <li>馬承源主編：《商周青銅器銘文選》，1990年，第三卷，頁283，編號408（多友鼎釋文參考）。</li>
+      <li>黃天樹：〈禹鼎銘文補釋〉，收於《古文字學論稿》，安徽大學出版社，2008年，頁60–68。</li>
+      <li>《重編國語辭典修訂本》：<a href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener">教育部國語辭典查詢系統</a>，僅供一般詞義及現代字詞查詢，不作為古文字字形釋讀的唯一依據。</li>
+    </ul>
+
+    <h3>五、符節、制度與歷史背景參考</h3>
+    <ul class="source-list">
+      <li><strong>新郪虎符與陽陵虎符：</strong>陳昭容〈戰國至秦的符節——以實物資料為主〉，同上。新郪虎符與陽陵虎符須分別辨識，不能將其他虎符銘文或通行調兵文字直接移植到新郪虎符。</li>
+      <li><strong>相關周代器物：</strong>器物所涉周代軍事、冊命、貢賦及王室制度，應以各器銘文和專題論文為主要依據；一般歷史概述僅作背景，不取代銘文考釋。</li>
+    </ul>
+
+    <h3>六、資料使用與校讀提醒</h3>
+    <p>本頁資料依器物分別整理，來源的功能並不相同：博物館典藏頁用於核對收藏與器物基本資料；拓本及數位典藏用於觀察字形；學術論文用於理解釋讀、年代及制度爭議；工具書與公開轉錄則作為檢索和比對輔助。不同來源的字數、行數、合文及重文統計，不在未確認計算口徑前合併。</p>
+    <p>目前仍須注意：多友鼎不同研究的字數統計（如275、278、279字）各有口徑，不能直接視為互相矛盾或任選其一；禹鼎國博資料與上海博物館資料所列字數不同，應分開記錄，《集成》2833轉錄與通讀句讀本亦不得拼接；虢季子白盤年代有不同說法；宗周鐘故宮資料、公開轉錄及其他教育資料的字數統計不同；禽簋器物真偽、器主與事件解釋仍有爭議；新郪虎符的銘文歸屬與斷代須依實物研究判斷。尚未完成拓本逐字、逐列核對的內容均屬尚未完成逐字、逐列核對的資料。圖像如需再利用，請另依各典藏機構的著作權及影像授權條款確認，不因頁面可瀏覽即視為可自由重製。</p>
+  </section>
+
+  <nav aria-label="延伸頁面" class="cta-area">
+    <a class="cta-link" href="index.html">前往首頁 <span aria-hidden="true">　›</span></a>
+    <a class="cta-link" href="play.html">前往互動遊戲 <span aria-hidden="true">　›</span></a>
+  </nav>
+</main>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="回到頂端">↑</button>
+
+<footer class="jw-foot">「征金」白銀｜金文課分組專題</footer>
+
+<script>
+/*
+ * 圖片與行次位置設定：
+ * 1. 影像檔名統一由 imageGroupsByObject 設定，路徑為 images/檔名，副檔名依實際檔案設定。
+ * 2. lines 每一項代表銘文中的一行；x、y、w、h 均為百分比（0–100）。
+ * 3. 器物卡片及器物介紹視窗使用 cardImages 對應的器物照片。
+ * 4. vernacular 為分段白話欄位；閱讀段落不代表拓本實際列次。
+ */
+const inscriptionData = [
+ {id:"xiaochenyu",name:"小臣艅犀尊",sourceNote:"底本：中央研究院數位典藏，登錄號 187683-037。此處保留整理釋文中的異讀標記；原典藏釋文的一個特殊字形因字型相容性改以讀音「肜」呈現；「尸方」另有釋作「人方」的說法，「艅／俞」「夔且」等仍待拓本核對。傳稱出土地為山東壽張縣梁山下，並非正式考古發掘定位。",lines:[
+  {text:"丁巳，王省夔且，王易（賜）小臣艅（俞）夔貝，隹（唯）王來正（征）尸（夷）方，隹（唯）王十祀又五，（肜）日。",vernacular:"丁巳日，王省視夔且，並賞賜小臣艅夔貝。銘文接著記載王征伐尸（夷）方，以及王在位第十五祀的肜日。人名、地名及部分字詞仍有異讀。"}
+ ]},
+ {id:"li",name:"利簋",sourceNote:"底本：《殷周金文集成》4131及通行整理釋文。常見字數統計為32字；「歲」「鼎」「克聞」等詞有不同解釋，牧野並未直接出現在銘文中。拓本逐列及特殊字形仍待核對。",lines:[
+  {text:"珷征商，隹甲子朝，歲鼎克聞，夙有商。",vernacular:"銘文記載武王征商，並標示甲子日清晨及「歲鼎克聞，夙有商」等語。這些字詞的句讀與天象解釋仍有不同說法。"},
+  {text:"辛未，王才闌師，易有事利金，用乍檀公寶尊彝。",vernacular:"辛未日，王在闌師，賞賜有事利金。利因此鑄造寶尊彝，以奉祀檀公。銘文地點及「有事」等詞的讀法應保留研究討論。"}
+ ]},
+ {id:"qin",name:"禽簋",sourceNote:"底本：《殷周金文集成》4041所見傳世通行釋文。禽簋器物真偽、器主是否伯禽、王是否周成王，以及蓋侯與奄的關係均有爭議；本頁只呈現傳世釋文，不將相關歷史推論當作確證。",lines:[
+  {text:"王伐奄侯，周公謀禽祝，禽有脤祝，王賜金百寽。",vernacular:"傳世釋文記載王伐奄侯，周公謀禽祝、禽有脤祝，王賞賜金百寽。器主與祝禱語句的解釋仍有研究爭議。"},
+  {text:"禽用作寶彝。",vernacular:"銘文末尾記載禽用此賞賜作成寶彝。"}
+ ]},
+ {id:"duoyou",name:"多友鼎",sourceNote:"全篇整理釋文以馬承源《商周青銅器銘文選》卷三、頁283、編號408為主要參考，並對照其他公開釋文及《殷周金文集成》2835號著錄。這是工作轉錄，尚非拓本校勘定本；為避免私人造字區造成方框，部分特殊字形改以可讀通讀字並用〔〕標示，不能確定的缺文仍以「□」保留。著錄常見22行；字數有275（另列合文3、重文1、缺文2）、278、279等不同統計口徑。",lines:[
+  {text:"唯十月，用玁狁方興，廣伐京師，告追于王。命武公：「遣乃元士，羞追于京師。」武公命多友率公車，羞追于京師。",vernacular:"十月，玁狁興起並廣泛進攻京師，消息報告周王。王命武公派遣元士追擊；武公再命多友率領公車出擊。"},
+  {text:"癸未，戎伐□（筍），衣孚（卒俘），多友西追。甲申之辰，搏于□（漆），多友右（有）折首、執訊。凡以公車折首二百又□又五人，執訊廿又三人，孚（俘）戎車百乘一十又七乘，衣（卒復）□（筍）人孚（俘）。",vernacular:"癸未日戎人進攻某地，多友向西追擊。甲申日交戰，多友取得斬首、俘虜等戰果；銘文記有斬首、執訊及俘獲戎車數量，部分字與數字仍不確定。"},
+  {text:"或（又搏）于龏（龔），折首卅又六人，執訊二人，孚（俘）車十乘，從至。追（搏）于世，多友或右（又有）折首、執訊，乃□追，至于楊冢。公車折首百又十又五人，執訊三人，唯孚（俘）車不克，衣（以卒）焚，唯馬敺（盡）。□（復奪）京師之孚（俘）。",vernacular:"多友又在龔地、世地等處交戰，取得斬首、俘虜及車輛等戰果，追至楊冢。後段記載周軍車輛、馬匹的損失，以及奪回京師被俘人員；地名和個別文字仍待考。"},
+  {text:"多友乃孚□（獻俘馘訊）于公，武公廼□（獻）于王。廼曰，武公曰：「女（汝）既靜京師，□女（賚汝），易女（錫汝）土田。」",vernacular:"多友向武公獻上俘虜、馘及俘訊，武公再獻給周王。銘文接著記武公稱多友已安定京師，並將賞賜土地。"},
+  {text:"丁酉，武公才（在獻）宮，廼命向父佋（召）多友，廼徙于□（獻）宮。公寴（親）曰多友曰：「余肈吏（使）女（汝），休，不□（逆），又（有）成事，多禽（擒），女（汝）靜京師。易女（錫汝）圭□（瓚）一、湯（鍚）鐘一□（肆）、鐈鋚百匀（鈞）。」",vernacular:"丁酉日，武公在獻宮召見多友，親自稱許其完成任務、安定京師，並賞賜圭瓚、鐘及銘文所記百鈞物品。器物名稱與單位讀法仍有待專門考釋。"},
+  {text:"多友□（敢對揚）公休，用乍（作）□（尊）鼎，用（朋）用（友），其子子孫孫永寶用。",vernacular:"多友敬頌武公的恩惠，鑄造尊鼎，並祈願子孫世世代代珍藏使用。"}
+ ]},
+ {id:"yu",name:"禹鼎",sourceNote:"禹鼎保留兩種不同資料層次，必須分開閱讀，不可拼接成單一釋文。拓本逐列核對尚未完成；以下五段是為網頁閱讀所作的內容分段，不代表拓本行界已經確認。",versions:{
+  "2833":{label:"《殷周金文集成》2833轉錄",note:"依《殷周金文集成》2833轉錄分段；無法跨平台顯示的私人造字區及罕用字，以〔通讀字〕標示。此版本保留原轉錄的字詞次序與較少句讀的面貌，不等同於句讀通讀本。",lines:[
+   {title:"家世追述與承襲職事",text:"《集成》2833轉錄（特殊字形以通讀字標示）：禹曰。不顯桓桓皇祖穆公。克夾〔紹〕先王奠四方。肆武公亦弗叚望朕聖祖考幽大叔。懿叔。命禹〔紹〕朕祖考。政于井邦。肆禹亦弗敢憃。〔敬〕共朕辟之命。",vernacular:"禹追述皇祖穆公輔佐先王、安定四方的功業，並稱武公沒有忘記其祖考，命禹承接祖考職事、治理井邦。此段以可讀通讀字標示特殊字形，〔〕內為校讀提示，並非原字形重現。"},
+   {title:"噩侯馭方率眾入侵",text:"《集成》2833轉錄（特殊字形以通讀字標示）：烏虖哀哉。用天降大喪于下或。亦唯噩侯〔馭〕方率南淮夷。東夷。廣伐南或。東或。至于歷內。",vernacular:"銘文感嘆國家遭逢大難，記載噩侯馭方率領南淮夷、東夷，廣泛進攻南國、東國，戰事延及歷內。"},
+   {title:"王命六師、八師討伐而未克",text:"《集成》2833轉錄（特殊字形以通讀字標示）：王廼命西六師。殷八師。曰。〔撻〕伐噩侯〔馭〕方。勿遺壽幼。肆師彌佗匍匐。弗克伐噩。",vernacular:"周王命令西六師、殷八師討伐噩侯馭方，並有「勿遺壽幼」之命。銘文接著記載王師未能攻伐噩地。部分特殊字形及人物讀法仍待核。"},
+   {title:"武公遣禹率軍出征",text:"《集成》2833轉錄（特殊字形以通讀字標示）：肆武公廼遣禹率公戎車百乘。廝徒二百。徒千。曰。于匡朕肅慕。〔率〕西六師。殷八師。伐噩侯〔馭〕方。勿遺壽幼。",vernacular:"武公派遣禹率領公戎車百乘、廝徒二百及徒千出征，並命其率西六師、殷八師討伐噩侯馭方。軍隊名稱與人數分類仍應依研究校讀。"},
+   {title:"攻噩獲君與鑄鼎紀功",text:"《集成》2833轉錄（特殊字形以通讀字標示）：肆禹以武公徒〔率〕至于噩。〔敦〕伐噩。休獲厥君〔馭〕方。肆禹有成。敢對揚武公不顯耿光。用乍大寶鼎禹。其萬年。子子孫孫寶用。",vernacular:"後段記禹率軍抵達噩地並獲勝，擒獲其君馭方。禹因此頌揚武公功德，鑄造大寶鼎，祈願萬年及子孫永寶。"}
+  ]},
+  "reading":{label:"通讀句讀本",note:"此版本將文字依通讀句讀整理，便於理解句意；部分特殊字形轉為通讀字，並非拓本原字摹錄，也不應與《集成》2833轉錄拼成未標版本的定本。",lines:[
+   {title:"家世追述與承襲職事",text:"通讀句讀本：禹曰：「不顯桓桓皇祖穆公，克夾紹先王，奠四方。肆武公亦弗敢遐忘朕聖祖考幽大叔、懿叔，命禹紹朕祖考，政于井邦。肆禹亦弗敢怠惰，共朕辟之命。」",vernacular:"禹追述祖先穆公輔佐先王、安定四方的功業，並說武公沒有忘記禹的祖考，命禹承接祖考職事、治理井邦。禹表示自己不敢怠惰，會恭敬奉行君主的命令。"},
+   {title:"噩侯馭方率眾入侵",text:"通讀句讀本：烏虖哀哉！用天降大喪于下國，亦唯噩侯馭方率南淮夷、東夷，廣伐南國、東國，至于歷內。",vernacular:"銘文感嘆國家遭逢大難，記載噩侯馭方率領南淮夷、東夷，廣泛進攻南國與東國，戰事延及歷內。"},
+   {title:"王命六師、八師討伐而未克",text:"通讀句讀本：王乃命西六師、殷八師，曰：「撻伐噩侯馭方，勿遺壽幼。」肆師彌佗匍匐，弗克伐噩。",vernacular:"周王命令西六師、殷八師討伐噩侯馭方，並下達「勿遺壽幼」的命令；但師彌佗率領的軍隊未能攻下噩地。"},
+   {title:"武公遣禹率軍出征",text:"通讀句讀本：肆武公乃遣禹率公戎車百乘、廝徒二百、徒千，曰：「于匡朕肅慕，率西六師、殷八師，伐噩侯馭方，勿遺壽幼。」",vernacular:"武公派遣禹率領公戎車百乘、廝徒二百及徒千出征，並命禹率領西六師、殷八師討伐噩侯馭方。"},
+   {title:"攻噩獲君與鑄鼎紀功",text:"通讀句讀本：禹以武公徒駿，至于噩，敦伐噩，休獲厥君馭方。肆禹有成，敢對揚武公不顯耿光，用作大寶鼎。禹其萬年，子子孫孫寶用。",vernacular:"禹率軍抵達噩地並發動攻伐，成功擒獲噩君馭方。禹因此頌揚武公的顯赫功德，鑄造大寶鼎，祈願自己及子孫世世代代珍藏使用。此通讀版不是原字摹錄。"}
+  ]}
+ }},
+ {id:"guoji",name:"虢季子白盤",sourceNote:"底本：《殷周金文集成》10173整理釋文。為避免罕用字在一般裝置顯示成方框，部分字形改以〔通讀字〕標示；常見通讀包括「壯／庸武於戎功」「經維四方」「玁狁」「獻馘」「王格周廟宣榭」等，不能直接取代原字。年代有周宣王十二年、周攜王十二年及春秋前期古代擬作等說法；通行字數常見111字。",lines:[
+  {text:"隹十又二年正月初吉丁亥，虢季子白乍寶盤。",vernacular:"第十二年正月初吉丁亥，虢季子白鑄造寶盤。此紀年如何繫年仍有爭議。"},
+  {text:"不顯子白，〔壯〕武於戎功，經維四方，搏伐玁狁於洛之陽，折首五百，執訊五十，是㠯先行。",vernacular:"銘文稱頌子白勇武，在洛水之陽討伐玁狁，斬首五百、執訊五十，並因此先行立功。此處以可讀通讀字呈現，〔〕標示讀法提示，不代表拓本原字形。"},
+  {text:"桓桓子白，獻馘於王，王孔加子白義。王格周廟宣榭，爰卿。",vernacular:"子白向周王獻上戰功憑證，周王嘉許其功績，並到周廟宣榭舉行宴享。"},
+  {text:"王曰：「白父，孔顯又光。」王睗乘馬，是用左王；睗用弓，彤矢其央；睗用戉，用政䜌方。",vernacular:"周王稱讚白父功績顯著，並賞賜乘馬、弓、彤矢與戉，使其輔佐王室、征伐外方。個別器物及語句仍有異讀。"},
+  {text:"子子孫孫，萬年無疆。",vernacular:"祈願子子孫孫世世代代相傳，萬年無疆。"}
+ ]},
+ {id:"xijia",name:"兮甲盤",sourceNote:"底本：兮甲盤通行整理釋文及王仁聰、杜迺松相關研究。銘文前段記隨王征伐玁狁、受賞，後段轉為成周及南淮夷政務、貢賦與市場規範，不能全篇只當作戰爭紀錄。「余吾」「休亡敃」「責」等有異讀。",lines:[
+  {text:"隹五年三月既死霸庚寅，王初格伐玁狁於（余吾），兮甲從王，折首執訊，休亡敃，王賜兮甲馬四匹、軥車。",vernacular:"第五年三月既死霸庚寅，周王前往余吾一帶討伐玁狁，兮甲隨王出征並立功，周王賞賜兮甲四匹馬及軥車。地名與「休亡敃」的解釋仍待考。"},
+  {text:"王令甲政司成周四方責，至於南淮夷。淮夷舊我帛賄人，毋敢不出其帛、其責、其進人、其賈，毋敢不即次即市。敢不用命，則即刑撲伐。",vernacular:"周王命兮甲管理成周四方的責務，範圍延伸至南淮夷。銘文要求淮夷依規定交出帛、責、進人及賈，並依次到市；違命者將受刑罰或討伐。「責」的制度含義有不同理解。"},
+  {text:"其隹我諸侯、百姓，厥賈，毋不即市，毋敢或入蠻宄賈，則亦刑。",vernacular:"周王諸侯、百姓及相關商賈也須依規定到市交易，不得私自將貨物帶入蠻夷地區違規交易，違者同樣受刑。"},
+  {text:"兮伯吉父作盤，其眉壽萬年無疆，子子孫孫永寶用。",vernacular:"兮伯吉父鑄造此盤，祈願長壽無疆，並由子孫世世代代珍藏使用。"}
+ ]},
+ {id:"zongzhou",name:"宗周鐘（㝬鐘）",sourceNote:"底本：國立故宮博物院典藏釋文，故宮資料統計112字，另列重文8、合文2。典藏資料中的私人造字區字形改以「字形待核」或括號讀音呈現，避免不同裝置顯示方框；《維基文庫》有123字、教育資料有122字等不同口徑。器主㝬通常比定為周厲王胡，另有周昭王等繫年說。此處保留特殊字形與缺損標記，句讀僅供閱讀。",lines:[
+  {text:"王肇遹省文武堇（勤）疆土，南國服子敢陷虐我土，王敦伐其至（撲）伐厥都，服子迺遣閒來逆卲王，南尸（夷）東尸（夷）具見廿又六邦。",vernacular:"周王巡省文王、武王疆土，南方臣服勢力侵擾周土，王於是討伐其都。其後相關勢力遣人迎王，南夷、東夷等二十六邦前來朝見。此段特殊字形、缺損及語法仍待拓本校核。"},
+  {text:"隹皇上帝百神保余小子朕猷又（有）成亡（無）競我隹司（嗣）配皇天。",vernacular:"祈求皇天上帝與百神保佑君主，使謀劃成功、無有競爭者，並承嗣皇天。"},
+  {text:"王對作宗周寶鐘，倉倉〔字形待核〕（肅肅）雝雝，用卲（昭）各丕顯祖考先王，先王其嚴在上〔字形待核〕降余多福。",vernacular:"王因此鑄造宗周寶鐘，以鐘聲頌揚顯赫的祖考先王，祈求先王在上降下多福。疊詞及特殊字形的確切訓釋仍有討論。"},
+  {text:"福余順孫參壽隹王（烈）（夫）其萬年田（允）保四國。",vernacular:"祈願福澤順及子孫、長壽吉利，並長久保有四方國土。末段有特殊字形與異讀，句讀不視為定論。"}
+ ]},
+ {id:"xinqi",name:"新郪虎符",sourceNote:"重要限制：目前不能確認「甲兵之符，右在王，左在新郪……」這段常見虎符文字確實屬於新郪虎符；可能涉及其他虎符材料，尤其須與新鄭虎符分辨。因此下列僅列為待核對文字，不是新郪虎符定本。器物年代有秦代說及西漢淮南王劉安相關私鑄說。",lines:[
+  {text:"【待核對文字，非新郪虎符定本】甲兵之符，右在王，左在新郪。",vernacular:"這段常見文字稱兵符分為左右兩半，右半在王，左半在新郪；但目前無法確認文字確實屬於新郪虎符。"},
+  {text:"【待核對文字】凡興士被甲，用兵五十人以上，必會王符，乃敢行之。",vernacular:"文字稱徵集披甲士兵、調用五十人以上軍隊時，必須先會合王符，才可行動；此制度內容是否屬於本器仍待確認。"},
+  {text:"【待核對文字】燔燧事，雖毋會符，行殹。",vernacular:"文字記載烽燧警報等緊急情況，即使不會合兵符也可行動；是否屬於新郪虎符仍待確認。"}
+ ]},
+ {id:"yangling",name:"陽陵虎符",sourceNote:"底本：中國國家博物館通行釋文。銘文為「甲兵之符，右在皇帝，左在陽陵」，通行統計12字；「皇帝」是銘文用語，與秦始皇的對應屬歷史背景判斷，並非銘文直接寫出姓名。",lines:[
+  {text:"甲兵之符，右在皇帝，左在陽陵。",vernacular:"調動軍隊的兵符分為左右兩半：右半由皇帝保管，左半在陽陵。這反映兵符分持、合符核驗軍令的制度。"}
+ ]}
+];
+
+const objectList=document.getElementById('objectList');
+const backdrop=document.getElementById('analysisBackdrop');
+const dialog=document.getElementById('analysisDialog');
+const closePanelButton=document.getElementById('closePanel');
+let previousFocus=null;
+let previousBodyOverflow='';
+const activeTitle=document.getElementById('activeTitle');
+const image=document.getElementById('inscriptionImage');
+const placeholder=document.getElementById('imagePlaceholder');
+const hotspots=document.getElementById('hotspots');
+const lineList=document.getElementById('lineList');
+const readingBox=document.getElementById('readingBox');
+const readingProgressCount=document.getElementById('readingProgressCount');
+const readingProgressTrack=document.getElementById('readingProgressTrack');
+const readingPrev=document.getElementById('readingPrev');
+const readingNext=document.getElementById('readingNext');
+let activeLineIndex=-1;
+let activeObject=null;
+let activeYuVersion='2833';
+const yuVersionSwitch=document.getElementById('yuVersionSwitch');
+const yuVersionNote=document.getElementById('yuVersionNote');
+function getActiveLines(){
+ if(activeObject?.id==='yu')return activeObject.versions[activeYuVersion].lines;
+ return activeObject?.lines||[];
+}
+function getActiveSourceNote(){
+ if(activeObject?.id==='yu')return activeObject.versions[activeYuVersion].note;
+ return activeObject?.sourceNote||'此釋文仍須與器物拓本及相關著錄核對。';
+}
+function setYuVersion(version){
+ if(!activeObject||activeObject.id!=='yu'||!activeObject.versions[version])return;
+ activeYuVersion=version;
+ document.querySelectorAll('[data-yu-version]').forEach(button=>{
+  const selected=button.dataset.yuVersion===version;
+  button.setAttribute('aria-pressed',selected?'true':'false');
+ });
+ yuVersionNote.textContent=activeObject.versions[version].note;
+ const lines=getActiveLines();
+ lineList.replaceChildren();
+ readingProgressTrack.replaceChildren();
+ lines.forEach((line,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='line-button';b.textContent='段落 '+(i+1);
+  b.addEventListener('click',()=>selectLine(i));lineList.appendChild(b);
+  const segment=document.createElement('span');segment.className='reading-progress-segment';readingProgressTrack.appendChild(segment);
+ });
+ activeLineIndex=-1;
+ if(lines.length)selectLine(0);
+}
+document.querySelectorAll('[data-yu-version]').forEach(button=>button.addEventListener('click',()=>setYuVersion(button.dataset.yuVersion)));
+
+const collectionModeNote=document.getElementById('collectionModeNote');
+let collectionMode='original';
+let collectionFlow='cards';
+const collectionDisplayOrder=['xiaochenyu','li','qin','duoyou','yu','guoji','xijia','zongzhou','xinqi','yangling'];
+const collectionGroups={
+ era:[
+  {id:'shang',title:'商代晚期',caption:'商王征伐與臣屬關係',items:['xiaochenyu']},
+  {id:'zhou-early',title:'西周早期',caption:'王朝建立與東方經營',items:['li','qin']},
+  {id:'zhou-late',title:'西周晚期',caption:'軍事行動、地方治理與王權',items:['duoyou','yu','xijia','zongzhou']},
+  {id:'zhou-transition',title:'西周晚期至兩周之際',caption:'年代繫年仍有不同說法',items:['guoji'],note:'年代有爭議'},
+  {id:'later',title:'秦漢延伸比較',caption:'後世軍令與調兵制度',items:['xinqi','yangling'],note:'新郪虎符斷代有異說'}
+ ],
+ type:[
+  {id:'ding',title:'鼎｜炊煮器、禮器',caption:'炊煮功能與禮制意義',items:['duoyou','yu']},
+  {id:'gui',title:'簋｜盛食器',caption:'主要用於盛放穀物等食物',items:['li','qin']},
+  {id:'pan',title:'盤｜盥洗水器',caption:'與盥洗禮儀及用水活動有關',items:['guoji','xijia']},
+  {id:'zun',title:'尊｜盛酒器',caption:'用於盛酒的禮儀器物',items:['xiaochenyu']},
+  {id:'zhong',title:'鐘｜樂器',caption:'王室禮樂與政治記憶',items:['zongzhou']},
+  {id:'hufu',title:'虎符｜軍令符節',caption:'延伸比較：左右分持與調兵核驗',items:['xinqi','yangling']}
+ ]
+};
+const collectionTypeLabels={xiaochenyu:'尊・盛酒器',li:'簋・盛食器',qin:'簋・盛食器',duoyou:'鼎・炊煮／禮器',yu:'鼎・炊煮／禮器',guoji:'盤・盥洗水器',xijia:'盤・盥洗水器',zongzhou:'鐘・樂器',xinqi:'虎符・軍令符節',yangling:'虎符・軍令符節'};
+function makeObjectCard(item){
+ const card=document.createElement('article');
+ card.className='jw-card object-card';
+ const imageWrap=document.createElement('div');imageWrap.className='object-image';
+ const imagePath=cardImages[item.id];
+ if(imagePath){
+  const img=document.createElement('img');img.src=imagePath;img.alt=item.name+'器物照片';img.loading='lazy';
+  img.onerror=()=>{img.remove();const p=document.createElement('div');p.className='object-image-placeholder';p.textContent='器物圖片待補';imageWrap.appendChild(p);};
+  imageWrap.appendChild(img);
+ }else{
+  const p=document.createElement('div');p.className='object-image-placeholder';p.textContent='器物圖片待補';imageWrap.appendChild(p);
+ }
+ const body=document.createElement('div');body.className='object-card-body';
+ const title=document.createElement('h3');title.textContent=item.name;
+ const detail=artifactDetails[item.id]||{};
+ const era=document.createElement('p');era.className='object-era';era.textContent=detail.era&&detail.era!=='【待查證】'?detail.era:'年代資料待核';
+ const summary=document.createElement('p');summary.className='object-summary';summary.textContent=detail.intro&&!detail.intro.startsWith('【待補】')?detail.intro:'此器物的介紹資料正在整理，點選後可先閱讀已收錄的銘文原文。';
+ const meta=document.createElement('p');meta.className='object-meta';meta.textContent='閱讀段落：'+(item.id==='yu'?'雙版本各五段':item.lines.length);
+ const status=document.createElement('p');status.className='object-meta';status.textContent=item.sourceNote&&item.sourceNote.includes('待核')?'釋文狀態：含待核／異讀標記':'釋文狀態：整理稿';
+ const actions=document.createElement('div');actions.className='object-card-actions';
+ const introButton=document.createElement('button');introButton.type='button';introButton.className='intro-action';introButton.textContent='點我看器物介紹';introButton.setAttribute('aria-label','查看'+item.name+'器物介紹');
+ introButton.addEventListener('click',()=>openIntroModal(item));
+ const readingButton=document.createElement('button');readingButton.type='button';readingButton.className='reading-action';readingButton.textContent='點我閱讀銘文';readingButton.setAttribute('aria-label','閱讀'+item.name+'銘文');
+ readingButton.addEventListener('click',()=>openObject(item));
+ actions.append(introButton,readingButton);
+ body.append(title,era,summary,meta,status,actions);card.append(imageWrap,body);
+ return card;
+}
+function renderObjects(){
+ // 手機版不提供分類排列切換，固定採用「卡片跟著分類跑」。
+ if(window.matchMedia('(max-width: 700px)').matches) collectionFlow='cards';
+ const orderedObjects=collectionDisplayOrder.map(id=>inscriptionData.find(item=>item.id===id)).filter(Boolean);
+ const byId=new Map(orderedObjects.map(item=>[item.id,item]));
+ objectList.replaceChildren();
+ objectList.classList.toggle('is-grouped',collectionMode!=='original');
+ objectList.classList.toggle('labels-follow',collectionMode!=='original'&&collectionFlow==='labels');
+ if(collectionMode==='original'){
+  orderedObjects.forEach(item=>objectList.appendChild(makeObjectCard(item)));
+ }else{
+  const groups=collectionGroups[collectionMode];
+  groups.forEach(group=>{
+   const members=group.items.map(id=>byId.get(id)).filter(Boolean);
+   if(!members.length)return;
+   const section=document.createElement('section');section.className='object-group';section.setAttribute('aria-labelledby','object-group-'+group.id);
+   const heading=document.createElement('div');heading.className='object-group-heading';
+   const headingCopy=document.createElement('div');headingCopy.className='object-group-heading-copy';
+   const title=document.createElement('h3');title.id='object-group-'+group.id;title.textContent=group.title;
+   const count=document.createElement('span');count.className='object-group-count';count.textContent=members.length+' 件器物';
+   headingCopy.append(title,count);
+   if(group.caption){const caption=document.createElement('p');caption.className='object-group-caption';caption.textContent=group.caption;headingCopy.appendChild(caption);}
+   if(group.note){const note=document.createElement('p');note.className='object-group-caption';note.textContent=group.note;headingCopy.appendChild(note);}
+   heading.appendChild(headingCopy);
+   const cards=document.createElement('div');cards.className='object-group-cards';
+   members.forEach(item=>cards.appendChild(makeObjectCard(item)));
+   section.append(heading,cards);objectList.appendChild(section);
+  });
+  // 依選擇決定由分類區塊帶卡片，或讓分類標籤跟隨全域卡片網格。
+  if(collectionFlow==='labels'){
+   requestAnimationFrame(()=>{
+    if(window.matchMedia('(min-width: 1450px)').matches && objectList.classList.contains('labels-follow')){
+     const listRect=objectList.getBoundingClientRect();
+     let previousHeadingBottom=0;
+     const headingGap=18;
+     objectList.querySelectorAll('.object-group').forEach(section=>{
+      const heading=section.querySelector('.object-group-heading');
+      const firstCard=section.querySelector('.object-card');
+      if(heading&&firstCard){
+       const cardRect=firstCard.getBoundingClientRect();
+       const cardTop=cardRect.top-listRect.top+objectList.scrollTop;
+       const headingTop=Math.max(cardTop,previousHeadingBottom+headingGap);
+       heading.style.top=headingTop+'px';
+       previousHeadingBottom=headingTop+heading.offsetHeight;
+      }
+     });
+    }
+   });
+  }
+ }
+ if(collectionModeNote){
+  collectionModeNote.textContent=collectionMode==='original'?'維持原本的器物卡片排列；選擇分類後，可切換分類與卡片的排列關係。':(collectionMode==='era'?'沿著年代脈絡認識器物。':'依照器物形制與主要功能探索。')+(collectionFlow==='cards'?'目前由分類區塊帶著卡片一起排列。':'目前卡片維持連續網格，分類標籤依序對齊並避開彼此。');
+ }
+ document.querySelectorAll('[data-flow-mode]').forEach(button=>{
+  const active=button.dataset.flowMode===collectionFlow;
+  button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');
+ });
+ document.querySelectorAll('[data-collection-mode]').forEach(button=>{
+  const active=button.dataset.collectionMode===collectionMode;
+  button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');
+ });
+}
+document.querySelectorAll('[data-collection-mode]').forEach(button=>button.addEventListener('click',()=>{
+ const nextMode=button.dataset.collectionMode;
+ if(nextMode===collectionMode)return;
+ collectionMode=nextMode;renderObjects();
+}));
+document.querySelectorAll('[data-flow-mode]').forEach(button=>button.addEventListener('click',()=>{
+ if(window.matchMedia('(max-width: 700px)').matches)return;
+ const nextFlow=button.dataset.flowMode;
+ if(nextFlow===collectionFlow)return;
+ collectionFlow=nextFlow;renderObjects();
+}));
+// 從桌面縮至手機時，立即切回手機固定模式；回到桌面後再顯示切換功能。
+const collectionFlowMobileQuery=window.matchMedia('(max-width: 700px)');
+const syncCollectionFlowForViewport=()=>{
+ if(collectionFlowMobileQuery.matches && collectionFlow!=='cards'){
+  collectionFlow='cards';
+  renderObjects();
+ }
+};
+if(typeof collectionFlowMobileQuery.addEventListener==='function') collectionFlowMobileQuery.addEventListener('change',syncCollectionFlowForViewport);
+else if(typeof collectionFlowMobileQuery.addListener==='function') collectionFlowMobileQuery.addListener(syncCollectionFlowForViewport);
+
+const readingTermNotes = [
+ {term:'征', note:'常見於出征、征討等軍事語境；須連同主體、對象與上下文判讀。'},
+ {term:'伐', note:'常表示進攻或討伐；不能脫離句法與具體事件單獨定義。'},
+ {term:'克', note:'可能表示能夠、勝任或戰勝等意思，需依句子結構判斷。'},
+ {term:'俘', note:'與捕獲的人員或俘獲行動相關，需區分行動、數量及後續獻俘語境。'},
+ {term:'追', note:'常與追擊行動相關，可連同方向、地點及後續戰果閱讀。'},
+ {term:'戍', note:'多與戍守、駐防相關；應留意銘文所指的地點與任務。'},
+ {term:'執訊', note:'常見於戰果記錄，具體所指與制度含義仍須依各篇銘文及研究判讀。'},
+ {term:'獻馘', note:'與呈獻戰功憑證有關；「馘」的具體所指有不同解釋，宜保留註記。'},
+ {term:'折首', note:'常見於戰果記錄，涉及斬獲首級的數量；數字應以可靠釋文核對。'},
+ {term:'賜', note:'記錄上位者授予財物或器物，可用來觀察軍功與政治關係。'},
+ {term:'作', note:'在作器語境中常連結鑄造目的、祭祀對象與子孫傳承。'},
+ {term:'命', note:'可留意命令的發出者、受命者及任務內容。'}
+];
+const artifactReadingFocus = {
+ duoyou:'多友鼎的銘文以多次交戰、追擊、俘獲及受命受賞為主軸。閱讀時可特別留意戰事如何逐步展開，以及多友、武公與周王之間的命令和回報關係。',
+ yu:'禹鼎先追述家世與受命，再記錄周王室面對軍事壓力、調動軍隊及後續出戰。閱讀時可區分前段的政治背景與後段的軍事行動。',
+ guoji:'虢季子白盤把征伐、戰果、獻馘、王室宴享與賞賜連在一起。可觀察軍功如何透過儀式與賞賜得到公開肯定。',
+ qin:'禽簋篇幅短，卻涉及王伐奄侯、周公與禽的活動及賞賜。器主身份和個別字詞仍有研究討論，閱讀時應把銘文可見內容與後世推論分開。',
+ xinqi:'新郪虎符不是西周征伐銘文，而是後世軍令制度的比較材料。可留意左右符節的持有者、合符條件及緊急情況的例外。',
+ yangling:'陽陵虎符可用來觀察秦代軍事調度與皇帝權力。銘文簡短，閱讀重點在左右符節的分配及其制度意義。',
+ li:'利簋將武王征商、紀日、賞賜與作器目的連在一起。閱讀時可留意跨列文字如何接續，以及「歲鼎克聞（昏）」等詞句的不同解釋。',
+ xiaochenyu:'小臣艅犀尊將王室征伐、臣下受賜與作器紀念並置，可從短篇銘文觀察商代王權與臣屬關係。',
+ xijia:'兮甲盤前段涉及隨王征伐與賞賜，後段轉向成周及南淮夷相關政務、貢賦與市場規範，呈現軍功與地方治理之間的連結。',
+ zongzhou:'宗周鐘將王室軍事行動、南夷東夷朝見、祭祀先王與鑄鐘祈福連在一起，可觀察征伐如何被納入王權宣示與禮樂記憶。'
+};
+function selectLine(index){
+ const lines=getActiveLines();
+ if(!activeObject||index<0||index>=lines.length)return;
+ activeLineIndex=index;
+ const line=lines[index];
+ readingProgressCount.textContent=(index+1)+' / '+lines.length;
+ [...readingProgressTrack.children].forEach((segment,i)=>{segment.classList.toggle('is-done',i<index);segment.classList.toggle('is-current',i===index);});
+ readingPrev.disabled=index===0;
+ readingNext.disabled=index===lines.length-1;
+ [...lineList.children].forEach((button,i)=>{button.classList.toggle('selected',i===index);button.setAttribute('aria-pressed',i===index?'true':'false');});
+ [...hotspots.children].forEach((button,i)=>{button.classList.toggle('selected',i===index);button.setAttribute('aria-pressed',i===index?'true':'false');});
+ readingBox.replaceChildren();
+ const heading=document.createElement('h4');heading.textContent='第'+(index+1)+'段｜'+(line.title||'銘文閱讀');
+ const label1=document.createElement('span');label1.className='reading-label';label1.textContent='銘文釋文';
+ const transcription=document.createElement('p');transcription.textContent=line.text;
+ const sourceLabel=document.createElement('span');sourceLabel.className='reading-label';sourceLabel.textContent='底本與校讀提醒';
+ const sourceNote=document.createElement('p');sourceNote.className='reading-muted';sourceNote.textContent=getActiveSourceNote();
+ const label2=document.createElement('span');label2.className='reading-label';label2.textContent='白話翻譯';
+ const vernacular=document.createElement('p');vernacular.className='reading-muted';vernacular.textContent=line.vernacular;
+ const focusLabel=document.createElement('span');focusLabel.className='reading-label';focusLabel.textContent='本段閱讀重點';
+ const focus=document.createElement('p');focus.className='reading-context';focus.textContent=artifactReadingFocus[activeObject.id]||'可將本行與器物的年代、出土地、作器目的及其他相關材料相互對照。';
+ const matched=readingTermNotes.filter(item=>line.text.includes(item.term));
+ const termLabel=document.createElement('span');termLabel.className='reading-label';termLabel.textContent='關鍵詞提示';
+ const terms=document.createElement('div');terms.className='reading-keywords';
+ const termNote=document.createElement('p');termNote.className='reading-note';
+ if(matched.length){
+   matched.forEach(item=>{const chip=document.createElement('span');chip.className='reading-keyword';chip.textContent=item.term;terms.appendChild(chip);});
+   termNote.textContent=matched.map(item=>item.term+'：'+item.note).join(' ');
+ }else{
+   terms.hidden=true;
+   termNote.textContent='本行暫無自動標記的軍事詞彙。可先觀察人名、地名、紀日、命令或作器語句，再對照器物介紹。';
+ }
+ readingBox.append(heading,label1,transcription,label2,vernacular,focusLabel,focus,termLabel,terms,termNote,sourceLabel,sourceNote);
+ // 切換段落後，將右側閱讀欄捲回頂端，讓新段落標題與閱讀進度立即可見。
+ const readingScrollArea=dialog.querySelector('.duoyou-info');
+ if(readingScrollArea){
+   requestAnimationFrame(()=>readingScrollArea.scrollTo({top:0,behavior:'smooth'}));
+ }
+}
+readingPrev.addEventListener('click',()=>{if(activeLineIndex>0)selectLine(activeLineIndex-1);});
+readingNext.addEventListener('click',()=>{if(activeObject&&activeLineIndex<getActiveLines().length-1)selectLine(activeLineIndex+1);});
+// renderObjects() 延後至第二段腳本載入後執行，確保器物介紹資料已建立。
+
+
+      // HK1 原始首屏進場控制器：在第二段大型圖庫腳本執行前先完成隱藏狀態與觀察器初始化。
+      // 一般內容區塊進場：整合至首頁主要功能初始化流程。
+            // 保留雙影格延遲、離開視窗後重播，以及 IntersectionObserver 備援。
+            // 錯誤隔離：動畫初始化若失敗，改為直接顯示內容，不讓區塊停留在 opacity:0。
+            try {
+              const revealTargets = document.querySelectorAll(
+                '.jw-wrap > .jw-tag, .jw-wrap > .jw-h1, .jw-wrap > .jw-lead, .jw-wrap > section, .jw-wrap > .cta-area, .jw-wrap > .sources'
+              );
+      
+              const revealShowAll = () => {
+                revealTargets.forEach(element => element.classList.add('is-revealed'));
+              };
+      
+              const revealReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+              if (revealTargets.length > 0 && !revealReduceMotion) {
+                revealTargets.forEach(element => element.classList.add('jw-reveal'));
+      
+                const startRevealObserver = () => {
+                  try {
+                    if ('IntersectionObserver' in window) {
+                      const revealObserver = new IntersectionObserver(entries => {
+                        try {
+                          entries.forEach(entry => {
+                            entry.target.classList.toggle('is-revealed', entry.isIntersecting);
+                          });
+                        } catch (error) {
+                          revealShowAll();
+                        }
+                      }, { threshold: 0.08 });
+      
+                      revealTargets.forEach(element => revealObserver.observe(element));
+                    } else {
+                      revealShowAll();
+                    }
+                  } catch (error) {
+                    revealShowAll();
+                  }
+                };
+      
+                requestAnimationFrame(() => {
+                  try {
+                    requestAnimationFrame(startRevealObserver);
+                  } catch (error) {
+                    revealShowAll();
+                  }
+                });
+              }
+            } catch (error) {
+              // 任何同步初始化錯誤都採 fail-open：讓內容可見，其他首頁功能不受影響。
+              document.querySelectorAll(
+                '.jw-wrap > .jw-tag, .jw-wrap > .jw-h1, .jw-wrap > .jw-lead, .jw-wrap > section, .jw-wrap > .cta-area, .jw-wrap > .sources'
+              ).forEach(element => element.classList.add('is-revealed'));
+              console.warn('[首頁進場動畫] 初始化失敗，已改為直接顯示內容。', error);
+            }
+</script>
+
+<script id="duoyou-gallery-script">
+// 十件器物的影像清單：所有圖片放在與本 HTML 同層的 images 資料夾。
+// 檔名依照使用者提供的清單逐一設定，副檔名依照使用者確認的實際檔案逐一設定（.png／.jpg）。
+const imageGroupsByObject = {
+  xiaochenyu: {
+    "器物照片": ["小臣艅犀尊.jpg"],
+    "銘文拓片": ["小臣艅犀尊拓片.png"]
+  },
+  xijia: {
+    "器物照片": ["兮甲盤.jpg"],
+    "銘文拓本": ["兮甲盤拓本.jpg", "兮甲盤拓本1.png"]
+  },
+  duoyou: {
+    "器物照片": ["多友鼎_器物1.jpg", "多友鼎_器物2.jpg", "多友鼎_器物3.jpg"],
+    "銘文拓片": ["多友鼎_銘文拓片1.jpg", "多友鼎_銘文拓片2.jpg", "多友鼎_銘文拓片3.jpg", "多友鼎_銘文拓片4.jpg"],
+    "銘文臨摹本": ["多友鼎_銘文臨摹5.png"]
+  },
+  li: {
+    "器物照片": ["利簋.jpg"],
+    "銘文拓片": ["利簋拓片.jpg"],
+    "銘文圖片": ["利簋銘文.png"]
+  },
+  zongzhou: {
+    "器物照片": ["宗周鐘.jpg", "宗周鐘1.png", "宗周鐘2.png", "宗周鐘3.png"],
+    "銘文拓片": ["宗周鐘拓片1.png", "宗周鐘拓片2.png"]
+  },
+  yu: {
+    "器物照片": ["禹鼎.jpg", "禹鼎內部.jpg"],
+    "銘文拓本": ["禹鼎拓本.jpg"],
+    "銘文圖片": ["禹鼎銘文.jpg"]
+  },
+  yangling: {
+    "器物照片": ["陽陵虎符.jpg"],
+    "銘文拓片": ["陽陵虎符拓片.jpg"]
+  },
+  xinqi: {
+    "器物照片": ["新郪虎符.jpg"]
+  },
+  qin: {
+    "器物照片": ["禽簋.png"],
+    "銘文圖片": ["禽簋銘文1.jpg", "禽簋銘文2.png"]
+  },
+  guoji: {
+    "器物照片": ["虢季子白盤.jpg"],
+    "銘文圖片": ["虢季子白盤銘文.png"],
+    "銘文臨摹本": ["虢季子白盤臨摹.jpg"]
+  }
+};
+let galleryCategory = "器物照片";
+let galleryIndex = 0;
+let galleryImages = [];
+let activeImageGroups = {};
+let galleryLoadToken = 0;
+const galleryImage = document.getElementById('inscriptionImage');
+const galleryPlaceholder = document.getElementById('imagePlaceholder');
+const galleryHotspots = document.getElementById('hotspots');
+const galleryThumbs = document.getElementById('galleryThumbs');
+const galleryCount = document.getElementById('galleryCount');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+const galleryCategories = document.getElementById('duoyouCategories');
+const artifactDetails = {
+  duoyou: {era:"西周晚期｜通常繫於周厲王時期",form:"立耳圜底，腹部較深，三蹄足；器腹上部飾兩道弦紋，整體裝飾簡潔。",intro:"多友鼎於1980年出土於陝西長安斗門鎮下泉村。鼎內壁鑄有二百七十餘字銘文，通常繫於周厲王時期，記錄周人抵禦玁狁入侵的戰事，以及多友受命出征、報捷與受賞的經過。",history:"銘文詳述多次交戰、追擊、俘獲與戰車繳獲等情況，是研究西周晚期北方邊患、周王室軍事動員，以及周王、武公與將領之間命令和賞賜關係的重要材料。各研究對戰果數字的釋讀略有差異，頁面不另行統一改寫。",collection:"陝西歷史博物館"},
+  yu: {era:"西周晚期",form:"大型立耳垂腹圓鼎，折沿雙立耳、三蹄足；口沿下飾窃曲紋，腹部飾波帶紋，足根有獸面紋。",intro:"禹鼎傳稱出土於陝西扶風任家村窖藏，出土年份資料有1940年與1942年等不同記載，待進一步核對。鼎腹內壁銘文記錄禹追述家世與承襲職事，以及噩（亦有作鄂）侯馭方與南淮夷、東夷相關戰事、周軍受挫及禹率軍反擊的經過。",history:"銘文保存了西周晚期周王室面對外部軍事壓力、調動西六師與殷八師，以及地方貴族率軍作戰的史料。它也呈現軍事失利、重新部署、戰功與作器紀念之間的關係。",collection:"中國國家博物館"},
+  guoji: {era:"西周晚期至兩周之際｜年代有爭議",form:"大型青銅水器，呈長方形、四角圓弧，四足；四壁各有一對獸首銜環耳，口沿下飾窃曲紋，腹部飾波曲紋。",intro:"虢季子白盤是著名大型青銅水器，清道光年間傳出土於陝西寶雞一帶。盤內銘文通行字數常見111字，記錄虢季子白與玁狁作戰、獻捷及接受周王賞賜；年代有周宣王十二年、周攜王十二年及春秋前期古代擬作等說，拓本實際列數仍待核。",history:"若採周宣王時期說，銘文可作為對玁狁作戰、軍功報告、獻馘禮儀與王室賞賜的重要材料；但器物年代本身仍有異說，不宜將宣王說視為定論。其文字多以四字句構成，韻律鮮明，也具有金文書法與早期韻文研究價值。",collection:"中國國家博物館"},
+  qin: {era:"西周早期｜一般繫於周成王時期",form:"青銅簋，侈口、獸首雙耳垂珥、鼓腹、圜底與較高圈足；器身及圈足有帶狀獸面紋。",intro:"禽簋器內有短篇銘文，記載王伐奄侯、周公與禽參與相關祝禱或祭告，以及王賞賜金屬，禽因而作器。部分研究將器主禽與周公之子、初代魯侯伯禽聯繫；器銘文字的個別釋讀及歷史事件的具體理解仍有學術討論。",history:"禽簋是討論西周初年周公東征、王室軍事行動與早期魯國形成的重要材料。2024年有研究重新討論銘文用字及器主身份，故本頁採「可能與伯禽相關」的審慎表述，不把有爭議的解釋寫成定論。",collection:"現藏地尚待以可靠典藏紀錄確認；早期著錄與近代研究對其流傳情況有不同記載。"},
+  xinqi: {era:"年代有爭議｜傳統秦代說，另有西漢淮南王劉安相關私鑄說",form:"青銅伏虎形兵符；器物歸屬、流傳與銘文圖版仍待核對。",intro:"新郪虎符的年代、器物歸屬及銘文均有待核實。研究資料中常見一段「甲兵之符，右在王，左在新郪」的調兵文字，但目前不能確認該段確實屬於新郪虎符，須與新鄭虎符等材料分辨。",history:"本器適合作為秦漢兵符制度的延伸比較材料，但在銘文歸屬未確認前，不宜將五十人以上合符及烽燧例外等制度內容直接歸於本器。年代亦有秦代說與西漢淮南王劉安相關私鑄說。",collection:"器物收藏與流傳資訊待核。"},
+  yangling: {era:"秦代｜常繫於秦始皇稱帝後（公元前221年至前207年）",form:"青銅臥虎形兵符，可從中分為左右兩半；虎身頸背兩側鑄有相同的錯金篆書銘文。",intro:"陽陵虎符是秦代調兵制度的重要實物。銘文為「甲兵之符，右在皇帝，左在陽陵」，表明兵符左右兩半分別繫於皇帝與陽陵；左半具體由何人保管，仍須結合制度史料判斷。將銘文中的「皇帝」指向秦始皇，是依器物斷代與歷史背景所作的判斷。",history:"虎符制度透過左右合符核驗軍令，將軍隊調動權集中於皇帝，反映秦代中央集權與軍事指揮制度。銘文出現「皇帝」稱號，也為器物斷代提供重要依據。",collection:"中國國家博物館"},
+  li: {era:"西周早期",form:"圓形青銅簋，雙耳、垂腹、方座。",intro:"利簋是西周早期的重要青銅器，器內底部鑄有銘文，記錄周武王征伐商朝，以及戰後右史利接受賞賜的經過。利以所得銅料鑄造此器，以奉祀祖先檀公。",history:"銘文記錄武王伐商的甲子日及相關天象，為研究牧野之戰、商周政權更替與西周初年的歷史提供重要實物史料。",collection:"中國國家博物館"},
+  xiaochenyu: {era:"商代晚期",form:"犀牛造型的青銅鳥獸尊，身體中空可盛酒，器口開於背部，原有器蓋現已不存；整器呈雙角犀牛形。",intro:"小臣艅犀尊又稱小臣艅尊，傳出土於山東壽張梁山一帶。器內底有約27字銘文，記錄商王征伐人方時賞賜小臣艅貝幣，小臣艅因而作器紀念。器物以犀牛為造型，是商代晚期動物形青銅酒器的重要例子。",history:"銘文將商王對外征伐、賞賜臣下與作器紀念連結起來，為研究商代王室軍事活動、人方關係及賞賜制度提供材料；犀牛造型亦呈現商代青銅器將動物形象轉化為禮儀酒器的工藝特色。",collection:"典藏資訊請以中央研究院數位典藏所列該筆紀錄為準"},
+  xijia: {era:"西周晚期｜銘文紀年通常繫於周宣王五年",form:"圓形青銅盤，淺腹、附雙耳。",intro:"兮甲盤是西周晚期的重要青銅器，盤內鑄有銘文，記錄兮甲隨周宣王征伐玁狁、立功受賞，以及奉命處理成周與南淮夷相關政務的經過。",history:"銘文呈現西周晚期的軍事行動、地方治理、貢賦與市場管理制度，是了解周王室政治及其與周邊族群關係的重要史料。",collection:"香港中文大學文物館"},
+  zongzhou: {era:"西周晚期｜傳統上多繫於周厲王，另有異說",form:"合瓦形扁圓體甬鐘。",intro:"宗周鐘又稱㝬鐘，傳統上多繫於周厲王，亦有其他繫年說。鐘身鑄有金文，記錄銘文所述周王親征南方，以及南夷、東夷二十六邦前來朝見的事蹟，並說明鑄鐘祭祀先王、祈求福祉的目的。",history:"銘文呈現西周晚期周王室對南方的軍事經營，以及王權、征伐與宗廟祭祀之間的關係，是研究西周晚期政治與禮樂文化的重要史料。",collection:"國立故宮博物院"}
+};
+const cardImages = {
+  duoyou:"images/多友鼎_器物1.jpg",
+  yu:"images/禹鼎.jpg",
+  guoji:"images/虢季子白盤.jpg",
+  qin:"images/禽簋.png",
+  xinqi:"images/新郪虎符.jpg",
+  yangling:"images/陽陵虎符.jpg",
+  li:"images/利簋.jpg",
+  xiaochenyu:"images/小臣艅犀尊.jpg",
+  xijia:"images/兮甲盤.jpg",
+  zongzhou:"images/宗周鐘.jpg"
+};
+// 器物介紹資料：前三件核心器物沿用首頁 index5-H-K-1 的欄位內容；
+// 其餘七件沿用本頁既有 artifactDetails，不自行猜測圖片檔名。
+const introOverrides = {
+  li:{title:"利簋",era:"西周早期｜武王時期",basic:"年代：西周早期｜武王時期\n器形：圓形青銅簋，雙耳、垂腹、方座",description:"利簋是西周早期的重要青銅器，器內底部鑄有銘文，記錄周武王征伐商朝，以及戰後右史利接受賞賜的經過。利以所得銅料鑄造此器，以奉祀祖先檀公。",significance:"銘文記錄武王伐商的甲子日及相關天象，為研究牧野之戰、商周政權更替與西周初年的歷史提供重要實物史料。",collection:"中國國家博物館",image:"images/利簋.jpg"},
+  xijia:{title:"兮甲盤",era:"西周晚期｜銘文紀年通常繫於周宣王五年",basic:"年代：西周晚期｜銘文紀年通常繫於周宣王五年（約公元前823年）\n器形：圓形青銅盤，淺腹、附雙耳",description:"兮甲盤是西周晚期的重要青銅器，盤內鑄有銘文，記錄兮甲隨周宣王征伐玁狁、立功受賞，以及奉命處理成周與南淮夷相關政務的經過。",significance:"銘文呈現西周晚期的軍事行動、地方治理、貢賦與市場管理制度，是了解周王室政治及其與周邊族群關係的重要史料。",collection:"香港中文大學文物館",image:"images/兮甲盤.jpg"},
+  zongzhou:{title:"宗周鐘（㝬鐘）",era:"西周晚期｜傳統上多繫於周厲王，另有異說",basic:"年代：西周晚期｜傳統上多繫於周厲王，另有異說\n器形：合瓦形扁圓體甬鐘",description:"宗周鐘又稱㝬鐘，傳統上多繫於周厲王，亦有其他繫年說。鐘身鑄有金文，記錄銘文所述周王親征南方，以及南夷、東夷二十六邦前來朝見的事蹟，並說明鑄鐘祭祀先王、祈求福祉的目的。",significance:"銘文呈現西周晚期周王室對南方的軍事經營，以及王權、征伐與宗廟祭祀之間的關係，是研究西周晚期政治與禮樂文化的重要史料。",collection:"國立故宮博物院",image:"images/宗周鐘.jpg"}
+};
+// 首頁 HK1 全螢幕圖片檢視器：保留縮放、拖曳、雙指縮放、倍率選單與自訂倍率邏輯。
+const introImage=document.getElementById('introImage');
+      const imageViewer = document.getElementById("imageViewer");
+      const viewerImage = document.getElementById("viewerImage");
+      const closeImageViewer = document.getElementById("closeImageViewer");
+      const imageError = document.getElementById("imageError");
+      const zoomInput = document.getElementById("imageViewerZoomInput");
+      const zoomPresets = document.getElementById("imageViewerZoomPresets");
+      const zoomError = document.getElementById("imageViewerZoomError");
+      const zoomStatus = document.getElementById("imageViewerZoomStatus");
+      let zoomPresetMenuOpened = false;
+
+      let viewerPreviousFocus = null;
+      let viewerParentDialog = null;
+      let viewerParentDialogState = null;
+      let viewerLoadToken = 0;
+
+      // 圖片縮放與拖曳狀態
+      let imageScale = 1;
+      let imagePositionX = 0;
+      let imagePositionY = 0;
+      let isDraggingImage = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      let dragOriginX = 0;
+      let dragOriginY = 0;
+
+      let activePointers = new Map();
+      let pinchStartDistance = 0;
+      let pinchStartScale = 1;
+
+      // 更新圖片縮放與位置，並限制移動範圍
+      function updateViewerImage() {
+
+        const container = viewerImage.parentElement;
+
+        // 取得圖片與檢視區域的尺寸
+        // 桌面版四周保留 40px 留白
+        const isDesktop = window.innerWidth > 560;
+        const viewerPadding = isDesktop ? 40 : 0;
+
+        const containerWidth = container.clientWidth - viewerPadding * 2;
+        const containerHeight = container.clientHeight - viewerPadding * 2;
+
+        const imageWidth = viewerImage.offsetWidth * imageScale;
+        const imageHeight = viewerImage.offsetHeight * imageScale;
+
+        // 計算圖片可以移動的最大距離
+        const maxX = Math.max(0, (imageWidth - containerWidth) / 2);
+        const maxY = Math.max(0, (imageHeight - containerHeight) / 2);
+
+        // 限制圖片左右移動範圍
+        imagePositionX = Math.max(
+          -maxX,
+          Math.min(maxX, imagePositionX)
+        );
+
+        // 限制圖片上下移動範圍
+        imagePositionY = Math.max(
+          -maxY,
+          Math.min(maxY, imagePositionY)
+        );
+
+        // 更新圖片位置與大小
+        viewerImage.style.transform =
+          `translate(${imagePositionX}px, ${imagePositionY}px) scale(${imageScale})`;
+
+        // 同步單一倍率欄位；使用者編輯期間不覆寫正在輸入的內容。
+        const currentZoom = Math.round(imageScale * 100);
+        if (zoomInput && (zoomInput.readOnly || document.activeElement !== zoomInput)) {
+          zoomInput.value = `${currentZoom}%`;
+        }
+
+      }
+
+      // 視窗尺寸改變時，重新調整圖片
+      function resizeImageViewer() {
+        // 只有圖片檢視器開啟時才執行
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        // 圖片尚未載入完成，或目前處於載入失敗狀態時，不執行
+        if (!viewerImage.complete || !viewerImage.naturalWidth) return;
+        if (viewerImage.style.display === "none") return;
+
+        const container = viewerImage.parentElement;
+
+        // 桌面版四周保留 40px 黑色留白
+        const isDesktop = window.innerWidth > 560;
+        const viewerPadding = isDesktop ? 40 : 0;
+
+        const containerWidth = container.clientWidth - viewerPadding * 2;
+        const containerHeight = container.clientHeight - viewerPadding * 2;
+
+        const originalWidth = viewerImage.naturalWidth;
+        const originalHeight = viewerImage.naturalHeight;
+
+        // 重新計算圖片最適合的顯示比例
+        const fitScale = Math.min(
+          containerWidth / originalWidth,
+          containerHeight / originalHeight
+        );
+
+        viewerImage.style.width = `${originalWidth * fitScale}px`;
+        viewerImage.style.height = `${originalHeight * fitScale}px`;
+
+        // 重新置中，但保留目前的縮放倍率
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        updateViewerImage();
+      }
+
+      // 使用滑鼠滾輪縮放圖片
+      imageViewer.addEventListener("wheel", event => {
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        event.preventDefault();
+
+        const zoomSpeed = 0.001;
+        const newScale = imageScale - event.deltaY * zoomSpeed;
+
+        imageScale = Math.min(8, Math.max(0.5, newScale));
+
+        updateViewerImage();
+      }, { passive: false });
+
+
+      // 計算兩根手指之間的距離
+      function getPointerDistance() {
+        const points = Array.from(activePointers.values());
+
+        if (points.length < 2) return 0;
+
+        const dx = points[0].x - points[1].x;
+        const dy = points[0].y - points[1].y;
+
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+
+      // 開始拖曳或雙指縮放
+      viewerImage.addEventListener("pointerdown", event => {
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        event.preventDefault();
+
+        viewerImage.setPointerCapture(event.pointerId);
+
+        activePointers.set(event.pointerId, {
+          x: event.clientX,
+          y: event.clientY
+        });
+
+        if (activePointers.size === 1) {
+          isDraggingImage = true;
+
+          dragStartX = event.clientX;
+          dragStartY = event.clientY;
+
+          dragOriginX = imagePositionX;
+          dragOriginY = imagePositionY;
+        }
+
+        if (activePointers.size === 2) {
+          isDraggingImage = false;
+
+          pinchStartDistance = getPointerDistance();
+          pinchStartScale = imageScale;
+        }
+      });
+
+
+      // 移動手指或滑鼠
+      viewerImage.addEventListener("pointermove", event => {
+        if (!activePointers.has(event.pointerId)) return;
+
+        activePointers.set(event.pointerId, {
+          x: event.clientX,
+          y: event.clientY
+        });
+
+        // 兩根手指：縮放圖片
+        if (activePointers.size === 2) {
+          const distance = getPointerDistance();
+
+          if (pinchStartDistance > 0) {
+            imageScale = Math.min(
+              8,
+              Math.max(0.5, pinchStartScale * distance / pinchStartDistance)
+            );
+
+            updateViewerImage();
+          }
+        }
+// 一根手指或滑鼠：拖曳圖片
+        else if (activePointers.size === 1 && isDraggingImage) {
+          imagePositionX = dragOriginX + event.clientX - dragStartX;
+          imagePositionY = dragOriginY + event.clientY - dragStartY;
+
+          updateViewerImage();
+        }
+      });
+
+
+      // 結束拖曳或縮放
+      function stopImagePointer(event) {
+        activePointers.delete(event.pointerId);
+
+        if (activePointers.size === 0) {
+          isDraggingImage = false;
+          pinchStartDistance = 0;
+        }
+
+        // 雙指縮放結束後，重新設定單指拖曳起點
+        else if (activePointers.size === 1) {
+          const remainingPointer = Array.from(activePointers.values())[0];
+
+          isDraggingImage = true;
+
+          dragStartX = remainingPointer.x;
+          dragStartY = remainingPointer.y;
+
+          dragOriginX = imagePositionX;
+          dragOriginY = imagePositionY;
+        }
+      }
+
+      viewerImage.addEventListener("pointerup", stopImagePointer);
+      viewerImage.addEventListener("pointercancel", stopImagePointer);
+      viewerImage.addEventListener("lostpointercapture", stopImagePointer);
+
+      // 開啟全螢幕圖片：器物介紹與銘文圖庫共用同一套檢視器。
+      function openImageViewer(sourceImage = introImage) {
+        if (!sourceImage || sourceImage.hidden) return;
+        const sourceUrl = sourceImage.currentSrc || sourceImage.src;
+        if (!sourceUrl) return;
+
+        // 記錄來源圖片，關閉時將焦點送回正確入口。
+        viewerPreviousFocus = sourceImage;
+        viewerParentDialog = sourceImage.closest('[role="dialog"]');
+        viewerParentDialogState = null;
+
+        // 全螢幕檢視器是內層彈窗；暫時隔離其所屬的外層彈窗。
+        if (viewerParentDialog) {
+          viewerParentDialogState = {
+            ariaModal: viewerParentDialog.getAttribute("aria-modal"),
+            ariaHidden: viewerParentDialog.getAttribute("aria-hidden"),
+            inert: viewerParentDialog.inert
+          };
+          viewerParentDialog.setAttribute("aria-modal", "false");
+          viewerParentDialog.setAttribute("aria-hidden", "true");
+          viewerParentDialog.inert = true;
+        }
+
+        const thisViewerLoad = ++viewerLoadToken;
+
+        imageScale = 1;
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        isDraggingImage = false;
+        activePointers.clear();
+        pinchStartDistance = 0;
+        pinchStartScale = 1;
+
+        viewerImage.style.transform = "none";
+        viewerImage.style.width = "auto";
+        viewerImage.style.height = "auto";
+        viewerImage.style.display = "block";
+        viewerImage.alt = sourceImage.alt || "圖片";
+        imageViewer.setAttribute("aria-label", `${viewerImage.alt}｜全螢幕圖片檢視`);
+
+        imageError.classList.remove("is-visible");
+
+        // 新圖片開啟時清除上一輪倍率提示與計時器，避免舊提示延遲出現。
+        hideZoomStatus();
+        imageViewer.classList.add("is-visible");
+        imageViewer.setAttribute("aria-hidden", "false");
+
+        // 將焦點移入全螢幕檢視器，外層視窗已暫時 inert。
+        closeImageViewer.focus();
+
+        // 等圖片載入完成，再計算最佳顯示尺寸。
+        viewerImage.onload = () => {
+          if (thisViewerLoad !== viewerLoadToken || !imageViewer.classList.contains("is-visible")) return;
+          const container = viewerImage.parentElement;
+
+          // 桌面版四周保留 40px 黑色留白。
+          const isDesktop = window.innerWidth > 560;
+          const viewerPadding = isDesktop ? 40 : 0;
+
+          const containerWidth = container.clientWidth - viewerPadding * 2;
+          const containerHeight = container.clientHeight - viewerPadding * 2;
+
+          const originalWidth = viewerImage.naturalWidth;
+          const originalHeight = viewerImage.naturalHeight;
+
+          // 計算圖片放大至可用空間的最大比例。
+          const fitScale = Math.min(
+            containerWidth / originalWidth,
+            containerHeight / originalHeight
+          );
+
+          viewerImage.style.width = `${originalWidth * fitScale}px`;
+          viewerImage.style.height = `${originalHeight * fitScale}px`;
+
+          // 每次開啟都回到置中、最大適合尺寸。
+          imageScale = 1;
+          imagePositionX = 0;
+          imagePositionY = 0;
+          updateViewerImage();
+        };
+
+        // 圖片載入失敗時顯示提示；舊載入工作不得影響新畫面。
+        viewerImage.onerror = () => {
+          if (thisViewerLoad !== viewerLoadToken || !imageViewer.classList.contains("is-visible")) return;
+          viewerImage.style.display = "none";
+          viewerImage.style.width = "auto";
+          viewerImage.style.height = "auto";
+          viewerImage.style.transform = "none";
+          imageError.classList.add("is-visible");
+        };
+
+        viewerImage.src = sourceUrl;
+      }
+
+
+      // 重設圖片檢視
+      function resetImageViewer() {
+        // 圖片尚未載入完成時不執行
+        if (!viewerImage.complete || !viewerImage.naturalWidth) return;
+
+        // 恢復初始適應畫面的倍率，並同步倍率欄位與選單狀態。
+        imageScale = 1;
+        zoomInput.value = "100%";
+        zoomInput.readOnly = true;
+        closeZoomPresetMenu();
+
+        // 恢復圖片中央位置
+        imagePositionX = 0;
+        imagePositionY = 0;
+
+        // 清除目前拖曳與雙指縮放狀態
+        isDraggingImage = false;
+        activePointers.clear();
+        pinchStartDistance = 0;
+        pinchStartScale = 1;
+
+        // 更新圖片，並向輔助科技回報重設結果。
+        updateViewerImage();
+        clearZoomError();
+        announceZoomStatus();
+      }
+
+
+      // 關閉全螢幕圖片：統一恢復外層彈窗、載入狀態與來源焦點。
+      function closeImageViewerWindow() {
+        if (!imageViewer.classList.contains("is-visible")) return;
+
+        imageViewer.classList.remove("is-visible");
+        imageViewer.setAttribute("aria-hidden", "true");
+
+        // 使尚未完成的圖片載入回呼失效，避免舊圖片覆蓋下一次開啟狀態。
+        viewerLoadToken++;
+        viewerImage.onload = null;
+        viewerImage.onerror = null;
+
+        // 恢復開啟前外層視窗的 ARIA 與 inert 狀態。
+        if (viewerParentDialog && viewerParentDialogState) {
+          if (viewerParentDialogState.ariaModal === null) viewerParentDialog.removeAttribute("aria-modal");
+          else viewerParentDialog.setAttribute("aria-modal", viewerParentDialogState.ariaModal);
+
+          if (viewerParentDialogState.ariaHidden === null) viewerParentDialog.removeAttribute("aria-hidden");
+          else viewerParentDialog.setAttribute("aria-hidden", viewerParentDialogState.ariaHidden);
+
+          viewerParentDialog.inert = viewerParentDialogState.inert;
+        }
+
+        const returnFocusTarget = viewerPreviousFocus;
+        viewerPreviousFocus = null;
+        viewerParentDialog = null;
+        viewerParentDialogState = null;
+
+        imageScale = 1;
+        imagePositionX = 0;
+        imagePositionY = 0;
+        isDraggingImage = false;
+        activePointers.clear();
+        pinchStartDistance = 0;
+        pinchStartScale = 1;
+
+        viewerImage.style.transform = "none";
+        viewerImage.style.display = "block";
+        viewerImage.style.width = "auto";
+        viewerImage.style.height = "auto";
+        viewerImage.removeAttribute("src");
+        imageError.classList.remove("is-visible");
+        zoomInput.value = "100%";
+        zoomInput.readOnly = true;
+        clearZoomError();
+        hideZoomStatus();
+        closeZoomPresetMenu();
+
+        // 焦點回到實際開啟檢視器的圖片，不再固定回到 introImage。
+        if (returnFocusTarget && returnFocusTarget.isConnected && !returnFocusTarget.hidden) {
+          // 等外層彈窗完成 inert/ARIA 還原，再把焦點交還原始圖片。
+          requestAnimationFrame(() => {
+            if (!returnFocusTarget.isConnected || returnFocusTarget.hidden) return;
+            try {
+              returnFocusTarget.focus({ preventScroll: true });
+            } catch (_) {
+              returnFocusTarget.focus();
+            }
+          });
+        }
+      }
+
+
+      // 點擊重設按鈕時恢復初始檢視
+      document.getElementById("resetImageViewer")
+        .addEventListener("click", resetImageViewer);
+
+      // 單一倍率欄位：第一次點擊顯示預設倍率；選單開啟時再次點擊可輸入自訂值。
+      function closeZoomPresetMenu() {
+        zoomPresets.classList.remove("is-visible");
+        zoomPresetMenuOpened = false;
+        zoomInput.setAttribute("aria-expanded", "false");
+      }
+
+      function showZoomPresetMenu() {
+        zoomPresets.classList.add("is-visible");
+        zoomPresetMenuOpened = true;
+        zoomInput.setAttribute("aria-expanded", "true");
+      }
+
+      // 將輸入錯誤與縮放狀態分開回報，避免使用阻斷式 alert。
+      function clearZoomError() {
+        zoomError.textContent = "";
+        zoomError.hidden = true;
+        zoomInput.setAttribute("aria-invalid", "false");
+      }
+
+      let zoomStatusTimer = null;
+      let zoomStatusFadeTimer = null;
+
+      function hideZoomStatus() {
+        if (zoomStatusTimer !== null) {
+          clearTimeout(zoomStatusTimer);
+          zoomStatusTimer = null;
+        }
+        if (zoomStatusFadeTimer !== null) {
+          clearTimeout(zoomStatusFadeTimer);
+          zoomStatusFadeTimer = null;
+        }
+        zoomStatus.classList.remove("is-fading");
+        zoomStatus.hidden = true;
+        zoomStatus.textContent = "";
+      }
+
+      function showZoomError() {
+        hideZoomStatus();
+        zoomError.textContent = "請輸入 50 到 800 之間的整數倍率，例如 300 或 300%。";
+        zoomError.hidden = false;
+        zoomInput.setAttribute("aria-invalid", "true");
+      }
+
+      function announceZoomStatus() {
+        if (zoomStatusTimer !== null) clearTimeout(zoomStatusTimer);
+        if (zoomStatusFadeTimer !== null) {
+          clearTimeout(zoomStatusFadeTimer);
+          zoomStatusFadeTimer = null;
+        }
+        zoomStatus.classList.remove("is-fading");
+        const message = `目前圖片縮放倍率為 ${Math.round(imageScale * 100)}%。`;
+        // 先清空再更新，讓連續兩次相同倍率的操作也能觸發 live region。
+        zoomStatus.textContent = "";
+        zoomStatus.hidden = false;
+        requestAnimationFrame(() => {
+          if (!zoomStatus.hidden) zoomStatus.textContent = message;
+        });
+        zoomStatusTimer = setTimeout(() => {
+          zoomStatus.classList.add("is-fading");
+          zoomStatusTimer = null;
+          // 等待淡出動畫完成後才隱藏，保留原本約 2.8 秒的提示時間。
+          zoomStatusFadeTimer = setTimeout(() => {
+            zoomStatus.hidden = true;
+            zoomStatus.classList.remove("is-fading");
+            zoomStatusFadeTimer = null;
+          }, 300);
+        }, 2800);
+      }
+
+      function applyZoomValue(value) {
+        if (!Number.isInteger(value) || value < 50 || value > 800) return false;
+        if (!viewerImage.complete || !viewerImage.naturalWidth) return false;
+        imageScale = value / 100;
+        imagePositionX = 0;
+        imagePositionY = 0;
+        zoomInput.value = `${value}%`;
+        zoomInput.readOnly = true;
+        closeZoomPresetMenu();
+        updateViewerImage();
+        clearZoomError();
+        announceZoomStatus();
+        // 此函式只負責套用倍率；焦點由各操作情境自行決定，避免 Tab 失焦時被搶回。
+        return true;
+      }
+
+      function beginZoomEditing() {
+        closeZoomPresetMenu();
+        clearZoomError();
+        zoomInput.readOnly = false;
+        zoomInput.value = `${Math.round(imageScale * 100)}`;
+        zoomInput.focus();
+        zoomInput.select();
+      }
+
+      function finishZoomEditing() {
+        if (zoomInput.readOnly) return;
+        const rawValue = zoomInput.value.trim().replace(/％/g, "%").replace(/%$/, "").trim();
+        const value = Number(rawValue);
+
+        if (rawValue && Number.isInteger(value) && value >= 50 && value <= 800) {
+          applyZoomValue(value);
+        } else {
+          // 保留無效內容與編輯狀態，讓使用者回到欄位後可以直接修正；不搶回焦點。
+          showZoomError();
+        }
+      }
+
+      function applyZoomFieldValue() {
+        const rawValue = zoomInput.value.trim().replace(/％/g, "%").replace(/%$/, "").trim();
+        const value = Number(rawValue);
+        if (!rawValue || !Number.isInteger(value) || value < 50 || value > 800) {
+          showZoomError();
+          zoomInput.focus();
+          zoomInput.select();
+          return false;
+        }
+        return applyZoomValue(value);
+      }
+
+      zoomInput.addEventListener("input", () => {
+        const rawValue = zoomInput.value.trim().replace(/％/g, "%").replace(/%$/, "").trim();
+        const value = Number(rawValue);
+        if (rawValue && Number.isInteger(value) && value >= 50 && value <= 800) {
+          clearZoomError();
+        }
+      });
+
+      zoomInput.addEventListener("click", () => {
+        if (zoomInput.readOnly) {
+          if (!zoomPresetMenuOpened) {
+            showZoomPresetMenu();
+          } else {
+            beginZoomEditing();
+          }
+        }
+      });
+
+      zoomPresets.addEventListener("click", event => {
+        const customOption = event.target.closest('button[data-action="custom-zoom"]');
+        if (customOption) {
+          beginZoomEditing();
+          return;
+        }
+
+        const option = event.target.closest("button[data-zoom]");
+        if (!option) return;
+        if (applyZoomValue(Number(option.dataset.zoom))) zoomInput.focus();
+      });
+zoomInput.addEventListener("keydown", event => {
+        if (zoomInput.readOnly && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (zoomPresetMenuOpened) {
+            closeZoomPresetMenu();
+          } else {
+            showZoomPresetMenu();
+          }
+        } else if (event.key === "Enter" && !zoomInput.readOnly) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (applyZoomFieldValue()) zoomInput.focus();
+        } else if (event.key === "Escape") {
+          if (zoomPresetMenuOpened) {
+            // 第一層：先關閉倍率選單，焦點回到倍率欄位；不關閉整個檢視器。
+            event.preventDefault();
+            event.stopPropagation();
+            closeZoomPresetMenu();
+            zoomInput.focus();
+            return;
+          }
+
+          if (!zoomInput.readOnly) {
+            // 第二層：正在輸入自訂倍率時，先取消編輯並還原目前倍率。
+            event.preventDefault();
+            event.stopPropagation();
+            zoomInput.value = `${Math.round(imageScale * 100)}%`;
+            zoomInput.readOnly = true;
+            zoomInput.focus();
+            return;
+          }
+
+          // 倍率欄位處於唯讀且選單已關閉：讓 ESC 冒泡至 document，
+          // 由全域 ESC 處理器關閉全螢幕檢視器。
+        }
+      });
+
+      // 預設倍率選項：方向鍵可移動，Home／End 可跳至首尾；Tab 順序維持原生行為。
+      zoomPresets.addEventListener("keydown", event => {
+        const options = Array.from(zoomPresets.querySelectorAll('button[data-zoom], button[data-action="custom-zoom"]'))
+          .filter(option => option.getClientRects().length > 0);
+        const currentOption = event.target.closest?.('button[data-zoom], button[data-action="custom-zoom"]');
+        const currentIndex = options.indexOf(currentOption);
+        if (currentIndex < 0) return;
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          closeZoomPresetMenu();
+          zoomInput.focus();
+          return;
+        }
+
+        let nextIndex = null;
+        if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % options.length;
+        else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + options.length) % options.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = options.length - 1;
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          options[nextIndex].focus();
+        }
+      });
+
+      zoomInput.addEventListener("blur", finishZoomEditing);
+
+      // 點擊倍率欄位以外的地方，結束編輯並關閉預設選單。
+      document.addEventListener("click", event => {
+        const clickedInput = event.target === zoomInput;
+        const clickedPreset = zoomPresets.contains(event.target);
+        if (clickedInput || clickedPreset) return;
+        finishZoomEditing();
+        closeZoomPresetMenu();
+      });
+
+
+
+
+
+      // 器物介紹圖片與銘文圖庫圖片共用同一個全螢幕檢視器。
+      introImage.addEventListener("click", () => openImageViewer(introImage));
+      introImage.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openImageViewer(introImage);
+        }
+      });
+
+      // 圖庫切換圖片時會更新 galleryImage.src；開啟時讀取當下這張圖片。
+      galleryImage.addEventListener("click", () => openImageViewer(galleryImage));
+      galleryImage.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openImageViewer(galleryImage);
+        }
+      });
+
+      // 滑鼠按下 × 時阻止瀏覽器先把焦點移到即將隱藏的按鈕。
+      // 這樣關閉後，焦點可以留在原器物圖片，不會因按鈕隱藏而遺失。
+      closeImageViewer.addEventListener("pointerdown", event => {
+        // 只阻止滑鼠先搶走焦點；觸控／觸控筆不可 preventDefault，避免取消後續 click。
+        if (event.pointerType === "mouse") event.preventDefault();
+      });
+
+      // 右上角 × 統一交由關閉函式恢復來源焦點。
+      closeImageViewer.addEventListener("click", event => {
+        event.preventDefault();
+        closeImageViewerWindow();
+      });
+
+      // 點擊空白遮罩時，先阻止瀏覽器把滑鼠焦點留在遮罩上。
+      // 只處理真正的空白區，不影響圖片、工具列與控制項。
+      const imageViewerContent = viewerImage.parentElement;
+      imageViewer.addEventListener("pointerdown", event => {
+        // 空白處只在滑鼠操作時阻止焦點落到遮罩；觸控操作必須保留 click 關閉事件。
+        if (event.pointerType === "mouse" && event.target === imageViewerContent) {
+          event.preventDefault();
+        }
+      });
+
+      // 點擊圖片外的空白遮罩處關閉；焦點由統一關閉函式恢復。
+      imageViewer.addEventListener("click", event => {
+        if (event.target === imageViewerContent) {
+          event.preventDefault();
+          closeImageViewerWindow();
+        }
+      });
+
+      // 視窗尺寸改變時，重新調整圖片
+      window.addEventListener("resize", resizeImageViewer);
+
+
+// 全螢幕檢視器使用冒泡階段處理 ESC：讓倍率欄位先關閉選單或取消編輯。
+document.addEventListener("keydown", event => {
+  if (!imageViewer.classList.contains("is-visible")) return;
+
+  if (event.key === "Escape") {
+    // 若焦點在倍率欄位／選單，目標元素的 keydown 會先處理較內層狀態並阻止冒泡。
+    // 能抵達這裡，代表 ESC 應關閉整個圖片檢視器。
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closeImageViewerWindow();
+    return;
+  }
+
+  if (event.key !== "Tab") return;
+
+  // 每次按 Tab 都即時重新取得可見、可操作的控制項；
+  // 倍率選單展開／收合時，焦點清單也會同步更新。
+  const items = Array.from(imageViewer.querySelectorAll(
+    'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'
+  )).filter(el => {
+    if (!el.isConnected || !el.getClientRects().length) return false;
+    if (el.closest('[hidden],[inert],[aria-hidden="true"]')) return false;
+    const style = window.getComputedStyle(el);
+    return style.visibility !== 'hidden' && style.display !== 'none';
+  });
+
+  if (!items.length) {
+    event.preventDefault();
+    imageViewer.focus();
+    return;
+  }
+
+  const currentIndex = items.indexOf(document.activeElement);
+  let nextIndex;
+
+  // 明確接管 Tab 順序，避免不同瀏覽器在彈出式倍率選單、唯讀欄位
+  // 或動態顯示的控制項之間出現焦點跳躍。
+  if (currentIndex < 0) {
+    nextIndex = event.shiftKey ? items.length - 1 : 0;
+  } else if (event.shiftKey) {
+    nextIndex = (currentIndex - 1 + items.length) % items.length;
+  } else {
+    nextIndex = (currentIndex + 1) % items.length;
+  }
+
+  event.preventDefault();
+  items[nextIndex].focus({ preventScroll: true });
+});
+
+const introBackdrop=document.getElementById('introBackdrop');
+const introDialog=document.getElementById('introDialog');
+const introCloseButton=document.getElementById('closeIntro');
+let introPreviousFocus=null;
+let introPreviousBodyOverflow='';
+function openIntroModal(item){
+  const d=artifactDetails[item.id]||{};
+  const custom=introOverrides[item.id]||{};
+  introPreviousFocus=document.activeElement;
+  introPreviousBodyOverflow=document.body.style.overflow;
+  document.getElementById('introTitle').textContent=custom.title||item.name;
+  document.getElementById('introEra').textContent=custom.era||d.era||'年代資料待核';
+  document.getElementById('introBasic').textContent=custom.basic||`年代：${d.era||'【待查證】'}\n器形：${d.form||'【待查證】'}`;
+  document.getElementById('introDescription').textContent=custom.description||d.intro||'器物介紹資料待補。';
+  document.getElementById('introSignificance').textContent=custom.significance||d.history||'歷史意義資料待補。';
+  document.getElementById('introCollection').textContent=custom.collection||d.collection||'收藏資訊待查證。';
+  const image=document.getElementById('introImage');
+  const placeholder=document.getElementById('introImagePlaceholder');
+  const imagePath=custom.image||cardImages[item.id]||'';
+  image.hidden=true;image.classList.remove('is-visible');image.removeAttribute('src');placeholder.hidden=false;
+  placeholder.textContent=imagePath?'器物照片載入中…':'此器物尚未設定照片';
+  if(imagePath){
+    image.alt=(custom.title||item.name)+'器物照片';
+    image.onload=()=>{image.hidden=false;image.classList.add('is-visible');placeholder.hidden=true;};
+    image.onerror=()=>{image.hidden=true;image.classList.remove('is-visible');placeholder.hidden=false;placeholder.textContent='器物照片載入失敗，請確認 images 資料夾內的檔名。';};
+    image.src=imagePath;
+  }
+  introBackdrop.classList.add('is-open');introBackdrop.setAttribute('aria-hidden','false');
+  const readingLink=document.getElementById('introReadingLink');if(readingLink)readingLink.href='analysis.html#collection-title';
+  document.body.style.overflow='hidden';
+  const body=introDialog.querySelector('.modal-body');if(body)body.scrollTop=0;
+  introCloseButton.focus();
+}
+function closeIntroModal(){
+  if(!introBackdrop.classList.contains('is-open'))return;
+  introBackdrop.classList.remove('is-open');introBackdrop.setAttribute('aria-hidden','true');
+  document.body.style.overflow=introPreviousBodyOverflow;
+  if(introPreviousFocus&&typeof introPreviousFocus.focus==='function')introPreviousFocus.focus();
+}
+introCloseButton.addEventListener('click',closeIntroModal);
+introBackdrop.addEventListener('click',event=>{if(event.target===introBackdrop)closeIntroModal();});
+document.addEventListener('keydown',event=>{
+  if(!introBackdrop.classList.contains('is-open'))return;
+  if(event.key==='Escape'){event.preventDefault();closeIntroModal();return;}
+  if(event.key!=='Tab')return;
+  const focusable=[...introDialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.getClientRects().length>0&&!el.closest('[hidden]'));
+  if(!focusable.length){event.preventDefault();introDialog.focus();return;}
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&(document.activeElement===first||!introDialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&(document.activeElement===last||!introDialog.contains(document.activeElement))){event.preventDefault();first.focus();}
+});
+
+function renderGalleryCategories(){
+  if(galleryCategories)galleryCategories.replaceChildren();
+}
+function renderGalleryImage(){
+  galleryImages=activeImageGroups[galleryCategory]||[];
+  const filename=galleryImages[galleryIndex];
+  galleryHotspots.replaceChildren();galleryThumbs.replaceChildren();
+  const thisGalleryLoad = ++galleryLoadToken;
+  galleryImage.hidden=true;galleryImage.removeAttribute('src');
+  galleryPlaceholder.hidden=false;
+  galleryPlaceholder.querySelector('strong').textContent=filename?'圖片載入中…':'此分類尚無圖片';
+  galleryPlaceholder.querySelector('span').textContent=filename?'請確認 images/ 資料夾內有相同檔名。':'可以稍後再補上此類圖片。';
+  if(filename){
+    galleryImage.alt=(activeObject?activeObject.name:'器物')+'｜'+galleryCategory+'｜'+filename;
+    galleryImage.onload=()=>{
+      if(thisGalleryLoad!==galleryLoadToken)return;
+      galleryImage.hidden=false;
+      galleryPlaceholder.hidden=true;
+    };
+    galleryImage.onerror=()=>{
+      if(thisGalleryLoad!==galleryLoadToken)return;
+      galleryImage.hidden=true;
+      galleryPlaceholder.hidden=false;
+      galleryPlaceholder.querySelector('strong').textContent='找不到圖片檔案';
+      galleryPlaceholder.querySelector('span').textContent='請確認檔名與副檔名：images/'+filename;
+    };
+    galleryImage.src='images/'+filename;
+  }
+  // 本版先不在拓片上疊加紅色行次標記；行次由右側段落按鈕控制。
+  galleryImages.slice(0,4).forEach((name,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='duoyou-thumb'+(i===galleryIndex?' active':'');b.setAttribute('aria-label','切換至'+name);
+    const thumb=document.createElement('img');thumb.alt='';thumb.src='images/'+name;thumb.onerror=()=>{thumb.remove();const empty=document.createElement('span');empty.className='thumb-empty';empty.textContent='圖';b.prepend(empty);};
+    const caption=document.createElement('span');caption.textContent=name.replace(/\.(webp|jpg|jpeg|png)$/i,'');
+    b.append(thumb,caption);b.addEventListener('click',()=>{galleryIndex=i;renderGalleryImage();});galleryThumbs.appendChild(b);
+  });
+  galleryCount.textContent=galleryImages.length?(galleryIndex+1)+' / '+galleryImages.length:'0 / 0';
+  galleryPrev.disabled=galleryIndex<=0;galleryNext.disabled=galleryIndex>=galleryImages.length-1;
+}
+galleryPrev.addEventListener('click',()=>{if(galleryIndex>0){galleryIndex--;renderGalleryImage();}});
+galleryNext.addEventListener('click',()=>{if(galleryIndex<galleryImages.length-1){galleryIndex++;renderGalleryImage();}});
+document.getElementById('galleryZoom').addEventListener('click',()=>{if(!galleryImage.hidden)galleryImage.click();});
+// 開啟器物解析：使用獨立彈窗，不再把頁面捲動到下方。
+function openObject(item){
+  activeObject=item;
+  activeYuVersion='2833';
+  if(yuVersionSwitch){
+    yuVersionSwitch.hidden=item.id!=='yu';
+    document.querySelectorAll('[data-yu-version]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.yuVersion==='2833'?'true':'false'));
+  }
+  previousFocus=document.activeElement;
+  previousBodyOverflow=document.body.style.overflow;
+  activeTitle.textContent=item.name;
+  lineList.replaceChildren();galleryHotspots.replaceChildren();
+  activeLineIndex=-1;
+  const initialLines=item.id==='yu'?item.versions[activeYuVersion].lines:item.lines;
+  readingProgressCount.textContent='0 / '+initialLines.length;
+  readingProgressTrack.replaceChildren();
+  initialLines.forEach(()=>{const segment=document.createElement('span');segment.className='reading-progress-segment';readingProgressTrack.appendChild(segment);});
+  if(item.id==='yu'&&yuVersionNote)yuVersionNote.textContent=item.versions[activeYuVersion].note;
+  readingPrev.disabled=true;readingNext.disabled=true;
+  const sourceGroups=imageGroupsByObject[item.id]||{};
+  const allImages=[];
+  Object.entries(sourceGroups).forEach(([category,names])=>names.forEach(name=>allImages.push({name,category})));
+  activeImageGroups={"全部影像":allImages.map(x=>x.name)};
+  galleryCategory="全部影像";galleryIndex=0;
+  renderGalleryCategories();renderGalleryImage();
+  const details=artifactDetails[item.id]||{};
+  const quickInfo=document.getElementById('artifactQuickInfo');
+  if(quickInfo){
+    const sections=[['年代',details.era],['形制',details.form],['器物簡介',details.intro],['歷史意義',details.history],['收藏單位',details.collection]];
+    quickInfo.replaceChildren();
+    sections.forEach(([label,value])=>{if(!value)return;const h=document.createElement('h4');h.textContent=label;const p=document.createElement('p');p.textContent=value;quickInfo.append(h,p);});
+  }
+  const quickDetails=document.querySelector('.artifact-quickinfo');if(quickDetails)quickDetails.open=false;
+  initialLines.forEach((line,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='line-button';b.textContent='段落 '+(i+1);
+    b.addEventListener('click',()=>selectLine(i));lineList.appendChild(b);
+  });
+  readingBox.innerHTML='<h4>準備開始閱讀</h4><p class="reading-muted">選取段落後，這裡會顯示銘文釋文、白話翻譯與本段閱讀重點。</p>';
+  backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  const scrollArea=dialog.querySelector('.duoyou-layout');
+  const media=dialog.querySelector('.duoyou-media');
+  const info=dialog.querySelector('.duoyou-info');
+  if(scrollArea)scrollArea.scrollTop=0;
+  if(media)media.scrollTop=0;
+  if(info)info.scrollTop=0;
+  closePanelButton.focus();
+  if(initialLines.length)selectLine(0);
+}
+
+function closeObjectModal(){
+  if(!backdrop.classList.contains('is-open'))return;
+  backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');
+  document.body.style.overflow=previousBodyOverflow;
+  activeObject=null;
+  if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();
+}
+closePanelButton.addEventListener('click',closeObjectModal);
+backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeObjectModal();});
+document.addEventListener('keydown',event=>{
+  if(!backdrop.classList.contains('is-open'))return;
+  if(event.key==='Escape'){event.preventDefault();closeObjectModal();return;}
+  if(event.key!=='Tab')return;
+  const focusable=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.getClientRects().length>0&&!el.closest('[hidden]'));
+  if(!focusable.length){event.preventDefault();dialog.focus();return;}
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}
+});
+
+// 建立十件器物卡片；此時器物介紹資料與圖庫設定均已完成初始化。
+renderObjects();
+
+// 若網址指定器物，進入頁面後自動開啟對應解析。
+const requestedObject = new URLSearchParams(window.location.search).get("object");
+if (requestedObject) {
+  const targetObject = inscriptionData.find(item => item.id === requestedObject);
+  if (targetObject) openObject(targetObject);
+}
+</script>
+
+
+
+<script id="hk1-back-to-top-controller">
+(() => {
+  const button = document.getElementById('backToTop');
+  if (!button) return;
+  const showAfter = 300;
+  let previousVisibility = null;
+  const updateVisibility = () => {
+    const shouldShow = window.scrollY > showAfter;
+    if (shouldShow === previousVisibility) return;
+    previousVisibility = shouldShow;
+    button.classList.toggle('is-visible', shouldShow);
+  };
+  button.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  updateVisibility();
+})();
+</script>
+
+
+<script id="hk1-format-reading-animation">
+(() => {
+  const panel = document.getElementById('formatReadingPanel');
+  if (!panel) return;
+  const items = Array.from(panel.querySelectorAll('.reading-steps li'));
+  if (!items.length) return;
+
+  const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 560px)') : null;
+  let isMobile = Boolean(mobileQuery && mobileQuery.matches);
+  let panelInView = false;
+  let activeIndex = -1;
+  let timer = null;
+  let observer = null;
+
+  const reduceMotion = () => Boolean(motionQuery && motionQuery.matches);
+  const setActive = index => {
+    items.forEach((item, i) => item.classList.toggle('is-active', i === index));
+    activeIndex = index;
+  };
+  const stopTimer = () => {
+    if (timer !== null) window.clearInterval(timer);
+    timer = null;
+  };
+  const startTimer = delay => {
+    stopTimer();
+    if (reduceMotion() || !items.length) return;
+    timer = window.setInterval(() => {
+      if (reduceMotion()) { stopTimer(); return; }
+      setActive((activeIndex + 1) % items.length);
+    }, delay);
+  };
+
+  // 桌面：滑鼠進入卡片後輪流凸顯；移到單一項目時暫停並聚焦該項。
+  panel.addEventListener('mouseenter', () => {
+    if (isMobile || reduceMotion()) return;
+    setActive(0);
+    startTimer(2000);
+  });
+  panel.addEventListener('mouseleave', () => {
+    if (isMobile) return;
+    stopTimer();
+    items.forEach(item => item.classList.remove('is-active'));
+    activeIndex = -1;
+  });
+  items.forEach((item, index) => {
+    item.addEventListener('mouseenter', () => {
+      if (isMobile || reduceMotion()) return;
+      stopTimer();
+      setActive(index);
+    });
+    item.addEventListener('mouseleave', () => {
+      if (isMobile || reduceMotion()) return;
+      startTimer(2000);
+    });
+  });
+
+  // 手機：卡片至少四分之一進入視窗時才輪播；切到其他 App 時暫停。
+  const canRunMobile = () => isMobile && panelInView && !document.hidden && !reduceMotion();
+  const startMobileTimer = () => {
+    if (!canRunMobile()) { stopTimer(); return; }
+    if (activeIndex < 0) setActive(0);
+    startTimer(3500);
+  };
+  const setupObserver = () => {
+    if (observer) { observer.disconnect(); observer = null; }
+    panelInView = false;
+    if (!isMobile || !('IntersectionObserver' in window)) { stopTimer(); return; }
+    try {
+      observer = new IntersectionObserver(entries => {
+        const entry = entries[0];
+        panelInView = Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= 0.25);
+        if (canRunMobile()) startMobileTimer();
+        else stopTimer();
+      }, { threshold: [0, 0.25] });
+      observer.observe(panel);
+    } catch (error) {
+      stopTimer();
+      console.warn('[常見內容動畫] 手機可視範圍監測未能啟動。', error);
+    }
+  };
+
+  panel.addEventListener('click', event => {
+    if (!isMobile) return;
+    const selected = event.target.closest('.reading-steps li');
+    const index = items.indexOf(selected);
+    if (index < 0) return;
+    setActive(index);
+    startMobileTimer();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!isMobile) return;
+    if (canRunMobile()) startMobileTimer();
+    else stopTimer();
+  });
+  const updateMode = () => {
+    const nextMobile = Boolean(mobileQuery && mobileQuery.matches);
+    if (nextMobile === isMobile) return;
+    isMobile = nextMobile;
+    stopTimer();
+    items.forEach(item => item.classList.remove('is-active'));
+    activeIndex = -1;
+    setupObserver();
+  };
+  if (mobileQuery) {
+    if (typeof mobileQuery.addEventListener === 'function') mobileQuery.addEventListener('change', updateMode);
+    else if (typeof mobileQuery.addListener === 'function') mobileQuery.addListener(updateMode);
+  }
+  if (motionQuery) {
+    const handleMotionChange = () => {
+      if (reduceMotion()) stopTimer();
+      else if (isMobile) startMobileTimer();
+    };
+    if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', handleMotionChange);
+    else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(handleMotionChange);
+  }
+  setupObserver();
+})();
+</script>
+
+
+<script id="campaign-glyph-explorer-script">
+(()=>{
+ const stageData=[
+  {title:'出征與進攻',description:'先辨認銘文中的行動主體、征伐對象與行動目的。',terms:['征','伐']},
+  {title:'交戰與勝負',description:'觀察銘文如何呈現戰鬥結果與追擊過程；「克」尤其需要回到句法，不能一律解作攻克。',terms:['克','追']},
+  {title:'俘獲與戰果',description:'從捕獲記錄、執訊與獻馘等用語，觀察戰果如何被記錄。相關詞義及制度含義仍須依各篇銘文判讀。',terms:['俘','折首','執訊','獻馘']},
+  {title:'賞賜與紀念',description:'觀察軍功如何與王室賞賜、受命及鑄器紀念連結；作器語句也常帶有祖先祭祀與子孫永寶等意義。',terms:['賜','作器']}
+ ];
+ const termInfo={
+  '征':{definition:'常見於出征、征討等軍事語境。可留意行動主體與征伐目的。',examples:'閱讀例：利簋、小臣艅犀尊'},
+  '伐':{definition:'常表示進攻、討伐；須結合受事對象與上下文理解。',examples:'閱讀例：利簋、禽簋、虢季子白盤'},
+  '克':{definition:'可表示能夠、勝任或戰勝等意思，不能在所有句子中一律解作「攻克」。',examples:'閱讀例：利簋'},
+  '俘':{definition:'與捕獲敵方人員或俘獲物相關；需分辨銘文是在記錄行動、數量，還是獻俘程序。',examples:'閱讀例：多友鼎、禹鼎'},
+  '追':{definition:'常見於追擊、追逐等軍事行動，閱讀時可連同方向、地點與後續戰果觀察。',examples:'閱讀例：多友鼎'},
+  '折首':{definition:'征伐銘文中的戰果記錄用語，涉及斬獲首級及其數量；應依各篇銘文的語境與可靠釋文判讀。',examples:'閱讀例：多友鼎、虢季子白盤、兮甲盤'},
+  '執訊':{definition:'征伐銘文中的戰果用語，常與俘獲、獻俘並見；具體所指及制度含義應依各篇銘文與研究判讀。',examples:'閱讀例：多友鼎、虢季子白盤'},
+  '獻馘':{definition:'與呈獻戰功憑證有關。「馘」的具體所指在研究中有不同解釋，閱讀時應保留註記。',examples:'閱讀例：虢季子白盤'},
+  '賜':{definition:'記錄王室或上位者授予財物、器物或其他賞賜，可用來觀察軍功與政治關係。',examples:'閱讀例：利簋、虢季子白盤'},
+  '作器':{definition:'銘文常以作器語句收束，連結受命、受賞、頌揚祖先與子孫永寶等意義。',examples:'閱讀例：多友鼎、利簋、宗周鐘'},
+  '戍':{definition:'多與戍守、駐防或守衛相關；若銘文出現此字，應留意軍隊駐守的地點與任務。',examples:'延伸詞彙：需配合具體銘文例句'}
+ };
+ const glyphData={
+  '征':{note:'對照商代晚期與西周早期材料，留意字形輪廓與所在語境。',items:[['小臣艅犀尊','images/征_小臣艅犀尊.png','商代晚期・單字圖版'],['利簋','images/征_利簋.jpg','西周早期・單字圖版']]},
+  '伐':{note:'比較不同器物中的「伐」，同時留意它前後連接的人名、地名與受事對象。',items:[['禽簋','images/伐_禽簋.png','西周早期・單字圖版'],['虢季子白盤','images/伐_虢季子白盤.png','年代有爭議・單字圖版']]},
+  '克':{note:'目前本區所列閱讀例為利簋；先從銘文整體語境觀察，不以單字字面直接定義。',items:[['利簋','images/克_利簋.jpg','西周早期・單字圖版']]},
+  '俘':{note:'比較多友鼎的戰事記錄，留意「俘」所指及其在句中的功能。',items:[['多友鼎','images/孚_多友鼎.jpg','西周晚期・單字圖版']]},
+  '追':{note:'目前本區所列閱讀例為多友鼎；可連同方向、地點與後續戰果閱讀。',items:[['多友鼎','images/追_多友鼎.jpg','西周晚期・單字圖版']]},
+  '折首':{note:'比較多友鼎與兮甲盤中的「折首」戰果記錄；圖片採單詞局部圖版，請依器物與釋文核對。',items:[['兮甲盤','images/折首_兮甲盤.png','西周晚期・單字圖版'],['多友鼎','images/折首_多友鼎.jpg','西周晚期・單字圖版']]},
+  '執訊':{note:'此處比較的是詞組在銘文中的上下文位置，不預設其字形一定完全相同。',items:[['多友鼎','images/執訊_多友鼎.jpg','西周晚期・單字圖版'],['虢季子白盤','images/執訊_虢季子白盤.png','年代有爭議・單字圖版']]},
+  '獻馘':{note:'虢季子白盤為本區所列閱讀例；「馘」的具體所指在研究中有不同解釋。',items:[['虢季子白盤','images/虢季子白盤銘文.png','年代有爭議・銘文圖片']]},
+  '賜':{note:'比較賞賜語句在不同器物中的位置，並觀察受賜者、賞賜內容與作器者之間的關係。',items:[['小臣艅犀尊','images/賜_小臣艅犀尊.png','商代晚期・單字圖版'],['利簋','images/賜_利簋.png','西周早期・單字圖版']]},
+  '作器':{note:'觀察銘文收束處的作器語句；各器的祝願、祭祀與傳承內容並不完全相同。',items:[['多友鼎','images/多友鼎_銘文拓片1.jpg','西周晚期・銘文拓片'],['利簋','images/利簋拓片.jpg','西周早期・銘文拓片'],['宗周鐘','images/宗周鐘拓片1.png','西周晚期・銘文拓片']]},
+  '戍':{note:'目前尚未建立可確認的對應銘文圖版，因此暫不進行字形比對。',items:[]}
+ };
+ const stageButtons=[...document.querySelectorAll('[data-campaign-stage]')];
+ const termList=document.getElementById('campaign-term-list');
+ const comparison=document.getElementById('glyph-comparison-grid');
+ const extensionButton=document.getElementById('campaign-extension-term');
+ const glyphWordButtons=[...document.querySelectorAll('[data-glyph-word]')];
+ if(!stageButtons.length||!termList||!comparison)return;
+ let selectedWord='征';
+ function updateTermDetail(word){const info=termInfo[word]||{};document.getElementById('campaign-term-name').textContent=word;document.getElementById('campaign-term-definition').textContent=info.definition||'';document.getElementById('campaign-term-examples').textContent=info.examples||'';}
+ function selectWord(word){selectedWord=word;updateTermDetail(word);document.getElementById('glyph-selected-word').textContent=word;document.getElementById('glyph-selected-note').textContent=(glyphData[word]||{}).note||'';
+  termList.querySelectorAll('button').forEach(b=>{const active=b.dataset.termWord===word;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false');});
+  glyphWordButtons.forEach(b=>{const active=b.dataset.glyphWord===word;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false');});
+  if(extensionButton){extensionButton.classList.toggle('is-active',word==='戍');}
+  comparison.replaceChildren();const data=glyphData[word]||{items:[]};
+  if(!data.items.length){const empty=document.createElement('div');empty.className='glyph-empty';empty.textContent='目前尚無可確認的器物銘文圖版可供比對。此詞先保留為延伸閱讀，不以未核實材料補足。';comparison.appendChild(empty);return;}
+  data.items.forEach(([name,src,caption])=>{const card=document.createElement('article');card.className='glyph-object-card';const frame=document.createElement('div');frame.className='glyph-object-image';const img=document.createElement('img');img.src=src;img.alt=name+'銘文整體圖版，供觀察「'+word+'」所在語境';img.loading='lazy';img.onerror=()=>{img.remove();const fallback=document.createElement('div');fallback.className='glyph-image-fallback';fallback.textContent='圖版尚未載入／可進入器物解析查看已收錄影像';frame.appendChild(fallback);};frame.appendChild(img);const copy=document.createElement('div');copy.className='glyph-object-copy';const title=document.createElement('strong');title.textContent=name;const meta=document.createElement('p');meta.textContent=caption+'｜整體銘文圖版';const button=document.createElement('button');button.type='button';button.textContent='進入器物銘文解析';button.addEventListener('click',()=>{const target=[...document.querySelectorAll('.object-card .reading-action')].find(b=>b.getAttribute('aria-label')==='閱讀'+name+'銘文');if(target){document.getElementById('collection-title').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>target.click(),350);}else{document.getElementById('collection-title').scrollIntoView({behavior:'smooth',block:'start'});}});copy.append(title,meta,button);card.append(frame,copy);comparison.appendChild(card);});
+ }
+ function renderTerms(index){const stage=stageData[index];document.getElementById('campaign-detail-title').textContent=stage.title;document.getElementById('campaign-detail-description').textContent=stage.description;termList.replaceChildren();stage.terms.forEach(word=>{const button=document.createElement('button');button.type='button';button.className='campaign-term-button';button.dataset.termWord=word;button.textContent=word;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>selectWord(word));termList.appendChild(button);});selectWord(stage.terms[0]);}
+ stageButtons.forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.campaignStage);stageButtons.forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false');});renderTerms(index);}));
+ glyphWordButtons.forEach(button=>button.addEventListener('click',()=>selectWord(button.dataset.glyphWord)));
+ if(extensionButton)extensionButton.addEventListener('click',()=>selectWord('戍'));
+ renderTerms(0);
+})();
+</script>
+
+
+<script id="quick-section-navigation-controller">
+  (() => {
+    const stickyNav = document.querySelector('.jw-nav');
+    const quickNav = document.querySelector('.quick-nav');
+    if (!stickyNav || !quickNav) return;
+
+    // 每次快速導覽重新進入可視範圍都重播：離開時移除狀態，回來時重新加上。
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!motionPreference.matches) {
+      if ('IntersectionObserver' in window) {
+        const quickNavRevealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            quickNav.classList.toggle('is-in-view', entry.isIntersecting);
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        quickNavRevealObserver.observe(quickNav);
+      } else {
+        // 舊瀏覽器備援：至少在載入時顯示，不讓導覽內容隱藏。
+        quickNav.classList.add('is-in-view');
+      }
+    } else {
+      quickNav.classList.add('is-in-view');
+    }
+    const updateOffset = () => {
+      const navHeight = Math.ceil(stickyNav.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--quick-nav-offset', `${navHeight}px`);
+    };
+    updateOffset();
+    window.addEventListener('resize', updateOffset, { passive: true });
+    if ('ResizeObserver' in window) {
+      const navResizeObserver = new ResizeObserver(updateOffset);
+      navResizeObserver.observe(stickyNav);
+    }
+    quickNav.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      updateOffset();
+      const navHeight = stickyNav.getBoundingClientRect().height;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY;
+      const uniformGap = 45;
+      const destination = Math.max(0, targetTop - navHeight - uniformGap);
+      window.scrollTo({ top: destination, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', link.hash);
+    });
+  })();
+</script>
+</body>
+</html>
