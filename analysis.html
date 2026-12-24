@@ -222,6 +222,11 @@ button{cursor:pointer}
 .object-card:hover .object-image img{transform:scale(1.035)}
 .object-card .object-image-placeholder{color:#6b6259;text-align:center;font-size:15px}
 .object-card .object-card-body{display:flex;flex-direction:column;flex:1;gap:9px}
+/* 器物卡片補充資訊：集成編號沿用頁首 jw-tag 圓框；時代文字恢復主題強調色。 */
+.object-card .object-catalog{display:inline-block;align-self:flex-start;margin:0;padding:4px 14px;border:1.5px solid var(--jw-accent);border-radius:999px;color:var(--jw-accent);font-size:17px;letter-spacing:.08em;line-height:1.45}
+.object-card .object-king{margin:0;color:var(--jw-muted);font-size:15px;line-height:1.65}
+.object-card .object-era-label{color:var(--jw-accent);font-size:18px;font-weight:400;letter-spacing:.01em}
+
 .object-card .object-card-body h3{margin:0;color:var(--jw-ink);font-size:23px}
 .object-card .object-era{margin:0;color:var(--jw-accent);font-size:16px}
 .object-card .object-summary{margin:0;color:var(--jw-muted);font-size:16px;line-height:1.75}
@@ -2221,6 +2226,18 @@ const collectionGroups={
  ]
 };
 const collectionTypeLabels={xiaochenyu:'尊・盛酒器',li:'簋・盛食器',qin:'簋・盛食器',duoyou:'鼎・炊煮／禮器',yu:'鼎・炊煮／禮器',guoji:'盤・盥洗水器',xijia:'盤・盥洗水器',zongzhou:'鐘・樂器',xinqi:'虎符・軍令符節',yangling:'虎符・軍令符節'};
+const objectCatalogAndKings = {
+ xiaochenyu:{catalog:"5990",king:"商代晚期｜帝乙時期（另有帝辛說；銘文只稱「王」）。"},
+ li:{catalog:"4131",king:"西周早期｜武王時期"},
+ qin:{catalog:"4041",king:"西周早期｜成王時期（繫年及器主解釋仍有爭議）。"},
+ duoyou:{catalog:"2835",king:"西周晚期｜厲王時期（另有宣王初期說；銘文未直接署王名）。"},
+ yu:{catalog:"2833、2834",king:"西周晚期｜厲王時期（通常繫年；銘文未直接署王名）。"},
+ guoji:{catalog:"10173",king:"西周晚期至兩周之際｜宣王十二年說（另有周攜王十二年說及春秋前期擬作說）。"},
+ xijia:{catalog:"10174",king:"西周晚期｜宣王五年"},
+ zongzhou:{catalog:"260",king:"西周晚期｜厲王時期（另有繫年說）。"},
+ xinqi:{catalog:"12108",king:"年代有爭議｜傳統秦代說（另有西漢淮南王劉安相關私鑄說）；王名不能確定。"},
+ yangling:{catalog:"《秦金文錄》P111.82",king:"秦代｜秦始皇時期（銘文稱「皇帝」，秦始皇為歷史比定）。"}
+};
 function makeObjectCard(item){
  const card=document.createElement('article');
  card.className='jw-card object-card';
@@ -2236,7 +2253,17 @@ function makeObjectCard(item){
  const body=document.createElement('div');body.className='object-card-body';
  const title=document.createElement('h3');title.textContent=item.name;
  const detail=artifactDetails[item.id]||{};
- const era=document.createElement('p');era.className='object-era';era.textContent=detail.era&&detail.era!=='【待查證】'?detail.era:'年代資料待核';
+ const reference=objectCatalogAndKings[item.id]||{};
+ const catalog=document.createElement('p');catalog.className='object-catalog';catalog.textContent=item.id==='yangling'?(reference.catalog||'《秦金文錄》P111.82'):'《殷周金文集成》｜'+(reference.catalog||'編號待核');
+ const king=document.createElement('p');king.className='object-king';
+ const kingText=reference.king||'年代／王名尚待核對。';
+ // 年代與王名整段使用一致的強調色及較大字級；括號內補充說明維持原字級與顏色。
+ const noteStart=kingText.indexOf('（');
+ const mainLabel=noteStart>=0?kingText.slice(0,noteStart):kingText;
+ const noteText=noteStart>=0?kingText.slice(noteStart):'';
+ const eraPart=document.createElement('span');eraPart.className='object-era-label';eraPart.textContent=mainLabel;
+ king.appendChild(eraPart);
+ if(noteText) king.appendChild(document.createTextNode(noteText));
  const summary=document.createElement('p');summary.className='object-summary';summary.textContent=detail.intro&&!detail.intro.startsWith('【待補】')?detail.intro:'此器物的介紹資料正在整理，點選後可先閱讀已收錄的銘文原文。';
  const meta=document.createElement('p');meta.className='object-meta';meta.textContent='閱讀段落：'+(item.id==='yu'?'雙版本各五段':item.lines.length);
  const status=document.createElement('p');status.className='object-meta';status.textContent=item.sourceNote&&item.sourceNote.includes('待核')?'釋文狀態：含待核／異讀標記':'釋文狀態：整理稿';
@@ -2246,7 +2273,7 @@ function makeObjectCard(item){
  const readingButton=document.createElement('button');readingButton.type='button';readingButton.className='reading-action';readingButton.textContent='點我閱讀銘文';readingButton.setAttribute('aria-label','閱讀'+item.name+'銘文');
  readingButton.addEventListener('click',()=>openObject(item));
  actions.append(introButton,readingButton);
- body.append(title,era,summary,meta,status,actions);card.append(imageWrap,body);
+ body.append(title,catalog,king,summary,meta,status,actions);card.append(imageWrap,body);
  return card;
 }
 function renderObjects(){
@@ -2421,20 +2448,74 @@ readingNext.addEventListener('click',()=>{if(activeObject&&activeLineIndex<getAc
               if (revealTargets.length > 0 && !revealReduceMotion) {
                 revealTargets.forEach(element => element.classList.add('jw-reveal'));
       
+                let revealEntryObserver = null;
+                let revealExitObserver = null;
+                let revealDesktopObserver = null;
+                let revealResizeFrame = 0;
+
                 const startRevealObserver = () => {
                   try {
                     if ('IntersectionObserver' in window) {
-                      const revealObserver = new IntersectionObserver(entries => {
-                        try {
-                          entries.forEach(entry => {
-                            entry.target.classList.toggle('is-revealed', entry.isIntersecting);
-                          });
-                        } catch (error) {
-                          revealShowAll();
-                        }
-                      }, { threshold: 0.08 });
-      
-                      revealTargets.forEach(element => revealObserver.observe(element));
+                      if (revealEntryObserver) revealEntryObserver.disconnect();
+                      if (revealExitObserver) revealExitObserver.disconnect();
+                      if (revealDesktopObserver) revealDesktopObserver.disconnect();
+
+                      // 依網站既有手機版斷點分流：手機使用 25% 進場判定，桌面完整保留舊版判定。
+                      const isMobileReveal = window.matchMedia('(max-width: 760px)').matches;
+
+                      if (isMobileReveal) {
+                        // 手機：進入視窗中央 50% 區域才顯示；完整離開整個視窗才淡出。
+                        const viewportInset = Math.round(window.innerHeight * 0.25);
+                        const entryRootMargin = `-${viewportInset}px 0px -${viewportInset}px 0px`;
+
+                        revealEntryObserver = new IntersectionObserver(entries => {
+                          try {
+                            entries.forEach(entry => {
+                              const hasVisibleArea = entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0;
+                              if (entry.isIntersecting && hasVisibleArea) {
+                                entry.target.classList.add('is-revealed');
+                              }
+                            });
+                          } catch (error) {
+                            revealShowAll();
+                          }
+                        }, { rootMargin: entryRootMargin, threshold: 0 });
+
+                        revealExitObserver = new IntersectionObserver(entries => {
+                          try {
+                            entries.forEach(entry => {
+                              const hasVisibleArea = entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0;
+                              if (!entry.isIntersecting || !hasVisibleArea) {
+                                entry.target.classList.remove('is-revealed');
+                              }
+                            });
+                          } catch (error) {
+                            revealShowAll();
+                          }
+                        }, { threshold: 0 });
+
+                        revealTargets.forEach(element => {
+                          const rect = element.getBoundingClientRect();
+                          if (rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth) {
+                            element.classList.add('is-revealed');
+                          }
+                          revealEntryObserver.observe(element);
+                          revealExitObserver.observe(element);
+                        });
+                      } else {
+                        // 桌面：沿用舊版邏輯，元素進入視窗顯示、完全離開視窗後重置。
+                        revealDesktopObserver = new IntersectionObserver(entries => {
+                          try {
+                            entries.forEach(entry => {
+                              entry.target.classList.toggle('is-revealed', entry.isIntersecting);
+                            });
+                          } catch (error) {
+                            revealShowAll();
+                          }
+                        }, { threshold: 0 });
+
+                        revealTargets.forEach(element => revealDesktopObserver.observe(element));
+                      }
                     } else {
                       revealShowAll();
                     }
@@ -2442,7 +2523,18 @@ readingNext.addEventListener('click',()=>{if(activeObject&&activeLineIndex<getAc
                     revealShowAll();
                   }
                 };
-      
+
+                // 視窗尺寸改變或裝置旋轉時重新判斷裝置模式；手機也會重算 25% 觀察帶。
+                const refreshRevealObserver = () => {
+                  if (revealResizeFrame) cancelAnimationFrame(revealResizeFrame);
+                  revealResizeFrame = requestAnimationFrame(() => {
+                    revealResizeFrame = 0;
+                    startRevealObserver();
+                  });
+                };
+                window.addEventListener('resize', refreshRevealObserver, { passive: true });
+                window.addEventListener('orientationchange', refreshRevealObserver, { passive: true });
+
                 requestAnimationFrame(() => {
                   try {
                     requestAnimationFrame(startRevealObserver);
